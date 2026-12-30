@@ -4,14 +4,14 @@
 {% set title = "" %}
 {% set description = "Learning Theory Alliance - Fostering a strong, supportive learning theory community through mentorship workshops, events, and resources for researchers at all career stages." %}
 {% block main %}
-<section id="hero">
+<section class="container" id="hero">
   <div class="hero-copy">
     <h1>“Alone, we can do so little; together, we can do so much.”</h1>
     <p class="attribution">Helen Keller</p>
     <p>{{ statement }}</p>
   </div>
-  <img fetchpriority="high" width="1200" height="960" src="{{ base }}assets/img/learning-theory.webp"
-       alt="Three researchers studying a line separating two classes of points on a chalkboard">
+  <img fetchpriority="high" width="1200" height="800" src="{{ base }}assets/img/whiteboard.webp"
+       alt="Three researchers studying a line separating two classes of points on a whiteboard">
 </section>
 {{ goals(base) }}
 <section class="courses" id="popular-courses">
