@@ -1,37 +1,19 @@
 {% extends "base.html" %}
+{% from "mission.html" import statement, goals %}
 {% from "person.html" import person with context %}
 {% set title = "" %}
 {% set description = "Learning Theory Alliance - Fostering a strong, supportive learning theory community through mentorship workshops, events, and resources for researchers at all career stages." %}
 {% block main %}
-<section class="d-flex justify-content-center align-items-center" id="hero">
-  <div class="container position-relative">
-    <h1>"Alone, we can do so little; <br/>together, we can do so much."</h1> <h2>- Helen Keller </h2>
-    <br/><h2>Our mission is to develop a strong, supportive learning theory community and ensure its healthy growth by fostering inclusive community engagement and encouraging active contributions from researchers at all stages of their careers.</h2>
+<section id="hero">
+  <div class="hero-copy">
+    <h1>“Alone, we can do so little; together, we can do so much.”</h1>
+    <p class="attribution">Helen Keller</p>
+    <p>{{ statement }}</p>
   </div>
+  <img fetchpriority="high" width="1200" height="960" src="{{ base }}assets/img/learning-theory.webp"
+       alt="Three researchers studying a line separating two classes of points on a chalkboard">
 </section>
-<section class="about" id="about">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-4 order-1 order-lg-2">
-        <img alt="" class="img-fluid" decoding="async" loading="lazy" src="{{ base }}assets/img/Mentorship.jpg"/>
-      </div>
-      <div class="col-lg-8 pt-4 pt-lg-0 order-2 order-lg-1 content">
-        <p class="font-italic">
-          Towards this goal, we aim to
-        </p>
-        <ul>
-          <li><i aria-hidden="true">✓</i> broaden the participation of a wider range of researchers from diverse backgrounds,</li>
-          <li><i aria-hidden="true">✓</i> provide mentorship to new and existing members to excel in their careers,</li>
-          <li><i aria-hidden="true">✓</i> create avenues for junior members to lead research- and community-oriented activities,</li>
-          <li><i aria-hidden="true">✓</i> promote the achievements of the learning theory community, and</li>
-          <li><i aria-hidden="true">✓</i> cultivate strong social and research connections.</li>
-        </ul>
-        <p>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{{ goals(base) }}
 <section class="courses" id="popular-courses">
   <div class="container">
     <div class="section-title">

@@ -1,35 +1,13 @@
 {% extends "base.html" %}
+{% from "mission.html" import statement, goals %}
 {% set title = "Mission" %}
 {% set description = "The mission of Learning Theory Alliance is to develop a strong, supportive learning theory community and ensure its healthy growth by fostering inclusive community engagement." %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
     <h1>Our Mission</h1>
-    <p>Our mission is to develop a strong, supportive learning theory community and ensure its healthy growth by fostering inclusive community engagement and encouraging active contributions from researchers at all stages of their careers.
-    </p>
+    <p>{{ statement }}</p>
   </div>
 </div>
-<section class="about" id="about">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-4 order-1 order-lg-2">
-        <img alt="Mentorship and community building illustration" class="img-fluid" decoding="async" loading="lazy" src="{{ base }}assets/img/Mentorship.jpg"/>
-      </div>
-      <div class="col-lg-8 pt-4 pt-lg-0 order-2 order-lg-1 content">
-        <p class="font-italic">
-          Towards this goal, we aim to
-        </p>
-        <ul>
-          <li><i aria-hidden="true">✓</i> broaden the participation of a wider range of researchers from diverse backgrounds,</li>
-          <li><i aria-hidden="true">✓</i> provide mentorship to new and existing members to excel in their careers,</li>
-          <li><i aria-hidden="true">✓</i> create avenues for junior members to lead research- and community-oriented activities,</li>
-          <li><i aria-hidden="true">✓</i> promote the achievements of the learning theory community, and</li>
-          <li><i aria-hidden="true">✓</i> cultivate strong social and research connections.</li>
-        </ul>
-        <p>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{{ goals(base) }}
 {% endblock %}
