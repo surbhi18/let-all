@@ -1,0 +1,113 @@
+/* Shared defaults. Load before the section styles in style.css. */
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0; overflow-wrap: break-word }
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 .5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+h1 { font-size: 2.5rem }
+h2 { font-size: 2rem }
+h3 { font-size: 1.75rem }
+h4 { font-size: 1.5rem }
+h5 { font-size: 1.25rem }
+h6 { font-size: 1rem }
+p, ul, ol, figure, blockquote { margin: 0 0 1rem }
+li > :is(ul, ol) { margin-bottom: 0 }
+hr { margin: 1rem 0; border: 0; border-top: 1px solid rgba(0,0,0,.1) }
+a { text-decoration: none }
+img, svg { vertical-align: middle }
+.img-fluid { max-width: 100%; height: auto }
+button { font: inherit; color: inherit; cursor: pointer }
+
+/* Wrapping rows and the column widths used by the event and team pages. */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -15px;
+}
+:where(.col-12, [class*="col-md-"], [class*="col-lg-"]) {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  padding-inline: 15px;
+  flex: 0 0 auto;
+}
+.order-1 { order: 1 }
+.order-2 { order: 2 }
+.d-flex { display: flex }
+.d-none { display: none }
+.flex-column { flex-direction: column }
+.align-items-center { align-items: center }
+.align-items-stretch { align-items: stretch }
+.justify-content-center { justify-content: center }
+.justify-content-between { justify-content: space-between }
+.position-relative { position: relative }
+.fixed-top { position: fixed; inset: 0 0 auto; z-index: 1030 }
+.mr-auto { margin-right: auto }
+.mt-3 { margin-top: 1rem }
+.mt-4 { margin-top: 1.5rem }
+.mt-5 { margin-top: 3rem }
+.mb-3 { margin-bottom: 1rem }
+.mb-4 { margin-bottom: 1.5rem }
+.pt-4 { padding-top: 1.5rem }
+.py-4 { padding-block: 1.5rem }
+.text-center { text-align: center }
+.font-italic { font-style: italic }
+
+@media (min-width: 576px) {
+  .container { max-width: 540px }
+}
+@media (min-width: 768px) {
+  .container { max-width: 720px }
+  .col-md-2 { width: calc(100% / 6) }
+  .col-md-3 { width: 25% }
+  .col-md-5 { width: calc(500% / 12) }
+  .col-md-6 { width: 50% }
+  .col-md-7 { width: calc(700% / 12) }
+  .col-md-9 { width: 75% }
+  .col-md-10 { width: calc(500% / 6) }
+  .d-md-flex { display: flex }
+  .mr-md-auto { margin-right: auto }
+  .text-md-left { text-align: left }
+}
+@media (min-width: 992px) {
+  .container { max-width: 960px }
+  .col-lg-2 { width: calc(100% / 6) }
+  .col-lg-4 { width: calc(100% / 3) }
+  .col-lg-8 { width: calc(200% / 3) }
+  .col-lg-9 { width: 75% }
+  .col-lg-10 { width: calc(500% / 6) }
+  .col-lg-12 { width: 100% }
+  .d-lg-block { display: block }
+  .order-lg-1 { order: 1 }
+  .order-lg-2 { order: 2 }
+  .pt-lg-0 { padding-top: 0 }
+  .mt-lg-0 { margin-top: 0 }
+}
+@media (min-width: 1200px) {
+  .container { max-width: 1140px }
+}
+
+/* Schedule and conduct tabs, plus office-hour booking links. */
+.nav { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0 }
+.nav-link { display: block; padding: .5rem 1rem }
+@media screen {
+  .tabs-ready > .tab-pane:not(.active) { display: none }
+}
+.btn {
+  display: inline-block;
+  padding: .375rem .75rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.btn-primary { background: #0671de; color: white }
+.btn-primary:hover, .btn-primary:focus-visible { background: #005bbd; color: white }
