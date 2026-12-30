@@ -52,6 +52,12 @@ Both routes filter out drafts, password-protected posts and comments. The SQL ro
 
 ## Publishing
 
-The website can be hosted from `main` and `/docs` in Settings → Pages. If Pages is configured for the `gh-pages` branch, publish the contents of `docs/` at that branch's root. Only the web files belong in the published site.
+GitHub Pages serves the root of `gh-pages`. The editable source and the generated `docs/` live together on `main`. After rebuilding, reviewing and committing changes on `main`, run this from the repository root with GitHub push access.
+
+```sh
+sh tools/publish.sh
+```
+
+The script checks the site and pushes both branches together. It publishes only the committed contents of `docs/` and leaves the checkout on `main`. A push to `main` alone leaves the preview unchanged. If you switch the Pages source to `main` and `/docs` in Settings → Pages, use a normal `git push` instead.
 
 For the preview, leave the custom domain empty. For a later cutover, rebuild with `python3 tools/build.py --require-complete --production` to allow indexing, then run `python3 tools/check.py --cutover`. Confirm old event links, dated post URLs, figures, equations, slides and the mailing list. Configure the domain in Pages before updating web DNS. Preserve mail records and check HTTPS on both hostnames before retiring the old host.
