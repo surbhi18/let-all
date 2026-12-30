@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap archive">
+  <h1>Blog</h1>
+  <p class="intro">Researchers explain recent results in learning theory, starting with the questions that motivated them.</p>
+  {% for year, group in posts | groupby('day.year') | reverse %}
+  <section class="year" id="year-{{ year }}">
+    <h2>{{ year }}</h2>
+    <div>
+      {% for post in group %}
+      <a class="row" href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">
+        <span>
+          <span class="entry">{{ post.title }}</span>
+          {% if post.author %}<span class="byline">{{ post.author }}</span>{% endif %}
+        </span>
+        <time class="date" datetime="{{ post.day }}">{{ post.day.strftime('%b') }} {{ post.day.day }}</time>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

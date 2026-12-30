@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "Spring 2024 Mentorship Workshop" %}
+{% set description = "Spring 2024 Mentorship Workshop organized by Learning Theory Alliance offering mentorship and community building opportunities for learning theory researchers." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>Spring 2024 Mentorship Workshop</h1>
+    <p>In Spring 2024, we will organize a mentorship workshop centered on the
+      day-to-day life of an ML/theory researcher for Undergraduate, Masters, PhD students, and Postdocs interested in Learning Theory and adjacent fields. </p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p>
+          The event will take place virtually (on gather.town) on June 4-5, 2024.
+        </p>
+        <p><b>Speakers</b>: Shuchi Chawla, Adam Groce, Zhiyi Huang, Varun Kanade, Po-Ling Loh,
+          Audra McMillan, Ankur Moitra, Devi Parikh, Aaditya Ramdas, and Steven Wu.
+        </p>
+        <p><b>Mentors</b>: Avrim Blum, Sitan Chen, Karolina Dziugaite, Simon Du, Nan Jiang, Akshay Krishnamurthy, Shay Moran, Praneeth Netrapalli, Aditi Raghunathan, and Fanny Yang.
+        </p>
+        <p> See the schedule below.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mentorship Workshop</h2>
+      <p>Event Schedule</p>
+    </div>
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
+      </li>
+      <li class="nav-item">
+        <a aria-controls="day-2" aria-selected="false" class="nav-link" href="#day-2" id="link-day-2" role="tab">Session 2</a>
+      </li>
+    </ul>
+    <div class="tab-content row justify-content-center">
+      <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 09:15 ET</time></div>
+          <div class="col-md-10">
+            <h4>Welcome Remarks.
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 09:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Steven Wu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/steven.webp"/>
+            </div>
+            <h4>How-to Talk 1: Collaboration. <span><a href="https://zstevenwu.com/"><b>Steven Wu</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Examples topics include what a healthy collaboration looks like and
+              best practices for being a good collaborator.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 10:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 10:45 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Ankur Moitra" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ankur2.jpeg"/>
+            </div>
+            <h4>How-to Talk 2: Solving Theoretical Research Problems. <span><a href="https://people.csail.mit.edu/moitra/"><b>Ankur Moitra</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics include formulating research questions and theory problems,
+              breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 11:45 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 12:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Shuchi Chawla" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/shuchi.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Varun Kanade" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/varun.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Devi Parikh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/devi.webp"/>
+            </div>
+            <h4> Panel: Time Management. <span><a href="https://www.cs.utexas.edu/~shuchi/"><b>Shuchi Chawla</b></a>,
+              <a href="https://www.cs.ox.ac.uk/people/varun.kanade/website/"><b>Varun Kanade</b></a>,
+              <a href="https://faculty.cc.gatech.edu/~parikh/"><b>Devi Parikh</b></a></span></h4>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p> Example topics will include time management as a PhD student
+              and time management when transitioning out of the PhD.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 13:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 14:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+      </div>
+      <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 19:15 ET</time></div>
+          <div class="col-md-10">
+            <h4>Welcome Remarks.
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 19:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po.jpg"/>
+            </div>
+            <h4>How-to Talk 1: Collaboration. <span><a href="https://www.dpmms.cam.ac.uk/~pll28/"><b>Po-Ling Loh</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Examples topics include what a healthy collaboration looks like and
+              best practices for being a good collaborator.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 20:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 20:45 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Zhiyi Huang" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/zhiyi.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Audra McMillan" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/audra.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Aaditya Ramdas" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaditya2.webp"/>
+            </div>
+            <h4> Panel: Time Management.
+              <span><a href="https://i.cs.hku.hk/~zhiyi/"><b>Zhiyi Huang</b></a>,
+              <a href="https://audramarymcmillan.wixsite.com/mysite"><b>Audra McMillan</b></a>,
+              <a href="https://www.stat.cmu.edu/~aramdas/"><b>Aaditya Ramdas</b></a></span></h4>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p> Example topics will include time management as a PhD student
+              and time management when transitioning out of the PhD.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 21:45 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 22:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Adam Groce" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/adam.webp"/>
+            </div>
+            <h4>How-to Talk 2: Solving Theoretical Research Problems.
+              <span><a href="https://people.reed.edu/~agroce/"><b>Adam Groce</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics include formulating research questions and theory problems,
+              breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 4, 2024, 23:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>June 5, 2024, 00:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row">
+      {{ person("Ciara Pike-Burke", "https://www.ma.imperial.ac.uk/~cpikebur/", "Lecturer in Statistics, Imperial College London Department of Mathematics", "assets/img/trainers/ciara.webp") }}
+      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
+      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
+      {{ person("Lydia Zakynthinou", "https://www.ccs.neu.edu/home/lydiazak/", "FODSI Postdoctoral Researcher, UC Berkeley", "assets/img/speakers/lydia.jpg") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

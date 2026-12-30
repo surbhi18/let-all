@@ -1,0 +1,325 @@
+{"title": "Testing Assumptions of Learning Algorithms"}
+<p>Today's technical post is by <a href="https://www.vasilyan.net/">Arsen Vasilyan</a>. This focuses on the very exciting new "testable learning" he introduced with Rubinfeld in a <a href="https://arxiv.org/abs/2204.07196">2023 paper</a>. There's been a flurry of work since then, so this is a good chance to catch up in case you're behind!</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<h2 class="wp-block-heading">1. The Goal: Learning with Noisy Labels</h2>
+<h3 class="wp-block-heading"><b>1.1 Introduction </b></h3>
+<p>Many learning algorithms simply stop working when some of the training examples are mislabeled. For example, suppose we are using a linear program to learn a linear classifier. Then, a single mislabeled data-point can make the linear program infeasible, and the algorithm fails to output a solution. Today, we will discuss how to design learning algorithms that are provably robust to such noise.</p>
+<p>For noise-resistant learning algorithms, a key consideration emerges: what can these algorithms assume about how the data-points are distributed? We will discuss three theoretical frameworks addressing this question:</p>
+<ul class="wp-block-list">
+<li>Framework 1 -- <em>the distribution-free framework</em> -- makes no assumption on how data-points are generated. For every distribution over datapoints, the algorithm has to run efficiently and be robust to noise. This framework is very well-understood, but is computationally intractable. Even the simplest concept classes lead to computationally hard learning tasks in this framework.</li>
+
+
+<li>Framework 2 -- <em>the distribution-specific framework</em> -- assumes that data-points come from some well-behaved distribution, such as the Gaussian distribution. Over the last 30 years, the distribution-specific framework has led to a wealth of provably efficient algorithms. However, these algorithms fail to be noise-resistant when their assumptions do not hold.</li>
+
+
+<li>Framework 3 -- <em>the testable framework</em> -- relies on an assumption on the data-point distribution only for the run-time of an algorithm, but not for the algorithm's robustness to noise. Even if data-points do not come from some well-behaved distribution, the algorithm should be robust to noise. However, in this case, the algorithm might take a long time to run.</li>
+</ul>
+<p>This blog post will mostly focus on the third framework, which was recently introduced in [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>] in the context of learning with noise, and further explored in [<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7c319b62e2257b34cb0e1040ced2e007-Abstract-Conference.html">DKKLZ '23</a>, <a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>, <a href="https://openreview.net/forum?id=z6n1fKMMC1">GKSV '24</a>, <a href="https://papers.nips.cc/paper_files/paper/2024/hash/e209210eae282e23e305df49fbb2769c-Abstract-Conference.html">GSSV '24</a>, <a href="https://proceedings.mlr.press/v247/diakonikolas24a.html">DKLZ'24</a>, <a href="https://papers.nips.cc/paper_files/paper/2024/hash/06e9029d3d4d6cee71c5d9b8502f891b-Abstract-Conference.html">STW '24</a>, <a href="https://arxiv.org/abs/2501.09189">GKSV '25</a>]. In brief, although Framework 3 is more stringent than Framework 2, there is a toolkit of techniques that we can use to upgrade many Framework 2 algorithms into Framework 3.</p>
+<h3 class="wp-block-heading"><b>1.2 FAQ on the Testable Framework (Framework 3) </b></h3>
+<div class="wp-block-group">
+<p>We get a lot of questions about Framework 3, and so we begin with the following FAQs:</p>
+
+
+<ol class="wp-block-list">
+<li><b>Q:</b><em> Why is the framework called testable?</em> <br><b>A:</b> All current algorithms in Framework 3 follow the following general recipe for upgrading Framework 2 algorithms into Framework 3 -- the procedure suggests the name <em>testable learning</em>. See Section <a href="#subsecMaking-Low-Degree-Algorithm">2.2</a> for more about this recipe.
+<ul class="wp-block-list">
+<li>a) Run a Framework 2 algorithm and obtain a hypothesis ${h}$. </li>
+
+
+<li>b) Run a tester that is guaranteed to output “accept” whenever the assumption holds. </li>
+
+
+<li>c) If the tester accepted, return the hypothesis ${h}$. </li>
+
+
+<li>d) Otherwise, the assumption must have been violated so we can run a computationally expensive algorithm (See Section <a href="#subsecThree-Frameworks-for">1.3</a> for more about those). </li>
+</ul>
+</li>
+
+
+<li><b>Q:</b><em> To implement this tester, cant we just check that the distribution is ``close'' to a Gaussian using tools from distribution testing? </em><br><b>A:</b> For many notions of ``closeness'' this is statistically impossible: for example one cannot test whether an unknown distribution is Gaussian or far from Gaussian in total variation distance.<sup class="fn"><a href="#15aafd02-c12c-4db6-b4a0-4f893efdd1a6" id="15aafd02-c12c-4db6-b4a0-4f893efdd1a6-link">1</a></sup> For other notions of closeness, such as the earth-mover distance, these tools require a number of samples and run-time that is exponential in the dimension. In learning theory, we are looking for much faster run-times (see [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>] for more discussion).</li>
+
+
+<li><b>Q:</b><em> What if the assumption is violated only slightly? I am concerned that this will cause a Framework 3 algorithm to run slowly as a result.</em> <br><b>A:</b> Many algorithms in Framework 3 can be modified to run fast whenever the assumption is only approximately satisfied in total variation distance [<a href="https://arxiv.org/abs/2501.09189">GKSV '25</a>]. This setting is called <em>Tolerant Testable Learning</em>, and discussed more in Section <a href="#subsecAssumption-Tolerance-and-the">3.2</a>.</li>
+
+
+<li><b>Q:</b><em> The algorithm is guaranteed to run fast for only one specific distribution.</em> <em>What if I want it to run fast for an entire family of distributions?</em> <br><b>A</b>: This setting, called <em>universal testable learning</em>, has also been studied. [<a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>] studies it for the family of <em>log-concave distributions</em>, and it turns out to be intimately connected with Sum-of-Squares relaxations [<a href="https://arxiv.org/abs/1711.07465">KS17</a>].</li>
+
+
+<li><b>Q:</b><em> Framework 3 is defined to work with learning under label noise (a.k.a. agnostic learning). What about (noise-free) PAC learning?</em> <br><b>A:</b> Frameworks 2 and 3 are essentially equivalent in the noise-free setting. In this setting, one can always tell whether the learning algorithm successfully produced a good hypothesis: just estimate its prediction error by drawing a fresh set of examples. If the prediction error is large, this must be because the assumption is violated, so Framework 3 does not require us to run fast. In this case, we can produce a classifier by running a computationally expensive algorithm (See Section <a href="#subsecThree-Frameworks-for"></a><a href="#subsecThree-Frameworks-for">1.3</a> for more about those).</li>
+
+
+<li><b>Q:</b><em> What is the sample complexity of this framework? Is it related to VC dimension?</em> <br><b>A: </b>[<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>]<b> </b>have shown that the sample complexity of this model is characterized by the Rademacher complexity of the hypothesis class. However, in this blog post we will focus on the run-time rather than sample complexity.</li>
+</ol>
+</div>
+<p>We will now introduce the three frameworks in more detail, survey more of the known results and highlight general ideas for designing such algorithms.</p>
+<h3 class="wp-block-heading"><b>1.3 Three Frameworks for Learning with Noisy Labels</b></h3>
+<div id="subsecThree-Frameworks-for"></div>
+<p>Let us be more formal now. ${\mathcal{C}}$ will denote our hypothesis class, containing binary-valued functions over the domain ${\mathbb{R}^{d}}$. We get independent examples ${\left\{ x_{i}\right\} }$ from a distribution ${D_{\text{Examples}},}$ and each ${x_{i}}$ is labeled by<b> </b>some unknown binary-valued<b> </b>function<sup class="fn"><a href="#30a9afd3-f30d-4c82-8879-cc2de2a0d64c" id="30a9afd3-f30d-4c82-8879-cc2de2a0d64c-link">2</a></sup> ${f_{\text{noisy labels}}}$. To model arbitrary label noise, we place no assumption on ${f_{\text{noisy labels}}}$, and our goal is to get as close as possible to the smallest error among all functions ${f}$ from the class ${\mathcal{C}}$:</p>
+<p class="has-text-align-center">$\displaystyle \text{opt}_{\mathcal{C}}:=\min_{f\in\mathcal{C}}\underbrace{\Pr_{x\sim D_{\text{Examples}}}[f(x)\neq f_{\text{noisy labels}}(x)]}_{\text{Prediction error of }f\text{.}}. $</p>
+<p>For instance, ${\text{opt}_{\text{Linear Classifiers}}}$ denotes the smallest classification error achievable by any linear classifier.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Framework 1 [Distribution-free Framework]</b> For any distribution ${D_{\text{Examples}}}$ and function ${f_{\text{noisy labels}}}$, the learning algorithm should run in time ${T}$ and with high probability<sup class="fn"><a href="#ebba8fcb-f5da-491f-bd59-92e53a33a4bc" id="ebba8fcb-f5da-491f-bd59-92e53a33a4bc-link">3</a></sup> output a classifier ${h}$ with</p>
+<p class="has-text-align-center">$\displaystyle \overbrace{\Pr_{x\sim D_{\text{Examples}}}[h(x)\neq f_{\text{noisy labels}}(x)]}^{\text{Prediction error of }h\text{.}}\leq\underbrace{\overbrace{\text{opt}_{\mathcal{C}}}^{\text{Optimal prediction error in }\mathcal{C}.}+\varepsilon}_{\text{Weaker guarantees, such as O(}\text{opt}_{\mathcal{C}}\text{)+}\varepsilon\text{,\ also considered.}}. $</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>This task, also known as <em>agnostic learning</em>, can be solved sample-efficiently. According to a central theorem in the VC theory, ${\widetilde{O}(\text{VC}(\mathcal{C})/\varepsilon^{2})}$ samples suffice (where ${\text{VC}(\mathcal{C})}$ is the <a href="https://en.wikipedia.org/wiki/Vapnik%E2%80%93Chervonenkis_dimension">VC dimension</a> of ${\mathcal{C}}$). For example, if ${\mathcal{C}}$ is the class of linear classifiers, then ${\text{VC}(\mathcal{C})=d+1}$, so ${\widetilde{O}(d/\varepsilon^{2})}$ samples are enough.</p>
+<p>However, when considering the run-time ${T}$, the Framework 1 is revealed to be intractable. For example, no ${2^{o(d)}}$-time algorithm is known in Framework 1 when ${\mathcal{C}}$ is taken to be the class of linear classifiers (which is arguably the most basic hypothesis class). Furthermore, even the task of deciding if ${\text{ }\text{opt}_{\text{Linear Classifiers}}\leq0.01}$ or ${\text{opt}_{\text{Linear Classifiers}}\geq0.49}$ is known to be NP-hard [<a href="https://ieeexplore.ieee.org/document/4031389">GR'06</a>, <a href="https://ieeexplore.ieee.org/document/4031391">FGKP'06</a>] for linear classifiers and believed to require ${2^{\Omega(d)}}$ time. In summary, these Framework 1 tasks take ${\widetilde{O}(d/\varepsilon^{2})}$ samples but the run-time ${T}$ is ${2^{\Omega(d)}}$.</p>
+<p>These intractability results hold for certain carefully-constructed worst-case choices of ${D_{\text{Examples}}}$. What happens if ${D_{\text{Examples}}}$ is some specific commonly-occurring probability distribution? For instance, we may want to find a good linear classifier when the data-points come from a Gaussian distribution or some other well-behaved distribution ${D_{\text{Assumption}}}$. This has motivated research in the following framework:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Framework 2 [Distribution-Specific Framework]</b> For any distribution ${D_{\text{Examples}}}$ and function ${f_{\text{noisy labels}}}$, if ${D_{\text{Examples}}=D_{\text{Assumption}}}$, then the learning algorithm should run in time ${T}$ and with high probability output a classifier ${h}$ with</p>
+<p class="has-text-align-center">$\displaystyle \overbrace{\Pr_{x\sim D_{\text{Examples}}}[h(x)\neq f_{\text{noisy labels}}(x)]}^{\text{Prediction error of }h\text{.}}\leq\underbrace{\overbrace{\text{opt}_{\mathcal{C}}}^{\text{Optimal prediction error in }\mathcal{C}.}+\varepsilon}_{\text{Weaker guarantees, such as O(}\text{opt}_{\mathcal{C}}\text{)+}\varepsilon\text{,\ also considered.}}. $</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>This framework is also often referred to as <em>distribution-specific agnostic learning</em>. For many natural choices of distribution ${D_{\text{Assumption}}}$, the aforementioned hardness results for Framework 1 can be sidestepped in Framework 2. When the class ${\mathcal{C}}$ is the class of linear classifiers and the distribution ${D_{\text{Assumption}}}$ is a Gaussian distribution, the algorithm of [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>, <a href="https://epubs.siam.org/doi/abs/10.1137/100783030">DGJSV '10</a>] can achieve an error ${\text{opt}_{\text{Linear Classifiers}}+\varepsilon}$ with run-time ${d^{\tilde{O}(1/\varepsilon^{2})}}$, which is a lot better than the ${2^{O(d)}}$ run-time in Framework 1. This run-time is believed to be optimal [<a href="https://papers.nips.cc/paper/2020/hash/9d7311ba459f9e45ed746755a32dcd11-Abstract.html">DKZ '20</a>, <a href="https://papers.nips.cc/paper/2020/hash/17257e81a344982579af1ae6415a7b8c-Abstract.html">GGK '20</a>, <a href="https://proceedings.mlr.press/v134/diakonikolas21c.html">DKPZ '21</a>, <a href="https://proceedings.mlr.press/v202/diakonikolas23b.html">DKR '23</a>], but can be sped up to ${\text{poly}(d/\varepsilon)}$ if one is happy with a slightly larger error<sup class="fn"><a href="#a367653b-0bd9-4068-ac43-a1ec745f36d5" id="a367653b-0bd9-4068-ac43-a1ec745f36d5-link">4</a></sup> of ${O(\text{opt}_{\text{Linear Classifiers}})+\varepsilon}$ [<a href="https://dl.acm.org/doi/10.1145/2591796.2591839">ABL '14</a>, <a href="https://proceedings.mlr.press/v162/diakonikolas22b.html">DKTZ '22</a>].</p>
+<p>Yet, Framework 2 relies on the potentially unverifiable assumption that the distribution ${D_{\text{Examples}}}$ equals ${D_{\text{Assumption}}}$. Note that it is impossible to verify whether ${D_{\text{Examples}}}$ is exactly equal to the Gaussian distribution. Unfortunately, when ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$, the ${\text{opt}_{\mathcal{C}}+\varepsilon}$ error guarantee of an algorithm in Framework 2 becomes null and void. Remember how a linear-programming approach can fully fail to find a linear classifier with even a single mislabeled example? We see that Framework 2 also permits an algorithm to fully fail when ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$.</p>
+<p>This limitation is addressed by the following more challenging framework, in which the algorithm must <b>always</b> output a near-optimal classifier (with high probability, as in Framework 1) but must run quickly <strong>only </strong>when the assumption holds (as in Framework 2):</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Framework 3 [Testable Framework]</b> For any distribution ${D_{\text{Examples}}}$ and function ${f_{\text{noisy labels}}}$, the learning algorithm should with high probability output a classifier ${h}$ with <a id="eq-optimality-guarantee."></a></p>
+<p class="has-text-align-center">$\displaystyle \overbrace{\Pr_{x\sim D_{\text{Examples}}}[h(x)\neq f_{\text{noisy labels}}(x)]}^{\text{Prediction error of }h\text{.}}\leq\underbrace{\overbrace{\text{opt}_{\mathcal{C}}}^{\text{Optimal prediction error in }\mathcal{C}.}+\varepsilon}_{\text{Weaker guarantees, such as O(}\text{opt}_{\mathcal{C}}\text{)+}\varepsilon\text{,\ also considered.}}. \ \ \ \ \ (1)$</p>
+<p>Furthermore, if ${D_{\text{Examples}}=D_{\text{Assumption}}}$, then with high probability the learning algorithm should run<sup class="fn"><a href="#e18fc90b-639d-4ee0-bce9-3c77a7eaa096" id="e18fc90b-639d-4ee0-bce9-3c77a7eaa096-link">5</a></sup> in time ${T}$.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>This framework is also often referred to as <em>testable learning</em> (for reasons explained in Section <a href="#subsecMaking-Low-Degree-Algorithm"></a><a href="#subsecMaking-Low-Degree-Algorithm">2.2</a>). When a Framework 3 algorithm produces a classifier ${h}$, the user can be confident that ${h}$ is nearly-optimal (Equation <a href="#eq-optimality-guarantee.">1</a>) whether or not ${D_{\text{Examples}}=D_{\text{Assumption}}}$, but the fast run-time is only guaranteed when ${D_{\text{Examples}}=D_{\text{Assumption}}}$.</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1039" src="../../../../wp-content/uploads/2025/07/2.png"></figure>
+<p>Even though Framework 3 requires more from the learning algorithm than Framework 2, a growing body of research demonstrates that Framework 3 is often as computationally tractable as Framework 2. This research direction was initiated in [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>] which mainly considered linear classifiers under the Gaussian distribution, and was subsequently extended to many more hypothesis classes and distributions ${D_{\text{Assumption}}}$ [<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7c319b62e2257b34cb0e1040ced2e007-Abstract-Conference.html">DKKLZ '23</a>, <a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>, <a href="https://openreview.net/forum?id=z6n1fKMMC1">GKSV '24</a>, <a href="https://papers.nips.cc/paper_files/paper/2024/hash/e209210eae282e23e305df49fbb2769c-Abstract-Conference.html">GSSV '24</a>, <a href="https://proceedings.mlr.press/v247/diakonikolas24a.html">DKLZ'24</a>, <a href="https://papers.nips.cc/paper_files/paper/2024/hash/06e9029d3d4d6cee71c5d9b8502f891b-Abstract-Conference.html">STW '24</a>, <a href="https://arxiv.org/abs/2501.09189">GKSV '25</a>]. In this blog post, we will survey this research direction and explore some of the techniques used to design such algorithms.</p>
+<h2 class="wp-block-heading"><b>2. How to Modify Framework 2 Algorithms to Work in Framework 3. </b></h2>
+<p>In this section we will discuss a general recipe for converting Framework 2 algorithms into Framework 3 by augmenting them with an appropriate <em>tester</em>. As a case study, we will focus on one of the most widely-studied Framework 2 algorithms: the <em>Low-Degree Algorithm</em>. We will see how it can be upgraded into Framework 3 using the <em>Moment-Matching Tester</em>. Later, in Section 3, we will see how a similar recipe can be used for other algorithms as well.</p>
+<h3 class="wp-block-heading"><b>2.1 What is an Example of Framework 2 Algorithm? The Low-Degree Algorithm. </b></h3>
+<p>We begin by examining the following Framework 2 algorithm.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Degree-k Low-Degree Algorithm [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>]:</b></p>
+<div class="wp-block-group">
+<div class="wp-block-group">
+<p>Given: access to independent Gaussian examples labeled by unknown function ${f_{\text{noisy labels}}:\mathbb{R}^{d}\rightarrow\left\{ \pm1\right\} }$ and a parameter ${k}$.</p>
+
+
+<p>Output: hypothesis ${h:\mathbb{R}^{d}\rightarrow\left\{ \pm1\right\} }$.</p>
+</div>
+
+
+<ol class="wp-block-list">
+<li>${S\leftarrow}$ {${d^{k}}$ Gaussian examples labeled by function ${f_{\text{noisy labels}}}$}.</li>
+
+
+<li>Compute<br><p>$\displaystyle p^{*}\leftarrow\underset{\boldsymbol{\text{degree}}-k\text{ polynomial }p}{\text{argmin}}\left[\mathbb{E}_{(x_{i},f_{\text{noisy labels}}(x_{i}))\sim S}|p(x_{i})-f_{\text{noisy labels}}(x_{i})|\right] $</p><p>by solving a linear program.</p></li>
+
+
+<li>Output hypothesis ${h}$ mapping ${x}$ in ${\mathbb{R}^{d}}$ to ${\text{sign(}p^{*}\text{(x))}}$.</li>
+</ol>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>It can be shown [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>, <a href="https://epubs.siam.org/doi/abs/10.1137/100783030">DGJSV '10</a>] that, for ${k=\tilde{O}(1/\varepsilon^{2})}$, the resulting classifier ${h}$ will achieve prediction error ${\text{O(}\text{opt}_{\text{Linear Classifiers}})+\varepsilon}$. Furthermore, with a slightly more sophisticated version of step 3, the prediction error improves to ${\text{opt}_{\text{Linear Classifiers}}+\varepsilon}$ [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>, <a href="https://epubs.siam.org/doi/abs/10.1137/100783030">DGJSV '10</a>]. The run-time is ${d^{O(k)}=d^{\tilde{O}(1/\varepsilon^{2})}}$.</p>
+<p>This approach also yields a classifier ${h}$ with error ${\text{opt}_{\mathcal{C}}+\varepsilon}$ for many other hypothesis classes ${\mathcal{C}}$, such as ANDs of linear classifiers or indicators of convex sets in ${\mathbb{R}^{d}}$ [<a href="https://ieeexplore.ieee.org/document/4690987">KOS '08</a>]. The same approach can even be used when the class ${\mathcal{C}}$ is constant-depth circuits and the distribution ${D_{\text{Examples}}}$ is uniform over binary bit-strings [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>]. To achieve all these results, we only need to run the algorithm above with a larger value of the degree parameter ${k}$. The run-time ${d^{O(k)}}$ will increase, but as long as we insist on error bound of ${\text{opt}_{\mathcal{C}}+\varepsilon}$ in Framework 2, this approach is known to be optimal for many hypothesis classes ${\mathcal{C}}$ [<a href="https://epubs.siam.org/doi/abs/10.1137/1.9781611973730.34">DFTWW'15</a>, <a href="https://papers.nips.cc/paper/2020/hash/9d7311ba459f9e45ed746755a32dcd11-Abstract.html">DKZ '20</a>, <a href="https://papers.nips.cc/paper/2020/hash/17257e81a344982579af1ae6415a7b8c-Abstract.html">GGK '20</a>, <a href="https://proceedings.mlr.press/v134/diakonikolas21c.html">DKPZ '21</a>, <a href="https://proceedings.mlr.press/v202/diakonikolas23b.html">DKR '23</a>]. (Additionally, in order to achieve error ${\text{opt}_{\mathcal{C}}+\varepsilon}$ rather than ${\text{O(}\text{opt}_{\mathcal{C}}\text{)}+\varepsilon}$ one needs to replace step 3 with a slightly more sophisticated version of this step [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>]. From now on, we will make a tacit assumption that this improved version of step 3 is used.)</p>
+<h3 class="wp-block-heading"><b>2.2 Converting the Low-Degree Algorithm into Framework 3 via the Moment-Matching Test. </b></h3>
+<p><a id="subsecMaking-Low-Degree-Algorithm"></a>For a wide range of concept classes ${\mathcal{C}}$, you can get Framework 3 algorithms by combining the Low-Degree Algorithm with a suitable tester ${\mathcal{T}}$. Here is a general recipe to extend Framework 2 algorithms so they run in Framework 3:</p>
+<ol class="wp-block-list">
+<li>Run<sup class="fn"><a href="#f0bd6d70-92ae-44be-9cd5-09cb8b45e961" id="f0bd6d70-92ae-44be-9cd5-09cb8b45e961-link">6</a></sup> an algorithm ${\mathcal{A}}$ for class ${\mathcal{C}}$ in Framework 2 to get a classifier ${h.}$</li>
+
+
+<li>Run some algorithm ${\mathcal{T}}$, which we will call the <em>tester</em>, that accesses ${D_{\text{Examples}}}$ and outputs Accept or Reject.</li>
+
+
+<li>If ${\mathcal{T}}$ accepts, then return the classifier ${h}$ from step (1).</li>
+
+
+<li>If ${\mathcal{T}}$ rejects, then run a (potentially very slow) algorithm ${\mathcal{A}'}$ for class ${\mathcal{C}}$ in Framework 1. (See Section <a href="#subsecThree-Frameworks-for">1.3</a> for more about those)</li>
+</ol>
+<p>Let us compare Framework 2 and Framework 3, to see what specifications the tester ${\mathcal{T}}$ needs to meet to ensure that the procedure above satisfies Framework 3. We see that it would suffice if algorithm ${\mathcal{T}}$ accepted whenever ${D_{\text{Examples}}=D_{\text{Assumption}}}$ and rejected whenever ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$. Unfortunately, for example when ${D_{\text{Assumption}}}$ is the Gaussian distribution, there is provably no tester ${\mathcal{T}}$ that can distinguish if ${D_{\text{Examples}}=D_{\text{Assumption}}}$ or ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$.</p>
+<div class="wp-block-group">
+<div class="wp-block-group">
+<p>However, we can get away with less stringent requirements for ${\mathcal{T}}$ and still achieve our goal:</p>
+
+
+<ul class="wp-block-list">
+<li><b>Completeness:</b> whenever ${D_{\text{Examples}}=D_{\text{Assumption}}}$, the tester ${\mathcal{T}}$ accepts with high probability.</li>
+
+
+<li><b>Soundness: </b>For all distributions ${D_{\text{Examples}}}$, either the tester ${\mathcal{T}}$ will with high probability reject ${D_{\text{Examples}}}$, or ${D_{\text{Examples}}}$ is such that the algorithm ${\mathcal{A}}$ will with high probability give a hypothesis ${h}$ satisfying the ${\varepsilon}$-optimality guarantee<br><p>$\displaystyle \overbrace{\Pr_{x\sim D_{\text{Examples}}}[h(x)\neq f_{\text{noisy labels}}(x)]}^{\text{Prediction error of }h\text{.}}\leq\overbrace{\text{opt}_{\mathcal{C}}}^{\text{Optimal prediction error in }\mathcal{C}.}+\varepsilon. $</p></li>
+
+
+<li><b>Fast Run Time: </b>the tester ${\mathcal{T}}$ runs in time at most ${T}$.</li>
+</ul>
+</div>
+
+
+<p>The point of the Soundness condition is to permit the algorithm ${\mathcal{T}}$ to accept a distribution ${D_{\text{Examples}}}$ even if ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$ but ${D_{\text{Examples}}}$ is still ``good enough'' for the algorithm ${\mathcal{A}}$.</p>
+
+
+<p></p>
+</div>
+<p>Let us come back to using the recipe above, taking ${\mathcal{A}}$ to be the Low-Degree Algorithm. The recipe above can be executed using the following algorithm<sup class="fn"><a href="#e24c404f-9465-416b-9d59-3feddcf98899" id="e24c404f-9465-416b-9d59-3feddcf98899-link">7</a></sup> as the tester ${\mathcal{T}}$:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Degree-${k}$ Moment-Matching Tester [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>, <a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>]:</b></p>
+<ul class="wp-block-list">
+<li>Given: access to independent examples from ${D_{\text{Examples}}}$, a reference distribution ${D_{\text{Assumption}}}$, parameter ${k}$.</li>
+
+
+<li>Output: Accept or Reject.</li>
+</ul>
+<ol class="wp-block-list">
+<li>${S\leftarrow}$ {${d^{O(k)}}$ examples from ${D_{\text{Examples}}}$}.</li>
+
+
+<li>For all monomials ${m=\prod_{i}x_{i}^{\alpha_{i}}}$ of total degree at most ${k}$:
+<ol class="wp-block-list">
+<li>If ${\lvert\mathbb{E}_{x\sim S}[m(x)]-\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)]\rvert&gt;d^{-k}}$, output Reject and terminate. <br>(Note: For many distributions ${D_{\text{Assumption}}}$ of interest, such as Gaussian distribution, the quantity ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)]}$ can be computed directly. One can also draw samples from ${D_{\text{Assumption}}}$ and use them to estimate ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)]}$.)</li>
+</ol>
+</li>
+
+
+<li>If this step is reached, output Accept.</li>
+</ol>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p> Since in ${d}$ dimensions there are at most ${d^{O(k)}}$ monomials of degree ${k}$, the Moment-Matching Tester above runs in time ${d^{O(k)}}$.</p>
+<p>Overall, using the recipe above to combine the degree-${k}$ Low-Degree Algorithm with the degree-${k}$ Moment-Matching Tester, yields Framework 3 algorithms for many concept classes---including linear classifiers, ANDs of linear classifiers, and constant-depth circuits. As a concrete example, when ${\mathcal{C}}$ is the class of linear classifiers, the resulting algorithm in Framework 3 has a run-time bound ${T}$ of ${d^{\tilde{O}(1/\varepsilon^{2})}}$. This run-time matches best algorithm of in Framework 2 (believed to be optimal).</p>
+<p>The proof of correctness for these algorithms in Framework 3 is far from automatic. As explained in Section <a href="#subsecAnalysis-of-the">2.3</a>, the notion of sandwiching polynomials from the field of pseudorandomness turns out to be very important for the proof of correctness [<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>].</p>
+<p><b>Remark:</b> many papers referenced here phrase their main result as a tester ${\mathcal{T}}$ that satisfies the three aforementioned conditions of <em>completeness</em>, <em>soundness</em> and <em>fast run-time</em> (together with a Framework 2 algorithm ${\mathcal{A}}$). Note that, as described above and also noted in [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>], having such a tester gives<sup class="fn"><a href="#5da7233e-676e-42f9-8bc5-41c5198adc8a" id="5da7233e-676e-42f9-8bc5-41c5198adc8a-link">8</a></sup> an algorithm in Framework 3 (in fact it is equivalent to having an algorithm in Framework 3 [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>]).</p>
+<h3 class="wp-block-heading"><b>2.3 Analysis of the Moment-Matching Tester through Sandwiching Polynomials. </b></h3>
+<p><a id="subsecAnalysis-of-the"></a></p>
+<p>Soon, we will discuss more Framework 3 algorithms, but let us first discuss the proof of correctness for the Moment-Matching Tester. Recall that it needs to satisfy three conditions: <em>Completeness</em>, <em>Soundness</em> and <em>Fast Run Time</em>. Among these three, the Soundness condition is the most challenging one to prove. [<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>] give a principled way of doing this, which we will briefly sketch now. A key step is to show that every function ${f}$ in the class ${\mathcal{C}}$ has<em> ${\varepsilon}$-sandwiching polynomials</em> of degree ${k}$ under ${D_{\text{Assumption}}}$, i.e. a pair of polynomials ${p_{\text{up}}}$ and ${p_{\text{down}}}$ satisfying:</p>
+<ul class="wp-block-list">
+<li><b>Sandwiching: </b>for every point ${x}$, we have ${p_{\text{down}}(x)\leq f(x)\leq p_{\text{up}}(x)}$.</li>
+
+
+<li><em>${\varepsilon}$</em><b>-Closeness: </b>we have ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[p_{\text{up}}(x)-p_{\text{down}}(x)]\leq\varepsilon}$.</li>
+</ul>
+<p>For example, linear classifiers have <em>${\varepsilon}$-sandwiching polynomials </em>of degree ${\tilde{O}\left(\frac{1}{\varepsilon^{2}}\right)}$ under the Gaussian distribution <a href="https://epubs.siam.org/doi/abs/10.1137/100783030">[DGJSV '10]</a>. This notion was first studied in the field of <em>pseudorandomness</em>, because the existence of sandwiching polynomials for ${f}$ can be leveraged to approximate the expectation ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[f(x)]}$ while only making deterministic queries to ${f}$.</p>
+<p>It is shown in [<a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>] that whenever such a pair of polynomials exists for every ${f}$ in the hypothesis class ${\mathcal{C}}$, then for the Moment-Matching Tester, the Soundness condition holds. Let us briefly sketch the argument, denoting by ${f^{*}}$ the function in ${\mathcal{C}}$ with the smallest prediction error ${\text{opt}_{\mathcal{C}}}$. By assumption, there is a pair of sandwiching polynomials ${p_{\text{up}}}$ and ${p_{\text{down}}}$ for ${f^{*}}$.</p>
+<p>If the distribution ${D_{\text{Examples}}}$ is such that the Moment-Matching Tester is likely to pass, then for every monomial ${m}$ of degree at most ${k}$ we have ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)]\approx\mathbb{E}_{x\sim D_{\text{Examples}}}[m(x)]}$. Therefore,</p>
+<p>$\begin{gathered}\displaystyle \mathbb{E}_{x\sim D_{\text{Examples}}}\left[\left|f^{*}(x)-p_{\text{down}}(x)\right|\right] \\ \leq\mathbb{E}_{x\sim D_{\text{Examples}}}[p_{\text{up}}(x)-p_{\text{down}}(x)]\approx\mathbb{E}_{x\sim D_{\text{Assumption}}}[p_{\text{up}}(x)-p_{\text{down}}(x)]\leq\varepsilon, \end{gathered}$</p>
+<p>where the first step uses the sandwiching property, the second step breaks ${p_{\text{up}}(x)-p_{\text{down}}(x)}$ into monomials and then applies<sup class="fn"><a href="#010dd730-d676-4dad-b414-d8513a155208" id="010dd730-d676-4dad-b414-d8513a155208-link">9</a></sup> ${\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)]\approx\mathbb{E}_{x\sim D_{\text{Examples}}}[m(x)]}$ to each monomial ${m}$. The last step above uses the <em>${\varepsilon}$</em>-Closeness property.</p>
+<p>Finally, the upper bound on ${\mathbb{E}_{x\sim D_{\text{Examples}}}\left[\left|f^{*}(x)-p_{\text{down}}(x)\right|\right]}$ tells us that the Low-Degree Algorithm finds a polynomial ${p^{*}}$ with </p>
+<p>$\begin{gathered}\displaystyle \frac{1}{2}\mathbb{E}_{x\sim D_{\text{Examples}}}\left[\left|f_{\text{noisy labels}}(x)-p^{*}(x)\right|\right]\lesssim\frac{1}{2}\mathbb{E}_{x\sim D_{\text{Examples}}}\left[\left|f_{\text{noisy labels}}(x)-p_{\text{down}}(x)\right|\right] \lesssim \\ \underbrace{\frac{1}{2}\mathbb{E}_{x\sim D_{\text{Examples}}}\left[\left|f_{\text{noisy labels}}(x)-f^{*}(x)\right|\right]}_{=\text{opt}_{\mathcal{C}}\text{ because } f^{*} \text{ is best classifier in }\mathcal{C}+\varepsilon}. \end{gathered}$</p>
+<h2 class="wp-block-heading"><b>3. Going Beyond Low-Degree Algorithm. </b></h2>
+<p><a id="secGoing-Beyond-Low-Degree"></a></p>
+<p>To recap: in Framework 2, the Low-Degree Algorithm works for many hypothesis classes ${\mathcal{C}}$, giving a classifier ${h}$ with error ${\text{opt}_{\mathcal{C}}+\varepsilon}$. In Framework 3, this algorithm can be used together with the Moment-Matching Tester to get computationally efficient algorithms. However, this approach has a number of limitations:</p>
+<ul class="wp-block-list">
+<li>Run-time for the Low-Degree Algorithm tends to be exponential in ${1/\varepsilon}$. For example, to get error ${\text{opt}_{\text{Linear Classifiers}}+\varepsilon}$, the Low-Degree Algorithms needs to run in time ${d^{\tilde{O}(1/\varepsilon^{2})}}$.</li>
+
+
+<li>The algorithms are <em>improper</em>, which means the hypothesis ${h}$ they give is not itself in the class ${\mathcal{C}}$. To be concrete, compare the two following two tasks:
+<ul class="wp-block-list">
+<li>(a) We get a labeled data-set ${S}$, and we want to fit approximately the best linear classifier to ${S}$.</li>
+
+
+<li>(b) We get a labeled data set ${S}$, and we want to fit a classifier to ${S}$ of the form ${\text{sign}(p(x))}$ where ${p}$ is some polynomial, this classifier should approximately be as good as the best linear classifier on ${S}$ .</li>
+</ul>
+</li>
+
+
+The Low-Degree Algorithm is solving task (b) not task (a). However, most people would agree that task (a) is far more natural.
+
+
+<li>The Moment-Matching Tester is guaranteed to accept when the distribution ${D_{\text{Examples}}}$ equals to a specific distribution ${D_{\text{Assumption}}}$, but still might reject when ${D_{\text{Examples}}}$ is very similar to ${D_{\text{Assumption}}}$. Formally, one can construct a distribution ${D_{\text{Examples}}}$ that will be rejected by the degree-${k}$ Moment-Matching Tester, even though ${\text{dist}_{\text{TV}}(D_{\text{Examples}},D_{\text{Assumption}})=d^{-O(k)}}$.</li>
+</ul>
+<p>We will now discuss subsequent work that focuses on removing these limitations.</p>
+<h3 class="wp-block-heading"><b>3.1 The Matter of Efficiency: Polynomial-Time Algorithms in Framework 3. </b></h3>
+<h4 class="wp-block-heading">3.1.1 Learning Beyond Low-Degree Algorithm.</h4>
+<p>In contrast with the Low-Degree Algorithm, some algorithms in Framework 2 are tailor-made for specific classes ${\mathcal{C}}$ and have run-times ${\text{poly}(d/\varepsilon)}$, at the price of looser error guarantees such as ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ or ${\widetilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon}$. For example, consider the following algorithm:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Averaging Algorithm [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>]:</b></p>
+<ul class="wp-block-list">
+<li>Given: access to independent standard Gaussian examples ${\left\{ x_{i}\right\} }$, labeled by unknown function ${f_{\text{noisy labels}}:\mathbb{R}^{d}\rightarrow\left\{ \pm1\right\} }$.</li>
+
+
+<li>Output: hypothesis ${\widehat{h}:\mathbb{R}^{d}\rightarrow\left\{ \pm1\right\} }$.</li>
+</ul>
+<ol class="wp-block-list">
+<li>${S\leftarrow}$ {${\text{poly}(d/\varepsilon)}$ Gaussian examples ${\left\{ x_{i}\right\} }$ labeled by ${f_{\text{noisy labels}}}$}.</li>
+
+
+<li>${w\leftarrow\sum_{x_{i}\in S}\left[f_{\text{noisy labels}}(x_{i})\cdot x_{i}\right]}$.</li>
+
+
+<li>Output ${h}$ mapping ${x}$ in ${\mathbb{R}^{d}}$ to ${\text{sign(}w\cdot x\text{)}}$</li>
+</ol>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>When the distribution ${D_{\text{Assumption}}}$ is the standard Gaussian, this simple Framework 2 algorithm runs in time ${\text{poly}(d/\varepsilon)}$, and gives a classifier ${\text{sign}(w\cdot x)}$ with error ${\widetilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon}$. Here ${\text{opt}_{\mathcal{C}}}$ is the best prediction error of an origin-centered linear classifier (i.e. a classifier of the form ${\text{sign}(w'\cdot x)}$) [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>]. The analysis of the Averaging Algorithm is self-contained and only takes three pages [<a href="https://epubs.siam.org/doi/10.1137/060649057">KKMS '08</a>], and a key idea is to denote the optimal classifier as ${\text{sign}(w^{*}\cdot x)}$ and decompose ${w}$ into ${w_{\text{signal}}}$ and ${w_{\text{noise}}}$ as follows:</p>
+<p>
+$\displaystyle
+w=\sum_{x_{i}\in S}\left[f_{\text{noisy labels}}(x_{i})\cdot x_{i}\right]=
+\underbrace{\sum_{x_{i}\in S}\left[\text{sign}(w^{*}\cdot x_{i})\cdot x_{i}\right]}
+_{\text{Signal term: }w_{\text{signal}}}
++
+\underbrace{\sum_{x_{i}\in S}\left[(f_{\text{noisy labels}}(x_{i})-\text{sign}(w^{*}\cdot x_{i}))\cdot x_{i}\right]}_{\text{Noise term: }w_{\text{noise}}}
+$
+<br>
+arguing<sup class="fn"><a href="#8efb53cb-cccd-41c3-ae64-7e218cc109e9" id="8efb53cb-cccd-41c3-ae64-7e218cc109e9-link">10</a></sup> as follows:</p>
+<ol class="wp-block-list">
+<li>For a Gaussian dataset ${S}$, the angle ${\angle(w_{\text{signal}},w^{*})}$ will be at most ${\varepsilon}$ with high probability. This is argued by observing that the inner product ${w_{\text{signal}}\cdot w^{*}}$ is likely to be large while the inner product with directions orthogonal to ${w^{*}}$ will likely be much smaller. Likewise, the norm ${|w_{\text{signal}}|}$ can be shown to be close to ${\Theta(|S|)}$ with high probability.</li>
+
+
+<li>Since the classifier ${\text{sign}(w^{*}\cdot x)}$ has the optimal error ${\text{opt}_{\mathcal{C}}}$, only ${O(\text{opt}_{\mathcal{C}})}$ fraction of points in ${S}$ will contribute to ${w_{\text{noise}}}$ (with high probability over ${S}$). Yet, it can be shown that small subsets of a Gaussian data-set have small averages. Formally, with high probability, if ${S}$ comes from the standard Gaussian and has size ${\text{poly}(d/\varepsilon)}$, every subset ${S'\subset S}$ of size ${\alpha|S|}$ satisfies<br><p>$\displaystyle \left|\sum_{x_{i}\in S'}\left[x_{i}\right]\right|\leq\left(\tilde{O}\left(\alpha\right)+\varepsilon\right)|S|. $</p><br>This lets us upper-bound the norm ${|w_{\text{noise}}|}$ with ${\left(\tilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon\right)\cdot|S|}$.</li>
+
+
+<li>Steps (a) and (b) together can be used to conclude that<br><p><br>$\displaystyle \angle(w,w^{*})=\angle(w_{\text{signal}}+w_{\text{noise}},w^{*})\leq\tilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon. $</p><br><p>We now use the bound on the angle ${\angle(w,w^{*})}$ to bound how much less accurate the classifier ${\text{sign}(w\cdot x))}$ can be compared to ${\text{sign}(w^{*}\cdot x))}$. Indeed, for a Gaussian sample ${x}$, the probability that ${\text{sign}(w^{*}\cdot x))\neq\text{sign}(w\cdot x)}$ is ${\Theta(\angle(w,w^{*}))}$, which allows us to conclude that <br></p> $\begin{gathered}\displaystyle \Pr_{x\sim D_{\text{Examples}}}[\text{sign}(w{\cdot x})\neq f_{\text{noisy labels}}(x)]\leq\\ \underbrace{\Pr_{x\sim D_{\text{Examples}}}[\text{sign}(w^{*}{\cdot x})\neq\text{sign}(w{\cdot x})]}_{=\Theta(\angle(w,w^{*}))\leq\tilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon}+\underbrace{\Pr_{x\sim D_{\text{Examples}}}[\text{sign}(w^{*}{\cdot x})\neq f_{\text{noisy labels}}(x)]}_{=\text{opt}_{\mathcal{C}}}=\tilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon. \end{gathered}$<br></li>
+</ol>
+<p>A series of subsequent works developed new algorithms, improving the prediction error to ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ [<a href="https://dl.acm.org/doi/10.1145/2591796.2591839">ABL '14</a>, <a href="https://proceedings.neurips.cc/paper/2020/hash/d785bf9067f8af9e078b93cf26de2b54-Abstract.html">DKTZ '20</a>, <a href="https://proceedings.mlr.press/v162/diakonikolas22b.html">DKTZ '22</a>]. Also, unlike the Low-Degree Algorithm, these algorithms are <em>proper</em>, i.e. the hypothesis ${h}$ they produce is itself a linear classifier, rather than a complicated function of the form ${\text{sign}(p(x))}$.</p>
+<p>However, all these algorithms inherently operate in Framework 2 rather than Framework 3, relying on the Gaussianity assumption not only for their run-time but also for their accuracy guarantee. For example, we can see that all three aforementioned steps -- (a), (b) and (c) -- in the accuracy analysis of the Averaging Algorithm use Gaussianity in crucial ways.</p>
+<h4 class="wp-block-heading">3.1.2 Modified Moment-Matching Tester.</h4>
+<p>Can we again use the recipe from Section <a href="#subsecMaking-Low-Degree-Algorithm">2.2</a> and the Moment-Matching Tester to get a ${\text{poly}(d/\varepsilon)}$-time algorithm in Framework 3 based on the Averaging Algorithm? Conceptually, the Moment-Matching Tester checks that the distribution ${D_{\text{Examples}}}$ is indistinguishable from ${D_{\text{Assumption}}}$ by low-degree monomials. It is therefore unsurprising that this tester works well with the Low-Degree Algorithm, as this algorithm is based on finding the best-fitting polynomial. By the same token, one would not expect the Moment-Matching Tester to work well with tailor-made algorithms such as the Averaging Algorithm, as these algorithms do not use polynomials in any way.</p>
+<p>Surprisingly, a modified version of the Moment-Matching Tester can nevertheless be used in this way. First, we run one of these algorithms and obtain a hypothesis ${h(x)=\text{sign}(w\cdot x)}$. As in Section <a href="#subsecMaking-Low-Degree-Algorithm">2.2</a>, we need to decide whether to output the classifier ${h}$ or to run a slow Framework 1 Algorithm. This is again done by running a tester ${\mathcal{T}}$, but here the tester also uses the vector ${w}$ obtained prior to running the tester:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Strip Tester [<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7c319b62e2257b34cb0e1040ced2e007-Abstract-Conference.html">DKKLZ '23</a>, <a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>, <a href="https://openreview.net/forum?id=z6n1fKMMC1">GKSV '24</a>]:</b></p>
+<ul class="wp-block-list">
+<li>Given: access to independent examples from ${D_{\text{Examples}}}$, a reference distribution ${D_{\text{Assumption}}}$, unit vector ${w}$ in ${\mathbb{R}^{d}}$.</li>
+
+
+<li>Output: Accept or Reject.</li>
+</ul>
+<ol class="wp-block-list">
+<li>${S\leftarrow}$ {${\text{poly}(d/\varepsilon)}$ independent examples from ${D_{\text{Examples}}}$}.</li>
+
+
+<li>For all monomials ${m=\prod_{i}x_{i}^{\alpha_{i}}}$ of total degree at most ${O(1)}$ and integers ${i\in\left(-\frac{\sqrt{\log1/\varepsilon}}{\varepsilon},\frac{\sqrt{\log1/\varepsilon}}{\varepsilon}\right)}$:
+<ol class="wp-block-list">
+<li>Define<br><p>$\displaystyle \mathbf{1}_{w\cdot x\in[i\varepsilon,(i+1)\varepsilon]}=\begin{cases} 1 &amp; \text{if }w\cdot x\in[i\varepsilon,(i+1)\varepsilon]\\ 0 &amp; \text{otherwise.} \end{cases} $</p><br></li>
+
+
+<li>If ${\lvert\mathbb{E}_{x\sim S}[m(x)\mathbf{1}_{w\cdot x\in[i\varepsilon,(i+1)\varepsilon]}]-\mathbb{E}_{x\sim D_{\text{Assumption}}}[m(x)\mathbf{1}_{w\cdot x\in[i\varepsilon,(i+1)\varepsilon]}]\rvert&gt;\left(\varepsilon/d\right)^{O(1)}}$, output Reject and terminate.</li>
+</ol>
+</li>
+
+
+<li>If this step is reached, output Accept.</li>
+</ol>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>Essentially, the algorithm above breaks the ${d}$-dimensional space into strips along the vector ${w}$ and runs the degree-<b>${O(1)}$ </b>moment tester for each of the strips.</p>
+<p>Combining this Strip Tester with the Framework 2 algorithm of [<a href="https://proceedings.neurips.cc/paper/2020/hash/d785bf9067f8af9e078b93cf26de2b54-Abstract.html">DKTZ '20</a>], yields an algorithm in Framework 3 with prediction error ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ and run-time ${\text{poly}(d/\varepsilon)}$ [<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7c319b62e2257b34cb0e1040ced2e007-Abstract-Conference.html">DKKLZ '23</a>, <a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>, <a href="https://openreview.net/forum?id=z6n1fKMMC1">GKSV '24</a>], where ${\mathcal{C}}$ is the class of origin-centered linear classifiers.</p>
+<p>Moreover, like the Averaging Algorithm, this algorithm is <em>proper</em>, i.e. the hypothesis ${h}$ is itself a linear classifier. This addresses the second limitation of the Low Degree Algorithm we pointed out earlier.</p>
+<h3 class="wp-block-heading"><b>3.2 Assumption-Tolerance and the Spectral Tester. </b></h3>
+<p><a id="subsecAssumption-Tolerance-and-the"></a></p>
+<p>Finally, we briefly discuss some recent work on addressing the third limitation of the Moment-Matching Tester described in the beginning of Section <a href="#secGoing-Beyond-Low-Degree">3</a>. To recap, the limitation is that the Moment-Matching Tester might reject distributions that are very close to the distribution ${D_{\text{Assumption}}}$ but not exactly equal to it. To address this, the paper considers the following<sup class="fn"><a href="#5da9fe9e-2908-44f7-b5dd-3394397a0f9a" id="5da9fe9e-2908-44f7-b5dd-3394397a0f9a-link">11</a></sup> more stringent version of Framework 3:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Framework 4 [Tolerant Testable Framework]</b> For any ${D_{\text{Examples}}}$ and ${f_{\text{noisy labels}},}$ the learning algorithm should with high probability output a classifier ${h}$ with <a id="eq-optimality-guarantee.-1"></a></p>
+<p class="has-text-align-center">$\displaystyle \overbrace{\Pr_{x\sim D_{\text{Examples}}}[h(x)\neq f_{\text{noisy labels}}(x)]}^{\text{Prediction error of }h\text{.}}\leq\underbrace{\overbrace{\text{opt}_{\mathcal{C}}}^{\text{Optimal prediction error in }\mathcal{C}.}+\varepsilon}_{\text{Weaker guarantees such as O(}\text{opt}_{\mathcal{C}}\text{)+}\varepsilon\ \text{also considered.}}. \ \ \ \ \ (2)$</p>
+<p>Furthermore, for some absolute constant ${C}$, if ${\text{dist}_{\text{TV}}(D_{\text{Examples}},D_{\text{Assumption}})\leq C\varepsilon}$, then with high probability the learning algorithm should run in time ${T}$.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>In [<a href="https://papers.nips.cc/paper_files/paper/2024/hash/e209210eae282e23e305df49fbb2769c-Abstract-Conference.html">GSSV '24</a>], a general methodology is developed for designing algorithms in this more general framework. For example, when ${D_{\text{Assumption}}}$ is the Gaussian distribution and ${\mathcal{C}}$ is the class of linear classifiers, a run-time of ${d^{\tilde{O}(1/\varepsilon^{2})}}$ is achieved, matching the best algorithms in Frameworks 2 and 3.</p>
+<p>In brief, one of the key insights is that the degree-${k}$ Moment-Matching tester can often be replaced by what is called the <em>degree-${k}$ Spectral Tester</em>. Given a data-set ${S}$, this tester checks that</p>
+<p>$\displaystyle \max_{\text{degree}-k\text{ polynomial }p}\mathbb{E}_{x\sim S}[(p(x))^{2}]\leq O(1)\mathbb{E}_{x\sim D_{\text{Assumption}}}[(p(x))^{2}]. $</p>
+<p>The second insight is that the degree-${k}$ Spectral Tester can be implemented in time ${d^{O(k)}}$ using an eigenvalue computation. The final insight<sup class="fn"><a href="#d7bfd691-edf6-4468-9965-ab5b7dba918c" id="d7bfd691-edf6-4468-9965-ab5b7dba918c-link">12</a></sup> is that when ${\text{dist}_{\text{TV}}(D_{\text{Examples}},D_{\text{Assumption}})\leq C\varepsilon}$ one can remove ${O(\varepsilon)}$ fraction of elements from ${S}$ and have it pass the Spectral Tester. [<a href="https://papers.nips.cc/paper_files/paper/2024/hash/e209210eae282e23e305df49fbb2769c-Abstract-Conference.html">GSSV '24</a>] designs an algorithm that efficiently finds which ${O(\varepsilon)}$ fraction of elements needs to be removed from ${S}$ to achieve this.</p>
+<h2 class="wp-block-heading"><b>4. Other recent work. </b></h2>
+<p>This blog post focused on side-stepping the intractability of Framework 1 via making assumptions on the distribution ${D_{\text{Examples}}}$ and not making any assumptions on the labeling function ${f_{\text{noisy labels}}}$. Yet, improved algorithms are possible when the labeling function ${f_{\text{noisy labels}}}$ is also assumed to be well-behaved. For example, the <em>Random Classification Noise </em>assumption essentially presupposes that ${f_{\text{noisy labels}}}$ is formed by taking a hypothesis ${f}$ in the class ${\mathcal{C}}$ and flipping each function value with some probability ${\eta}$. The work of [<a href="https://arxiv.org/abs/2501.09189">GKSV '25</a>] gives algorithms for which (like in Framework 3) the failure of the Random Classification Noise assumptions can affect only the run-time rather than the accuracy guarantee. [<a href="https://arxiv.org/abs/2501.09189">GKSV '25</a>] also designs such algorithms for the <em>Massart Noise </em>assumption that is far more general than the Random Classification Noise assumption.</p>
+<p>The work of [<a href="https://papers.nips.cc/paper_files/paper/2024/hash/06e9029d3d4d6cee71c5d9b8502f891b-Abstract-Conference.html">STW '24</a>] shows how to use the Low-Degree Algorithm and the Moment-Matching Tester to get algorithms in Framework 3 for the challenging hypothesis class of polynomial threshold functions.</p>
+<p>The work of [<a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>] extends Framework 3 to families of distributions. Rather than being required to run in time ${T}$ only when ${D_{\text{Examples}}=D_{\text{Assumption}}}$ for a specific distribution ${D_{\text{Assumption}}}$, the algorithms are required to run in time ${T}$ when ${D_{\text{Examples}}}$ belongs to an entire family of distributions ${\mathcal{D}_{\text{Assumption}}}$. Designing such algorithms turns out to be intimately connected with the field of Sum-of-Squares relaxations [<a href="https://arxiv.org/abs/1711.07465">KS17</a>].</p>
+<p>[<a href="https://proceedings.mlr.press/v247/klivans24a.html">KKV24</a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/e209210eae282e23e305df49fbb2769c-Abstract-Conference.html">GSSV'24</a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f8238b414fce7d91fedb896253545300-Abstract-Conference.html">CKKSV'24</a>, <a href="https://proceedings.mlr.press/v247/klivans24b.html">KSV'24</a>] build on the approaches described here to <em>test distribution shift</em>, i.e. to test that the unlabeled data found during deployment of a classifier ${h}$ comes from the same distribution as the training data. Similar to the test in Section <a href="#subsecMaking-Low-Degree-Algorithm">2.2</a>, the test is required to either guarantee that ${h}$ has a good prediction accuracy on this new dataset, or to detect that the new dataset came from a data distribution that differs from the distribution used during training.</p>
+<h2 class="wp-block-heading"><b>5. Open Problems. </b></h2>
+<p>There are unsolved problems for all three frameworks we discussed today. Even in Framework 1, where there are still large gaps in our understanding of some basic problems:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Open problem 1: </b>Is there an algorithm in Framework 1 with accuracy ${\text{opt}_{\mathcal{C}}+\varepsilon}$ and run-time bound ${d^{O_{\varepsilon}(1)}}$, when ${\mathcal{C}}$ is the class of linear classifiers? What about algorithms with run-times ${2^{d^{o(1)}}}$ or ${2^{o(d)}}$ when ${\varepsilon}$ is fixed to be a small constant (say ${\varepsilon=0.01}$)?</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>To the best of our understanding, assuming the Exponential Time Hypothesis, the NP-hardness results of [<a href="https://ieeexplore.ieee.org/document/4031389">GR'06</a>, <a href="https://ieeexplore.ieee.org/document/4031391">FGKP'06</a>] imply that no ${2^{o(d)}}$-time algorithm exists for this problem for a <em>proper</em> learning algorithm, i.e. an algorithm that itself outputs a linear classifier. However, when general <em>improper </em>algorithms are considered (i.e. algorithms with no restrictions on what classifier they can produce), no such hardness result is known.</p>
+<p>The following is an open question in Framework 2:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Open problem 2: </b>Is there an algorithm in Framework 2 with accuracy ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ and run-time bound ${\text{poly}(d/\varepsilon)}$, when ${\mathcal{C}}$ is the class of linear classifiers and ${D_{\text{Assumption}}}$ is the uniform distribution over ${\left\{ \pm1\right\} ^{d}}$? What about algorithms with weaker accuracy bounds such as ${\widetilde{O}(\text{opt}_{\mathcal{C}})+\varepsilon}$ and ${O(\sqrt{\text{opt}_{\mathcal{C}}})+\varepsilon}$?</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>For a long time, we have had algorithms with run-time ${\text{poly}(d/\varepsilon)}$ and accuracy ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ when ${D_{\text{assumption}}}$ is the standard Gaussian distribution [<a href="https://dl.acm.org/doi/10.1145/2591796.2591839">ABL '14</a>, <a href="https://proceedings.neurips.cc/paper/2020/hash/d785bf9067f8af9e078b93cf26de2b54-Abstract.html">DKTZ '20</a>, <a href="https://proceedings.mlr.press/v162/diakonikolas22b.html">DKTZ '22</a>]. Ultimately, one would hope to achieve this for all product distributions over ${\mathbb{R}^{d}}$ and not only the Gaussian distribution, but even for the uniform distribution over ${\left\{ \pm1\right\} ^{d}}$ such algorithms are yet to be developed.</p>
+<p>Finally, the following is an open question in Framework 3:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p><b>Open problem 3: </b>Is there an algorithm in Framework 3 with accuracy ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ and run-time bound ${\text{poly}(d/\varepsilon)}$, when ${\mathcal{C}}$ is the class of general linear classifiers and ${D_{\text{Assumption}}}$ is the standard Gaussian distribution?</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<p>Note that [<a href="https://proceedings.mlr.press/v247/diakonikolas24a.html">DKLZ'24</a>] gives an algorithm with a run-time bound ${\text{poly}(d/\varepsilon)}$ and accuracy ${O(\sqrt{\text{opt}_{\mathcal{C}}})+\varepsilon}$, [<a href="https://dl.acm.org/doi/10.1145/3564246.3585117">RV '23</a>, <a href="https://dl.acm.org/doi/10.1145/3564246.3585206">GKK '23</a>] give algorithms with accuracy ${\text{opt}_{\mathcal{C}}+\varepsilon}$ and run-time ${d^{\tilde{O}(1/\varepsilon^{2})}}$. As mentioned earlier, [<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7c319b62e2257b34cb0e1040ced2e007-Abstract-Conference.html">DKKLZ '23</a>, <a href="https://papers.nips.cc/paper_files/paper/2023/hash/204d9a9a4816a45909010587ffc3204b-Abstract-Conference.html">GKSV '23</a>, <a href="https://openreview.net/forum?id=z6n1fKMMC1">GKSV '24</a>] give algorithms with accuracy ${O(\text{opt}_{\mathcal{C}})+\varepsilon}$ but only when ${\mathcal{C}}$ is the class of <em>origin-centered</em> linear classifiers.</p>
+<p> <strong>Acknowledgements </strong></p>
+<p>We are grateful to Gautam Kamath, Adam Klivans, and Ronitt Rubinfeld for their valuable feedback on a draft of this blog post.</p>
+<p><b>Footnotes</b></p>
+<ol class="footnotes"><li id="15aafd02-c12c-4db6-b4a0-4f893efdd1a6">A proof sketch: Draw ${N^{2}}$ samples ${S}$ from the Gaussian distribution and let ${D_{\text{sub-sample}}}$ be uniform over ${S}$. The distribution ${D_{\text{sub-sample}}}$ is ${\Omega(1)}$-far from Gaussian in total variation distance, but it can be shown that ${\Omega(N)}$ samples are necessary to distinguish such ${D_{\text{sub-sample}}}$ from the Gaussian distribution. We can take ${N}$ to be arbitrarily large, so no finite-sample tester exists. <a href="#15aafd02-c12c-4db6-b4a0-4f893efdd1a6-link">↩</a></li><li id="30a9afd3-f30d-4c82-8879-cc2de2a0d64c">One can also consider labels ${\left\{ y_{i}\right\} }$ that are themselves random variables rather than a deterministic function of example ${x}$. Everything is this blog post will apply to that setting as well. <a href="#30a9afd3-f30d-4c82-8879-cc2de2a0d64c-link">↩</a></li><li id="ebba8fcb-f5da-491f-bd59-92e53a33a4bc">Throughout blog post, we will assume a success probability of (say) ${0.99}$. This probability can be improved to ${1-\delta}$ by repeating the process ${\log1/\delta}$ times and selecting the classifier that does best on a fresh set of samples. <a href="#ebba8fcb-f5da-491f-bd59-92e53a33a4bc-link">↩</a></li><li id="a367653b-0bd9-4068-ac43-a1ec745f36d5">Note: even for this easier task, no algorithm is known in Framework 2 with run-time better than ${2^{O(d)}}$. <a href="#a367653b-0bd9-4068-ac43-a1ec745f36d5-link">↩</a></li><li id="e18fc90b-639d-4ee0-bce9-3c77a7eaa096">Henceforth, for simplicity, when we say ``a Framework 3 algorithm ${\mathcal{A}}$ runs in time ${T}$'' we really mean ``${\mathcal{A}}$ runs in time ${T}$ when ${D_{\text{Examples}}=D_{\text{Assumption}}}$'' as Framework 3 does not require a run-time bound when ${D_{\text{Examples}}\neq D_{\text{Assumption}}}$. <a href="#e18fc90b-639d-4ee0-bce9-3c77a7eaa096-link">↩</a></li><li id="f0bd6d70-92ae-44be-9cd5-09cb8b45e961">If the algorithm runs longer than ${T}$ or fails to output a classifier, stop and go to last step. <a href="#f0bd6d70-92ae-44be-9cd5-09cb8b45e961-link">↩</a></li><li id="e24c404f-9465-416b-9d59-3feddcf98899">The tester below generalizes the tester of [<a href="https://www.sciencedirect.com/science/article/pii/S0020019003003594">AGM '03</a>, <a href="https://dl.acm.org/doi/abs/10.1145/1250790.1250863">AAKMRX '07</a>, <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol116-approx-random2018/LIPIcs.APPROX-RANDOM.2018.54/LIPIcs.APPROX-RANDOM.2018.54.pdf">OZ '18</a>] for testing ${k}$-wise independence. <a href="#e24c404f-9465-416b-9d59-3feddcf98899-link">↩</a></li><li id="5da7233e-676e-42f9-8bc5-41c5198adc8a">Inspecting the general recipe described in this section, we see that, strictly speaking, to execute this recipe one needs not only a tester ${\mathcal{T}}$ but also an algorithm ${\mathcal{A}'}$ for class ${\mathcal{C}}$ in Framework 1 (which is allowed to be very slow). Existence of such ${\mathcal{A}'}$ is a very mild condition and holds for all concept classes ${\mathcal{C}}$ for which this problem has been considered. <a href="#5da7233e-676e-42f9-8bc5-41c5198adc8a-link">↩</a></li><li id="010dd730-d676-4dad-b414-d8513a155208">To do this, one needs to show that none of the coefficients of ${p_{\text{up}}(x)-p_{\text{down}}(x)}$ is too large, which turns out to be true. <a href="#010dd730-d676-4dad-b414-d8513a155208-link">↩</a></li><li id="8efb53cb-cccd-41c3-ae64-7e218cc109e9">For the rest of this subsection we will refer to Standard Gaussian distribution as simply Gaussian and origin-centered linear classifiers as simply linear classifiers. <a href="#8efb53cb-cccd-41c3-ae64-7e218cc109e9-link">↩</a></li><li id="5da9fe9e-2908-44f7-b5dd-3394397a0f9a">The definition is inspired by the setting of tolerant property testing [<a href="https://www.sciencedirect.com/science/article/pii/S0022000006000444">PRR06</a>]. <a href="#5da9fe9e-2908-44f7-b5dd-3394397a0f9a-link">↩</a></li><li id="d7bfd691-edf6-4468-9965-ab5b7dba918c">This last insight is closely related to the method used in [<a href="https://dl.acm.org/doi/abs/10.1145/3188745.3188754">DKS18</a>] to solve a different problem. <a href="#d7bfd691-edf6-4468-9965-ab5b7dba918c-link">↩</a></li></ol>
+<p></p>

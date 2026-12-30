@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Website styles adapted from Mentor by BootstrapMade.com, https://bootstrapmade.com/license/ -->
+  <meta name="robots" content="noindex">
+  <title>Incentivizing &#34;Desirable&#34; Effort in Strategic Classification · Learning Theory Alliance</title>
+  <link rel="icon" href="../../../../../assets/img/logo.png">
+  <link rel="stylesheet" href="../../../../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../../../assets/css/blog.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
+  <script defer src="../../../../../assets/js/main.js"></script>
+<script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {enableMenu: false}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+<header id="header" class="fixed-top">
+  <div class="container d-flex align-items-center">
+    <div class="logo mr-auto">
+      <img src="../../../../../assets/img/logo.png" width="56" height="56" alt="">
+      <a href="../../../../../index.html">Learning Theory Alliance</a>
+    </div>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../../../../../index.html">Home</a>
+      <details>
+        <summary>About</summary>
+        <div>
+          <a href="../../../../../mission.html">Mission</a>
+          <a href="../../../../../team.html">Team</a>
+          <a href="../../../../../code.html">Code of conduct</a>
+        </div>
+      </details>
+      <details>
+        <summary>Events</summary>
+        <div>
+          <a href="../../../../../events.html">All events</a>
+          <strong>2026 Events</strong>
+          <a href="../../../../../fall26.html">Fall 2026 Mentorship Workshop</a>
+          <a href="../../../../../colt26.html">COLT 2026 Mentoring Event</a>
+          <strong>2025 Events</strong>
+          <a href="../../../../../fall25.html">Fall 2025 Mentorship Workshop</a>
+          <a href="../../../../../eurips25.html">EurIPS 2025 Social</a>
+          <a href="../../../../../neurips25.html">NeurIPS 2025 Social</a>
+          <a href="../../../../../colt25.html">COLT 2025 Mentoring Event</a>
+          <strong>2024 Events</strong>
+          <a href="../../../../../neurips24.html">NeurIPS 2024 Social</a>
+          <a href="../../../../../fall24.html">Fall 2024 Mentorship Workshop</a>
+          <a href="../../../../../spring24.html">Spring 2024 Mentorship Workshop</a>
+          <strong>2023 Events</strong>
+          <a href="../../../../../fall23.html">Fall 2023 Mentorship Workshop</a>
+          <a href="../../../../../colt23.html">COLT 2023 Mentorship Panel</a>
+          <strong>2022 Events</strong>
+          <a href="../../../../../fall22.html">Fall 2022 Mentorship Workshop</a>
+          <a href="../../../../../colt22.html">COLT 2022 Mentorship Panel</a>
+          <a href="../../../../../alt22.html">ALT 2022 Mentorship Workshop</a>
+          <strong>2021 Events</strong>
+          <a href="../../../../../alt.html">ALT 2021 Mentorship Workshop</a>
+          <a href="../../../../../highlights.html">ALT 2021 Highlights</a>
+          <a href="../../../../../colt.html">COLT 2021 Mentorship Workshop</a>
+          <a href="../../../../../gradsupport.html">Graduate Applications Support Program 2021</a>
+        </div>
+      </details>
+      <details>
+        <summary>Community</summary>
+        <div>
+          <a href="../../../../../blog/index.html">Blog</a>
+          <a href="../../../../../podcast.html">Podcast</a>
+          <a href="../../../../../officehours.html">Office Hours</a>
+        </div>
+      </details>
+      <a href="../../../../../resources.html">Resources</a>
+      <a href="../../../../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>  <main id="main">
+<article class="wrap story">
+  <a class="more" href="../../../../../blog/index.html">← All posts</a>
+  <h1>Incentivizing &#34;Desirable&#34; Effort in Strategic Classification</h1>
+<p class="author">Diptangshu Sen and Juba Ziani</p>  <time class="date" datetime="2025-08-11">August 11, 2025</time>
+  <div class="body"><p>Today's post, by <a href="https://sites.google.com/view/dsen">Diptangshu Sen</a> and <a href="https://sites.gatech.edu/juba-ziani/">Juba Ziani</a>, is about strategic classification: the interesting setting where incentives and rational agents enter the learning process. Read on to learn more!</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<h2 class="wp-block-heading"><strong>A gentle introduction to Strategic Classification</strong></h2>
+<p>Machine learning systems are ubiquitous in many aspects of our lives. In recent years, they have been increasingly used to <em>assist</em> and sometimes even entirely <em>replace</em> human decision-making. AI tools have found large-scale use in many high-stakes settings that impact human lives long-term, like loan applications, university admissions, and criminal justice to name a few.</p>
+<p>These systems may be complicated, but at their core, they usually function in the following way. First, a machine learning algorithm takes an agent's features as input — for example, an individual's financial history if they are going up for a mortgage. Then, the algorithm maps these features to an output in the form of either i) a score (e.g., credit scores in the United States) or ii) a decision (e.g., whether an individual is approved for a loan). In the second case, we talk about a <em>positive classification outcome</em> if the applicant gets the loan, and a <em>negative classification outcome</em> if they do not. Typically, much of these AI tools make the (implicit or explicit) assumption that the input data is independently and identically (i.i.d.) distributed. The i.i.d. assumption is central to guarantees like unbiasedness and generalization that these tools often claim to provide.</p>
+<p>Unfortunately, real life is not this clean. Even absent human behavior, typical datasets do not satisfy the i.i.d. assumption: datasets are often inherently biased, incomplete, and unbalanced due to uneven data collection and sampling biases; data points may be correlated; labels and annotations (especially when done by humans) may be inconsistent; test and deployment data might be from a different distribution from the training data; datasets are not static and may evolve over time; etc. While the previous list is non-exhaustive, it aims to give the reader a sense of the variety and the complexity of reasons why typical assumptions in machine learning may fail.</p>
+<p>The focus of this blog is, however, to tie this failure to <em>human behavior</em>. In particular, when faced with high-stakes decisions that can inform their lives or careers in the long term, humans tend to be <em>strategic</em>. By strategic, we mean that an individual may not face the classifier at face value and accept whatever decisions comes out of it. Instead, they may try to influence and steer the decision-making tool towards a positive scoring or classification outcome. In particular, individuals may try to modify their features in order to improve their outcomes — e.g., opening new credit card accounts to lower credit usage, which would improve their credit score (in fact, a quick internet search yields dozens of websites giving individuals financial advice on how to improve their credit score at minimal cost and effort). Change in features induces a <em>distribution shift</em> in the input data faced by the classifier, meaning it may be making decisions on data that significantly differs from its training data, leading to inaccuracies, loss of efficiency, and potential societal harms. The area of research that aims to understand how strategic human behavior affects classification outcomes was pioneered by <a href="https://dl.acm.org/doi/abs/10.1145/2840728.2840730">Hardt et al. (2016)</a> and coined <strong><em>Strategic Classification</em></strong>.</p>
+<h2 class="wp-block-heading"><strong>Beyond Traditional Strategic Classification</strong></h2>
+<p>The current blog aims to study recent developments in strategic classification that aim to take it one step closer to reality, and focuses on our recent work <a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a>. This mandates some context: what is the current state of strategic classification, and what are the current gaps with reality? We identify two main gaps below that our work aims to address.</p>
+<p><strong>Gaming vs Improvement.</strong> The initial view of <a href="https://dl.acm.org/doi/abs/10.1145/2840728.2840730">Hardt et al. (2016)</a> was that humans systematically try to <em>game</em> the system, i.e., humans try to "lie" about their features in order to trick the classifier into making wrong decisions (in their favor). This can, for example, be seen as a student cheating on a problem set or an individual artificially inflating their credit score by opening dummy credit card accounts. However, agents may modify their features in ways that are, in fact, <em>valuable</em>: a student may decide to invest more effort reviewing the material or engaging with a course to improve their grade; a loan applicant may start paying their bills consistently and on time to increase their credit score. In the space of strategic classification, it is important to distinguish what is <em>gaming</em> the classifier and what is<em> investing in legitimate improvements</em> to pass the classifier.</p>
+<p>This distinction between gaming vs improvement has been studied in the literature (<a href="https://proceedings.mlr.press/v119/miller20b/miller20b.pdf">Miller et al. (2020)</a>, <a href="https://proceedings.mlr.press/v119/shavit20a/shavit20a.pdf">Shavit et al. (2020)</a>, <a href="https://dl.acm.org/doi/pdf/10.1145/3417742">Kleinberg and Raghavan (2020)</a>, <a href="https://proceedings.mlr.press/v130/bechavod21a/bechavod21a.pdf">Bechavod et al. (2021)</a>). One aspect that all these works have in common is the way they model this important distinction: i.e., via a <em>causal graph</em>. Causality provides a natural framework to understand the <em>causes</em> behind changes in features. For example, a student may have improved their performance in class, but this may either be because they studied harder or because they cheated on homeworks. Causality allows us to present such <em>potentially unobserved actions </em>(cheating vs studying) as causal roots of the <em>observed</em> features (improved performance) faced by a classifier. Our recent work adopts such a causal framework.</p>
+<p>Our work proposes a slightly different distinction than gaming vs improvement, instead focusing on desirable and undesirable effort. While these concepts are closely connected (gaming can often be seen as undesirable), the concepts do not exactly map one-to-one. Even some forms of improvement might be considered undesirable by a learner; for a concrete example, see our experimental case study which focuses on lowering the risk of cardiovascular disease (CVD)---there, we take a common view in the medical field that while both pharmaceutical and lifestyle interventions can both significantly lower one's risk of CVD, lifestyle interventions, largely free of side effects, are preferred as a first line of prevention. </p>
+<p><strong>Incomplete Information.</strong> Recently, there has been some interest in studying the problem of strategic classification when agents have imperfect or incomplete information about the classifier (<a href="https://proceedings.mlr.press/v139/ghalme21a/ghalme21a.pdf">Ghalme et al. (2021)</a>, <a href="https://proceedings.mlr.press/v162/bechavod22a/bechavod22a.pdf">Bechavod et al. (2022)</a>, <a href="https://arxiv.org/pdf/2402.08758">Cohen et al. (2024)</a>, <a href="https://dl.acm.org/doi/pdf/10.1145/3715275.3732056">Ebrahimi et al. (2024)</a>). This is highly relevant in practice — in most real-life settings, the deployed classifier is unknown or only partially known to agents for a multitude of reasons. This may be because of privacy reasons that prevent model or training data transparency; high model complexity (think neural nets or large language models); or the model being proprietary. Think for example of credit scoring rules; it is generally understood which features are important (length of credit history; number of credit accounts; history of repayment of loans or credit; borrowing history; credit utilization; etc.), but it is not fully understood i) how each of these features are rated and ii) how they are put together into a single numerical score.</p>
+<p>Another major source of uncertainty, that has not been studied in the context of strategic classification to the best of our knowledge, arises from agents not fully knowing the causal relationship between features. Going back to our running case study, an individual may know that reducing their alcohol consumption would lower their risk of CVD, but may not know the exact strength of this causal relationship. In fact, there is still a lot of debate on whether obesity is a cause of CVD or a symptom of related metabolic conditions, and what the specific causal path between obesity and CVD is. This can in turn impede their ability to understand how the effort they invest translates into a change in features, and to choose a reliable course of action to improve their outcomes. To the best of our knowledge, our paper <a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a> is the first to propose a framework that can model agents with uncertainty about both the deployed classifier <em>and</em> the underlying causal graph.</p>
+<h2 class="wp-block-heading">Our Work (<a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a>)</h2>
+<p><strong>Problem Setting </strong></p>
+<p><strong>Model. </strong>Each agent in our model is represented by a feature vector $x \in \mathbb{R}^{d}$ where $d$ is the dimension of the feature space $\mathcal{F}$. All features in $\mathcal{F}$ are embedded on a causal graph $\mathcal{G}$ which is assumed to be weighted, directed and acyclic. Each node of the graph represents a feature in $\mathcal{F}$, while each edge weight captures the degree to which effort investment in the out-node affects the value of the in-node (Figure 1).</p>
+<p>Now, the principal or learner deploys a linear classifier $h_0 \in \mathbb{R}^d$ which works as follows: for any agent with features $x$, the classifier computes a score $s = h_0^{\top}x$ and classifies the agent a `PASS' if $s \geq \tau$ (where $\tau$ is a pre-determined exogenous threshold). If however, an agent FAILS, the classifier informs her the gap $\alpha$ by which she failed to help the agent take corrective action.</p>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-960" src="../../../../wp-content/uploads/2025/06/schematic_C1.png"><figcaption class="wp-element-caption">Figure 1: Toy causal graph with a computation of the contribution matrix $\mathbb{C}$.</figcaption></figure>
+<p>The agent's decision problem is the following:<em> Given $\alpha$, how does she modify her features in order to obtain a positive classification outcome?</em> There are two aspects that make this decision non-trivial:</p>
+<ol class="wp-block-list">
+<li>Since features are not independent, modifying one may directly or indirectly modify another feature. We measure the <em>importance</em> of a feature by its ability to affect other features. Intuitively, modifying an ``important" feature appears to be more beneficial because it creates a cascading effect by simultaneously improving many features. We capture this phenomenon using a <strong>contribution matrix</strong> $\mathbb{C} \in\mathbb{R}^{d \times d}$. The contribution matrix is very useful because it helps to map any effort vector $e \in \mathbb{R}^d$ to change $\Delta x$ in feature vector $x$ via a linear transformation, i.e., $\Delta x = \mathbb{C}^{\top}e$. We also show that $\mathbb{C}$ can be computed efficiently using the adjacency matrix of the causal graph.</li>
+
+
+<li>The other aspect is that investing any effort incurs cost. Additionally, there may be cost-heterogeneity across features, i.e., it may cost more to invest unit effort into some features compared to others.<mark class="has-inline-color has-vivid-red-color"> </mark><mark class="has-inline-color has-black-color">For instance, in the earlier loan example, paying off existing debts in a timely manner <em>requires consistent effort</em> on the part of the agent over a long period, while opening new credit card accounts often <em>only requires a few clicks</em>. </mark>In our work, we primarily use weighted $\ell_p$-norm costs ($p \geq 1$) for agents:</li>
+</ol>
+<p class="has-text-align-center">$\textsf{Cost}(e) = \left(\sum_{f \in \mathcal{F}} c_f |e_f|^p \right)^{1/p} \quad \text{where} \quad c_f &gt; 0~\forall~f \in \mathcal{F}$.</p>
+<p> The agent's goal is, therefore, to <em>find the optimal effort vector $e^*$ that minimizes her cost while reliably ensuring a positive classification outcome</em>.</p>
+<p><strong>Desirable vs Undesirable Effort Profiles. </strong>We have already motivated why all effort profiles are not the same — in the sense that some may be more <em>desirable</em> than others. The principal (entity who owns/deploys the classifier) naturally has incentives to design classifiers the induce desirable effort from agents. The principal, in our setting, gets to decide which types of efforts or which features they deem desirable; our framework makes no assumption about how the principal makes this decision, and takes the sets of desirable and undesirable features as an input.</p>
+<p>We adopt one of the examples in (<a href="https://dl.acm.org/doi/pdf/10.1145/3417742">Kleinberg and Raghavan 2020)</a> to illustrate this point. Consider a course where students are evaluated based on two metrics (in our context, features): their understanding of the course material and performance on tests/assignments. The professor's goal is to incentivize students to invest more effort in the former (studying) rather than just the latter (rote-learning or cheating). There is a clear distinction between desirable and undesirable features from the professor's (principal's) perspective.</p>
+<p class="has-text-align-left">Formally, we model this as a partition of the set of features $\mathcal{F}$ into the set of desirable features $\mathcal{D}$ and the set of undesirable features $\mathcal{U}$. Subsequently, for a given $\beta \in (0, 1]$, an effort profile can be deemed $\beta$-desirable if and only if the magnitude of effort invested in desirable features is at least a fraction $\beta$ of the total magnitude of effort, i.e., </p>
+<p class="has-text-align-center">$\Vert e_{\mathcal{D}} \Vert_2 \geq \beta \Vert e \Vert_2,$</p>
+<p class="has-text-align-left">where $e_{\mathcal{D}}$ refers to the effort vector $e$ restricted only to coordinates in $\mathcal{D}$. This framework provides the principal a structured way to reason about desirability of agent effort profiles, and generalizes the distinction of gaming vs improvement from previous work. The concept of desirability can be further refined by giving different weights to different desirable vs undesirable features at no cost to the generality of our results. </p>
+<p><strong>Main Results </strong></p>
+<p>Uncertainty or lack of information plays a key role in determining how agents best respond to the classifier. This, in turn, directly influences how the principal should design the classifier if the final goal is to induce desirable effort from agents. To the best of our knowledge, our work is the first to bring uncertainty to the study of incentivizing desirable effort in causal strategic classification problems. In particular, we try to answer two key questions under complete and incomplete information settings:<br></p>
+<ol class="wp-block-list">
+<li>How does a strategic agent choose their optimal effort profile?</li>
+
+
+<li>What are the properties of the design space of ``desirable" classifiers ?</li>
+</ol>
+<p>There are two main sources of uncertainty in our setting: the principal's classifier and the feature causal graph. We model uncertainty as agents having Gaussian priors over the classifier weights and the edge weights of the causal graph (while graph topology is assumed common knowledge). This model captures a significant spectrum of uncertainty, including <em>complete information</em>, <em>partially incomplete information </em>(uncertainty lies in either the classifier or the causal graph but not both), and <em>total incomplete information</em> (with uncertainty over both the classifier and the causal graph).</p>
+<p><strong>Complete Information. </strong>In this case, every agent has complete information about the classifier $h_0$ and the causal graph $\mathcal{G}$. This leads to the following optimization problem for the agent to choose her effort vector $e^*$:</p>
+<p class="has-text-align-center">$e^* = \arg \min_{e \geq 0} \quad \textsf{Cost}(e) \quad \text{s.t.} \quad h_0^{\top}(\mathbb{C}^{\top}e) \geq \alpha.$</p>
+<p>Recall that $\mathbb{C}^{\top}e$ is the change in the agent's feature vector when she invests effort $e$. We provide a complete characterization of $e^*$ for all $\ell_p$-norm cost functions with $p \geq 1$. Importantly, the cost function does have a major influence on the structure of the optimal effort profile. While it is sufficient for the agent to invest all effort in exactly one feature for weighted $\ell_1$-norm costs, any other $\ell_p$-norm cost with $p \geq 1$ requires effort investment along all features with non-trivial importance. We build on these results to present our main theorem in the complete information setting, which fully characterizes the design space of $\beta$-desirable classifiers for the principal for all $\ell_p$-norm costs with $p \geq 1$:</p>
+<p><em><strong>Theorem 1.</strong> For any $\beta \in (0, 1]$ and a $\ell_p$-norm cost function (where $p \geq 1)$, the agent's best response is always a $\beta$-desirable effort profile if and only if:</em></p>
+<ol class="wp-block-list">
+<li><em>$\max_{f \in \mathcal{D}} \frac{(\mathbb{C} h_0)_f}{c_f} &gt; \max_{f \in \mathcal{U}} \frac{(\mathbb{C} h_0)_{f}}{c{f}}$ when $p = 1$; and </em></li>
+
+
+<li><em>$\left[ \sum_{f \in \mathcal{D}} \left( \frac{(\mathbb{C} h_0)_f}{c_f} \right)^{2/(p-1)} \right]^{1/2} \geq \frac{\beta}{\sqrt{1-\beta^2}} \left[ \sum_{f \in \mathcal{U}} \left( \frac{(\mathbb{C} h_0)_f}{c_f} \right)^{2/(p-1)} \right]^{1/2}$ when $p &gt; 1$,</em></li>
+</ol>
+<p><em>with $\mathcal{D}$ and $\mathcal{U}$ representing the set of desirable and undesirable features respectively.</em></p>
+<p>This is a strong result in the sense that it provides the principal with necessary and sufficient conditions to find desirable classifiers for a broad class of agent cost functions. At this point, it is important to highlight the differences of our results with those of (<a href="https://dl.acm.org/doi/pdf/10.1145/3417742">Kleinberg and Raghavan 2020)</a>. For their main result, they show that given any effort profile, it is possible to check whether there exists a classifier that can induce that profile. Further, if such a classifier exists, then there must also exist a linear classifier which induces the same profile. This result relies on <em>agents having linear cost functions</em>, as is the case in (<a href="https://dl.acm.org/doi/pdf/10.1145/3417742">Kleinberg and Raghavan 2020)</a>. Our paper <a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a> further demonstrates that the picture changes when agent cost functions come from a slightly more general class (for example, all $\ell_p$-norms with $p \geq 1$). In particular, we show that agent best responses can now belong in the interior of the effort polytope (instead of just at corner points) which makes the principal's task of finding a desirable classifier more challenging. Further, we introduce a general concept of <em>desirability</em> <em>of effort profiles</em> which enables us to identify conditions on the <em>entire space of desirable classifiers</em> that always induce such effort profiles, parametrized by $\beta$.</p>
+<p>Despite the closed-form characterization of the design space of ``good" classifiers as provided in Theorem 1, this space is, quite unfortunately, <em>non-convex</em> in the general case. This is grim because it essentially implies that searching for desirable classifiers while also optimizing for accuracy is likely to be difficult. We show heuristic ways to circumvent this issue in the full version of our paper <a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a>.</p>
+<p><strong>Incomplete Information.</strong> The incomplete information setting comes with a fresh set of challenges. First of all, unlike the complete information setting, it is <em>no longer guaranteed</em> that an agent can always pass the classifier with sufficient effort. The agent's goal is, therefore, to choose an effort profile which passes the classifier <em>with high probability</em>. The introduction of probabilistic constraints makes the agent's optimization problem significantly more involved. And if agents cannot best respond reliably, the question of finding classifiers that can induce them to behave desirably is even harder. We will briefly touch upon our main results in this setting.</p>
+<p>While the agent's optimization problem is non-convex (and likely to be hard) under total incomplete information, we show that there are some <em>settings with partial uncertainty</em> where the problem is still convex and can be solved efficiently. In special cases, the optimal effort profile also has a nice structure: the agent is found to prioritize effort investment in features with high mean importance (as expected) and actively avoid investing effort into features for which she has a high degree of uncertainty (high variance in importance). This enables us to characterize conditions on the classifier which can induce desirable agent behavior under uniform uncertainty across features. Perhaps more interestingly, this observation also generalizes to much broader settings with incomplete information which we demonstrate with numerical experiments using data from a medical study looking at cardio-vascular disease risk in adults. </p>
+<p><strong>Case Study.</strong> Our experimental study focuses on a setting where the principal is trying to reduce a population’s risk of cardiovascular disease (CVD). To do so, we identify relevant features and build a causal graph based on the recent medical study by <a href="https://www.nature.com/articles/s41598-024-80091-0.pdf">Hasani et al. (2024)</a>. We exclude immutable features such as age, gender and ethnicity, focusing instead on eight modifiable features: alcohol consumption, diet, physical activity, smoking, diabetes mellitus (DM), hyperlipidemia (HPL), hypertension (HPT), and obesity. Among these, we designate as desirable the features corresponding to lifestyle interventions—namely, alcohol, diet, physical activity, and smoking over those corresponding to medical conditions or interventions (DM, HPL, HPT, and obesity).</p>
+<figure class="wp-block-image aligncenter size-large is-resized"><img loading="lazy" decoding="async" alt="" class="wp-image-998" src="../../../../wp-content/uploads/2025/06/causal_graph1-1.png"><figcaption class="wp-element-caption">Figure 2: Causal graph adopted from (<a href="https://www.nature.com/articles/s41598-024-80091-0.pdf">Hasani et al. 2024)</a>.</figcaption></figure>
+<p>This is a carefully chosen example because it highlights how our framework can model scenarios beyond just gaming and improvement. Observe that in this example, neither lifestyle interventions nor medical interventions can be classified as ``gaming" behavior. However, lifestyle interventions are clearly more desirable because medical interventions are often associated with long-term unfavorable side effects. In our experiments, we focus exclusively on the incomplete information setting, exploring how different kinds of classifiers can induce hugely varying levels of desirable effort from strategic agents and quantifying the achievable limits of desirable behavior as a function of uncertainty. These experiments provide key insights on how a principal can incentivize desirable effort from agents, even under general settings of incomplete information. For more details, we refer the reader to our paper <a href="https://arxiv.org/abs/2502.06749">Efthymiou et al. (2025)</a>.</p>
+<h2 class="wp-block-heading">References</h2>
+<ol class="wp-block-list">
+<li>Yahav Bechavod, Katrina Ligett, Steven Wu, and Juba Ziani. Gaming helps! learning from strategic interactions in natural dynamics. In International Conference on Artificial Intelligence and Statistics, pages 1234–1242. PMLR, 2021.</li>
+
+
+<li>Yahav Bechavod, Chara Podimata, Steven Wu, and Juba Ziani. Information discrepancy in strategic learning. In International Conference on Machine Learning, pages 1691–1715. PMLR, 2022.</li>
+
+
+<li>Lee Cohen, Saeed Sharifi-Malvajerdi, Kevin Stangl, Ali Vakilian, and Juba Ziani. Bayesian strategic classification. arXiv preprint arXiv:2402.08758, 2024.</li>
+
+
+<li>Raman Ebrahimi, Kristen Vaccaro, and Parinaz Naghizadeh. The double-edged sword of behavioral responses in strategic classification: Theory and user studies. arXiv preprint arXiv:2410.18066, 2024.</li>
+
+
+<li>Valia Efthymiou, Chara Podimata, Diptangshu Sen, and Juba Ziani. Incentivizing desirable effort profiles in strategic classification: The role of causality and uncertainty. arXiv preprint arXiv:2502.06749, 2025.</li>
+
+
+<li>Ganesh Ghalme, Vineet Nair, Itay Eilat, Inbal Talgam-Cohen, and Nir Rosenfeld. Strategic classification in the dark. In International Conference on Machine Learning, pages 3672– PMLR, 2021.</li>
+
+
+<li>Moritz Hardt, Nimrod Megiddo, Christos Papadimitriou, and Mary Wootters. Strategic classification. In Proceedings of the 2016 ACM conference on innovations in theoretical computer science, pages 111–122, 2016.</li>
+
+
+<li>Wan Shakira Rodzlan Hasani, Kamarul Imran Musa, Xin Wee Chen, and Kueh Yee Cheng. Constructing causal pathways for premature cardiovascular disease mortality using directed acyclic graphs with integrating evidence synthesis and expert knowledge. Scientific Reports, 14(1):28849, 2024.</li>
+
+
+<li>Jon Kleinberg and Manish Raghavan. How do classifiers induce agents to invest effort strategically? ACM Transactions on Economics and Computation (TEAC), 8(4):1–23, 2020.</li>
+
+
+<li>John Miller, Smitha Milli, and Moritz Hardt. Strategic classification is causal modeling in disguise. In International Conference on Machine Learning, pages 6917–6926. PMLR, 2020.</li>
+
+
+<li>Yonadav Shavit, Benjamin Edelman, and Brian Axelrod. Causal strategic linear regression. In International Conference on Machine Learning, pages 8676–8686. PMLR, 2020.</li>
+</ol>
+</div>
+  <a class="more" href="../../../../../blog/index.html">← All posts</a>
+</article>
+  </main>
+  <footer id="footer">
+    <div class="container">
+      <a href="https://groups.google.com/g/let-all">Join our mailing list</a>
+      <a href="../../../../../contact.html">Contact</a>
+    </div>
+  </footer>
+  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+</body>
+</html>

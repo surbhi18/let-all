@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "ALT 2021 Highlights" %}
+{% set description = "Highlights from the ALT 2021 Mentorship Workshop showcasing success stories and testimonials from participants in the learning theory community." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>ALT 2021 Highlights</h1>
+    <p>We organized a written account of ALT along with the ALT Mentorship Workshop titled “ALT Highlights” which summarizes the research presented at ALT, interviews with the keynote speaker and much more. Please check out the <a href="blog/index.html">blog</a> for the posts!</p>
+  </div>
+</div>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Editor</p>
+    </div>
+    <div class="row">
+      {{ person("Gautam Kamath", "http://www.gautamkamath.com", "Assistant Professor, University of Waterloo CS", "assets/img/highlights/gautam.webp") }}
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers-2">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Journalists</p>
+    </div>
+    <div class="row">
+      {{ person("Kush Bhatia", "https://people.eecs.berkeley.edu/~kush/", "PhD Student, UC Berkeley CS", "assets/img/highlights/kush.webp") }}
+      {{ person("Sutanu Gayen", "https://www.comp.nus.edu.sg/~sutanu/", "Postdoctoral Fellow, NUS", "assets/img/highlights/sutanu.jpg") }}
+      {{ person("Margalit Glasgow", "https://web.stanford.edu/~mglasgow/", "PhD Student, Stanford CS", "assets/img/highlights/margalit.jpg") }}
+      {{ person("Michal Moshkovitz", "https://sites.google.com/view/michal-moshkovitz", "Postdoctoral Fellow, Qualcomm Institute at UCSD", "assets/img/highlights/michal.jpg") }}
+      {{ person("Keziah Naggita", "", "PhD Student, TTIC", "assets/img/highlights/keziah.webp") }}
+      {{ person("Cyrus Rashtchian", "https://sites.google.com/site/cyrusrashtchian/", "Data Science Fellow, UCSD", "assets/img/highlights/cyrus.jpg") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

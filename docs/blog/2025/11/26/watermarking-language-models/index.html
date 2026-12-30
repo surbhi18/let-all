@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Website styles adapted from Mentor by BootstrapMade.com, https://bootstrapmade.com/license/ -->
+  <meta name="robots" content="noindex">
+  <title>Watermarking language models · Learning Theory Alliance</title>
+  <link rel="icon" href="../../../../../assets/img/logo.png">
+  <link rel="stylesheet" href="../../../../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../../../assets/css/blog.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
+  <script defer src="../../../../../assets/js/main.js"></script>
+<script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {enableMenu: false}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+<header id="header" class="fixed-top">
+  <div class="container d-flex align-items-center">
+    <div class="logo mr-auto">
+      <img src="../../../../../assets/img/logo.png" width="56" height="56" alt="">
+      <a href="../../../../../index.html">Learning Theory Alliance</a>
+    </div>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../../../../../index.html">Home</a>
+      <details>
+        <summary>About</summary>
+        <div>
+          <a href="../../../../../mission.html">Mission</a>
+          <a href="../../../../../team.html">Team</a>
+          <a href="../../../../../code.html">Code of conduct</a>
+        </div>
+      </details>
+      <details>
+        <summary>Events</summary>
+        <div>
+          <a href="../../../../../events.html">All events</a>
+          <strong>2026 Events</strong>
+          <a href="../../../../../fall26.html">Fall 2026 Mentorship Workshop</a>
+          <a href="../../../../../colt26.html">COLT 2026 Mentoring Event</a>
+          <strong>2025 Events</strong>
+          <a href="../../../../../fall25.html">Fall 2025 Mentorship Workshop</a>
+          <a href="../../../../../eurips25.html">EurIPS 2025 Social</a>
+          <a href="../../../../../neurips25.html">NeurIPS 2025 Social</a>
+          <a href="../../../../../colt25.html">COLT 2025 Mentoring Event</a>
+          <strong>2024 Events</strong>
+          <a href="../../../../../neurips24.html">NeurIPS 2024 Social</a>
+          <a href="../../../../../fall24.html">Fall 2024 Mentorship Workshop</a>
+          <a href="../../../../../spring24.html">Spring 2024 Mentorship Workshop</a>
+          <strong>2023 Events</strong>
+          <a href="../../../../../fall23.html">Fall 2023 Mentorship Workshop</a>
+          <a href="../../../../../colt23.html">COLT 2023 Mentorship Panel</a>
+          <strong>2022 Events</strong>
+          <a href="../../../../../fall22.html">Fall 2022 Mentorship Workshop</a>
+          <a href="../../../../../colt22.html">COLT 2022 Mentorship Panel</a>
+          <a href="../../../../../alt22.html">ALT 2022 Mentorship Workshop</a>
+          <strong>2021 Events</strong>
+          <a href="../../../../../alt.html">ALT 2021 Mentorship Workshop</a>
+          <a href="../../../../../highlights.html">ALT 2021 Highlights</a>
+          <a href="../../../../../colt.html">COLT 2021 Mentorship Workshop</a>
+          <a href="../../../../../gradsupport.html">Graduate Applications Support Program 2021</a>
+        </div>
+      </details>
+      <details>
+        <summary>Community</summary>
+        <div>
+          <a href="../../../../../blog/index.html">Blog</a>
+          <a href="../../../../../podcast.html">Podcast</a>
+          <a href="../../../../../officehours.html">Office Hours</a>
+        </div>
+      </details>
+      <a href="../../../../../resources.html">Resources</a>
+      <a href="../../../../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>  <main id="main">
+<article class="wrap story">
+  <a class="more" href="../../../../../blog/index.html">← All posts</a>
+  <h1>Watermarking language models</h1>
+<p class="author">Rohith Kuditipudi</p>  <time class="date" datetime="2025-11-26">November 26, 2025</time>
+  <div class="body"><p>Watermarking of language models is a challenging and important problem, where theory and algorithms play an essential role. <a href="https://web.stanford.edu/~rohithk/">Rohith Kuditipudi</a> guides us through some of the latest advancements in the area.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity">
+<h2 class="wp-block-heading"><strong>The provenance problem</strong></h2>
+<p>Language models today are able to mass produce fluent, human-like text. This reality poses unprecedented challenges for establishing text provenance while also placing renewed emphasis on its importance. Reliable tools for distinguishing human versus machine-generated text—and attributing text to particular language models—can empower individuals like online platform moderators and teachers to enact and enforce policies on language model usage; moreover, these tools can better enable model providers themselves (e.g., OpenAI) to track the (mis)use of their models, e.g., to scrub synthetic text from the training data of future language models.</p>
+<p>A natural approach to developing such a tool is to collect many examples of text generated by humans versus language models and learn a classifier. Unfortunately however, the difficulty of this classification problem scales directly with the quality of the language models. In particular, model providers explicitly optimize language models to maximize the log-likelihood of human-generated text; the better these providers are able to optimize this objective, the harder it becomes to tell apart machine-generated text. Moreover, machine-learned classifiers are prone to issues such as distribution shift and miscalibration, issues which can have serious consequences in the wild (e.g., falsely accusing a student of plagiarism).</p>
+<p>In this blog post, we will cover our work [KTHL'23] on an alternative approach to text provenance: watermarking. To achieve provenance, a watermark is a signal embedded within some generated content—in our case, text from a language model—that encodes the source of the content. We consider a setting where an untrusted third party user queries a language model by sending prompts to a trusted provider: the model provider generates text from their language model with a watermark—which they compute using a (secret) key—so that they may later identify the source of the text if the user publishes it. Essentially, watermarking circumvents the difficulty of classifying human versus machine-generated text by introducing side-information: the idea is that even if the distribution of unwatermarked text is *identical* to watermarked text, the joint distributions of the texts and the watermark key will be easily distinguishable.</p>
+<h2 class="wp-block-heading">Statistical Watermarking</h2>
+<p><strong>Problem setup</strong></p>
+<p>Let $\mathcal{V}$ be a discrete set, i.e., the vocabulary, and let $p \in \mathcal{V}^* \to \Delta(\mathcal{V})$ be an autoregressive language model which maps a string of arbitrary length to a distribution over the vocabulary, with $p(\cdot \mid x)$ denoting the distribution of the next token given the prefix $x \in \mathcal{V}^*$. Let $\Xi$ denote the space in which the elements of the watermark key sequence lie. The following protocol defines our problem setting:</p>
+<ol class="wp-block-list">
+<li>The model provider generates a random watermark key $\xi \sim \nu$ for $\nu \in \Delta(\Xi^*)$;</li>
+
+
+<li>The user sends a prompt $x \in \mathcal{V}^*$ to the model provider;</li>
+
+
+<li>The model provider generates text $Y \in \mathcal{V}^*$ by $Y = \mathtt{generate}(x, \xi)$;</li>
+
+
+<li>The user publishes text $\tilde{Y} \in \mathcal{V}^*$, which may be either (i) (an edited version of) the generated text $Y$ or (ii) text independent of $Y$ (e.g., text that they wrote themselves);</li>
+
+
+<li>The provider determines if $\tilde{Y}$ is watermarked—i.e., if $\tilde{Y}$ depends on the watermark key sequence—by computing a p-value $\hat{p} = \mathtt{detect}(\tilde{Y} , \xi)$ with respect to the null hypothesis that Ye is independent of ξ (i.e., not watermarked).</li>
+</ol>
+<p>We collectively refer to the tuple $(\mathtt{generate},\mathtt{detect},\xi)$ as a watermarking scheme (i.e., we define a scheme by specifying generate and detect methods along with the distribution of $\xi$). We posit a good scheme should satisfy at least three desiderata. First, it should be <em>distortion-free</em>: marginalizing over the watermark key sequence, each call to generate is equal in distribution to a sample from the original language model, i.e., the distribution</p>
+<p class="has-text-align-center has-medium-font-size">$P(\mathbf{text}) = \int_\xi \mathbf{1}\{\mathbf{text} = \mathtt{generate}(\xi,\mathbf{prompt})\}d\nu(\xi)$</p>
+<p>is equal to the original language model’s sampling distribution. Second, it should be <em>reliable</em> by enabling exact control of false positive (Type I) errors. Finally, it should be <em>robust</em>: the provider should be able to detect the watermark even if Ye is not an exact copy of watermarked text.</p>
+<p><strong>Designing a watermarking scheme</strong></p>
+<p>When we sample text from an autoregressive language model, under the hood the computer generates each token by mapping a random seed to a sample from the model’s output distribution.</p>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-1186" src="../../../../wp-content/uploads/2025/09/Screenshot-2025-09-18-at-1.36.08-PM.png"><figcaption class="wp-element-caption">Sampling from a language model.</figcaption></figure>
+<p>The basic premise of statistical watermarking is to use a watermark key in place of a random seed and define a transformation from the key to tokens that enables downstream identification of watermarked token sequences.</p>
+<figure class="wp-block-image aligncenter size-large is-resized"><img loading="lazy" decoding="async" alt="" class="wp-image-1187" src="../../../../wp-content/uploads/2025/09/Screenshot-2025-09-18-at-1.36.01-PM.png"><figcaption class="wp-element-caption">Watermarking a language model.</figcaption></figure>
+<p>In our scheme, we take $\xi$ to be a (long) i.i.d. sequence of numbers drawn uniformly at random in $[0,1]$. To generate watermarked text, we map elements from a random subsequence of $\xi$ to samples from the language model’s output distribution using a technique known as inverse transform sampling, which we illustrate below. The distribution of $\xi$ ensures the resulting watermarked text will be distortion-free (so long as $\xi$ is long enough that we do not need to reuse any elements). Crucially, by generating text in this way we introduce some correlation between the identities of the watermarked tokens in the vocabulary and the subsequence of $\xi$ we used to generate the tokens. (As a preprocessing step, we shuffle the identities of tokens in the vocabulary to ensure there will be no correlation for regular text.) </p>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-1159" src="../../../../wp-content/uploads/2025/09/image-3.png"></figure>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-1160" src="../../../../wp-content/uploads/2025/09/image-4.png"><figcaption class="wp-element-caption">Our watermarking scheme with inverse transform sampling.</figcaption></figure>
+<p>We use this correlation to define a test statistic for detecting watermarked text downstream. The test statistic compares the indices of tokens in a putative watermarked text (normalized by the vocabulary size) to subsequences of the watermark key. We would expect the value of the test statistic to be smaller for watermarked versus unwatermarked text (since the token indices of watermarked text are positively correlated with the subsequence of the watermark key which we used to generate the text). Because we do not know which subsequence of $\xi$ we may have used to generate the text, we must compare the text against all possible subsequences.</p>
+<p class="has-text-align-center">$\phi(Y,\xi) = \min_i ||Y/|V| - \xi_{i:i+\mathtt{len}(Y)}||_1$</p>
+<p>We can obtain exact p-values from *any* such test statistic using a permutation test: we generate $T$ independent copies $\{\xi_t\}_{t=1}^T$ of the watermark key (by rerunning the same procedure we used to sample the original key) and compare the value of the original test statistic $\phi(\tilde{Y},\xi)$ with the collection $\{\phi(\tilde{Y},\xi_t\}_{t=1}^T$. If $\tilde{Y}$ is not watermarked (i.e., if $\tilde{Y}$ is independent of the original key), then by symmetry the rank of $\phi(\tilde{Y},\xi)$ is uniformly distributed over ${1/(T + 1), 2/(T + 1), . . . , 1}$ since each $(\tilde{Y},\xi_t)$ constitutes an exchangeable copy of $(\tilde{Y},\xi)$. This rank therefore amounts to a p-value with respect to the null hypothesis that $\tilde{Y}$ is not watermarked, enabling exact control over false positive errors from the test.</p>
+<p>Already, this test is robust to a user swapping some fraction of tokens in a watermarked text with synonyms, since the remaining token identities will still exhibit correlation with the watermark key. However, it is not robust to inserting or deleting tokens (e.g., inserting a filler word) since these types of edits will cause misalignment between the entire text and the key. We address this issue in the paper by using techniques for robust sequence alignment to align a putative watermarked text to the watermark key sequence. Namely, we define a variation of Levenshtein “distance” between token sequences and watermark keys and use it in place of the $\ell_1$ distance in the previous equation. The Levenshtein distance between two strings approximates their edit distance; we can compute it efficiently using dynamic programming to substantially enhance the robustness of our test to more general kinds of editing.</p>
+<p>The main distinguishing feature of statistical watermarking in general is reliability: as we will see shortly, we can identify watermarked text from just a handful of tokens while provably controlling the likelihood of a false positive. What distinguishes our watermarking scheme in particular is that it is both distortion-free <em>and</em> robust. Other schemes [KGW+'23; AK'23; CGZ'23]—at least, all those prior and contemporaneous to ours—determine the next watermarked token based on a hash of the most recent tokens for some window size (illustrated below). The provider commits to a random hash function beforehand, which serves as the watermark key. Using a hash function as the watermark key introduces a direct trade-off between robustness and distortion: increasing the window size hurts robustness (since replacing any one of the tokens in the previous window will obfuscate the watermark in the current token), but small window sizes increase the likelihood of a hash collision, skewing the distribution of watermarked text away from the original language model. (We give some examples of this skewed behavior in our paper.)</p>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-1161" src="../../../../wp-content/uploads/2025/09/image-5.png"><figcaption class="wp-element-caption">Hashing-based watermarks.</figcaption></figure>
+<h2 class="wp-block-heading">Evaluating its effectiveness</h2>
+<p><strong>In theory...</strong></p>
+<p>We can reliably detect watermarked text from just a few tokens. In particular, suppose we generate $m$ watermarked tokens $Y$ using a key $\xi$ of length $n$, and let $\xi'$ be an independent copy of $\xi$ (e.g., one of the copies we use in the permutation test). We show in the paper that </p>
+<p class="has-text-align-center">$\mathbb{P}(\phi(Y,\xi) &gt; \phi(Y,\xi') \leq n \exp(-\Omega(m))$</p>
+<p>In other words, applying a basic concentration argument (i.e., a Hoeffding bound), we should expect to obtain p-values for watermarked text that are exponentially small in the length of the text. The factor of $n$ in the bound appears because we compare $Y$ to all length-$m$ subsequences of $\xi$ (we apply a union bound over the $n$ possible such subsequences). </p>
+<p>One way to understand the effectiveness of watermarking is by analogy to a randomly generated error-correcting code. We generate m watermarked tokens x from a “codeword” of length $m$ that is a subsequence of the randomly generated “codebook” $\xi$. This process is inherently noisy, both because the tokens are not perfectly correlated with the initial codeword and because the user may edit the text before we observe it. But so long as the edits preserve some sufficiently large fraction of the tokens, we should be able to align the text to the original codeword to detect the watermark.</p>
+<p>One caveat is that watermarking is only effective on language models with sufficient entropy. In the above analysis, we treated the per-token entropy of the language model as a hidden constant. As entropy tends to zero it becomes more difficult to detect the watermark. This trade-off is inevitable for any distortion-free watermark (not just ours). As an extreme example, if a user asks a language model to recite the alphabet, then the (correct) output will be the same regardless of whether we apply a watermark. To formalize this intuition, let $\xi$ be the watermark key and $Y' \perp \xi$ be regular text sampled from an unwatermarked language model. If $Y$ is distortion-free (meaning $Y \sim Y'$), then</p>
+<p class="has-text-align-center">$D_{\text{KL}}((Y,\xi) || (Y',\xi)) = I(Y;\xi) \leq H(Y)$.</p>
+<p>This bound implies we cannot reliably tell apart watermarked versus non-watermarked text (i.e., $Y$ versus $Y'$) from a low-entropy language model even with the watermark key.</p>
+<p><strong>...and in practice</strong></p>
+<p>We benchmark our watermarks by using the Llama 7B language model to generate completions of random C4 prompts (Figure 5). Throughout, we use “ITS” to refer to the inverse transform sampling watermark we have described above and “ITS-edit” to refer to the more robust version thereof using Levenshtein distance. We also tried using exponential minimum sampling (proposed by [AK'23]) as an alternative to inverse transform sampling—i.e., “EXP” and “EXP-edit”. We compare the effectiveness of our watermarks against the prior work of [KGW+'23]. That said, the comparison is not quite apples to apples since the watermarks of [KGW+'23] are not distortion-free; in particular, they bias the logits of the language model by a certain amount (larger $\delta$ corresponds to more bias) in a direction based on a hash of previous tokens.</p>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" alt="" class="wp-image-1215" src="../../../../wp-content/uploads/2025/09/Screenshot-2025-09-18-at-2.15.00-PM-4.png"></figure>
+<p>All watermarks are reliably detectable from less than 50 tokens, which in practice amounts to a few short sentences of text. The strongest watermarks (i.e., EXP and KGW-2.0) are all robust to randomly substituting large fractions of tokens. However, only EXP-edit is robust to randomly inserting and deleting tokens. In an attempt to simulate more realistic paraphrasing (e.g., a human editing watermarked text), we tried translating watermarked text to various languages (French and Russian) and back to English and found that the EXP-edit watermark is often still detectable. That said, in practice a user can easily evade detection by generating watermarked text in (eg) French and then translating back to English; even today, we are not aware of any distortion-free watermark that is robust to this kind of evasion attack.</p>
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" decoding="async" alt="" class="wp-image-1163" src="../../../../wp-content/uploads/2025/09/image-7.png"><figcaption class="wp-element-caption">Attempting to evade watermark detection via roundtrip translation.</figcaption></figure>
+<h2 class="wp-block-heading">Next steps</h2>
+<p>So far in this blog post, we’ve covered the basics of statistical watermarking and seen how effective these watermarks can be. That said, as we’ve already alluded to earlier, there are a number of open questions and challenges remaining. </p>
+<p>The watermarks we have proposed are distortion-free and robust. However, detection is expensive; in particular, its runtime scales linearly in the length of the watermark key, which imposes a hard cap on the total number of distortion-free watermarked tokens we can generate. Thus, our watermarks exhibit a trade-off between detection runtime complexity and distortion. Revisiting the earlier analogy to error-correcting codes, the most naive strategy of decoding using a look-up table entails that the runtime of decoding scales linearly with the number of codewords. A recent and exciting line of work has developed families of <em>pseudorandom error-correcting codes</em> that are indistinguishable from random codes (like ours) yet admit efficient decoding algorithms [CG'24; GM'24; GG'24]. When applied to watermarking, in principle these codes enable schemes that are simultaneously distortion-free, and computationally efficient, and robust to a (sufficiently small) constant fraction of substitutions, insertions and deletions. In practice, the robustness of these schemes is not great; put differently, there remains much room for future work on improved constructions of pseudorandom codes!</p>
+<p>Of course, stepping back one might argue that measuring robustness with respect to the fraction of tokens that are substituted, inserted, or deleted in watermarked text does not capture the kinds of evasion attacks to which we would like to be robust in the real world. For example, the attack we mentioned earlier of generating watermarked text in French and then translating to English (perhaps using a much smaller and/or cheaper model to do the translation step) would result in almost the entire translated token sequence being different from the original, despite being fairly cheap to implement. Other work has proposed recursively paraphrasing watermarked text (again, using a much cheaper model) to evade detection while maintaining the quality of the text. It remains a major open question to what extent robustness to these more general kinds of automated attacks is achievable.</p>
+<p>Finally, the kinds of watermarks we have discussed in this blog post are all inapplicable to open-weight and open-source models, since they must be applied by the model provider at generation time. Even setting aside robustness, developing reliable and distortion-free (for some appropriate definition of distortion) watermarks for these kinds of models is an exciting and important direction for future work.</p>
+<h2 class="wp-block-heading">References</h2>
+<p>[KTHL'23] Rohith Kuditipudi, John Thickstun, Tatsunori Hashimoto, and Percy Liang. (2023)  Robust Distortion-free Watermarks for Language Models.<br>[KGW+'23] John Kirchenbauer, Jonas Geiping, Yuxin Wen, Jonathan Katz, Ian Miers, and Tom Goldstein. (2023)  A Watermark for Large Language Models.<br>[AK'23] Scott Aaronson and Hendrik Kirchner. (2023) Watermarking GPT Outputs.<br>[CGZ'24] Miranda Christ, Sam Gunn, and Or Zamir. (2023) Undetectable Watermarks for Language Models.<br>[CG'24] Miranda Christ and Sam Gunn. (2024) Pseudorandom Error-Correcting Codes.<br>[GM'24] Noah Golowich and Ankur Moitra. (2024) Edit Distance Robust Watermarks for Language Models.<br>[GG'24] Surendra Ghentiyala and Venkatesan Guruswami. (2024) New Constructions of Pseudorandom Codes.</p>
+</div>
+  <a class="more" href="../../../../../blog/index.html">← All posts</a>
+</article>
+  </main>
+  <footer id="footer">
+    <div class="container">
+      <a href="https://groups.google.com/g/let-all">Join our mailing list</a>
+      <a href="../../../../../contact.html">Contact</a>
+    </div>
+  </footer>
+  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+</body>
+</html>

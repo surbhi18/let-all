@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "COLT 2022 Mentorship Panel" %}
+{% set description = "COLT 2022 Mentorship Panel organized by Learning Theory Alliance offering mentorship and guidance for researchers in computational learning theory." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>COLT 2022 Mentorship Panel</h1>
+    <p>In partnership with COLT 2022, we are organizing an in-person panel for senior PhD students, Postdocs, and Junior Faculty on July 2, 2022. </p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p> The event will take place <b>in-person</b> between 2-3pm BST (London local time) on July 2 2022, the first-day of <a href="http://learningtheory.org/colt2022/">COLT 2022</a> conference. </p>
+        <p>The topic of the panel is "Starting your Academic Journey" and the focus will be on preparing for an academic/industrial research job, navigating the job market, and starting a research-oriented position.</p>
+        <p>To attend the panel, a <a href="https://www.eventbrite.co.uk/e/colt-2022-35th-annual-conference-on-learning-theory-tickets-324119880287">registration</a> for COLT 2022 is necessary. </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Panel</h2>
+      <p>Event Schedule</p>
+    </div>
+    <div class="tab-content row justify-content-center">
+      <div class="col-lg-12 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="col-lg-12 tab-pane fade show active" role="tabpanel">
+          <div class="row schedule-item">
+            <div class="col-md-2"><time>July 2, 2022, 2:00 BST</time></div>
+            <div class="col-md-10">
+              <div class="speaker">
+                <img alt="Maryam Fazel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/maryam.jpg"/>
+              </div>
+              <div class="speaker">
+                <img alt="Akshay Krishnamurthy" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/akshay.webp"/>
+              </div>
+              <div class="speaker">
+                <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po.jpg"/>
+              </div>
+              <div class="speaker">
+                <img alt="Gergely Neu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/gergely.webp"/>
+              </div>
+              <div class="speaker">
+                <img alt="Ohad Shamir" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ohad.webp"/>
+              </div>
+              <br/>
+              <h4>Panel: Starting your Academic Journey. <span><a href="https://faculty.washington.edu/mfazel/index_backup.html">Maryam Fazel</a>, <a href="https://people.cs.umass.edu/~akshay/">Akshay Krishnamurthy</a> <a href="https://www.dpmms.cam.ac.uk/~pll28/">Po-Ling Loh</a>, <a href="http://cs.bme.hu/~gergo/">Gergely Neu</a>, <a href="https://www.wisdom.weizmann.ac.il/~shamiro/">Ohad Shamir</a></span></h4>
+              <p> Moderator: <a href="https://mitsloan.mit.edu/faculty/directory/thodoris-lykouris">Thodoris Lykouris</a></p>
+              <p> Venue: The Royal Institute of Great Britain, London, UK </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row">
+      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Postdoctoral Researcher, Microsoft Research NYC", "assets/img/trainers/surbhi.webp") }}
+      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
+      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
+      {{ person("Vidya Muthukumar", "https://vmuthukumar.ece.gatech.edu/", "Assistant Professor, GaTech ECE and ISyE", "assets/img/alt22/vidya.jpeg") }}
+      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

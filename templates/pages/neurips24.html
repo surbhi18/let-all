@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "NeurIPS 2024 Social" %}
+{% set description = "NeurIPS 2024 Social event organized by Learning Theory Alliance bringing together the learning theory community at NeurIPS 2024 for networking and community building." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>NeurIPS 2024 Social</h1>
+    <p>We are organizing an in-person social for senior undergraduate students, PhD students, postdocs, and junior faculty on December 12, 2024. </p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p> The event will take place <b>in-person</b> between 7:30-9:30pm PST on Thursday, December 12, 2024, during <a href="https://neurips.cc/virtual/2024/social/108168">NeurIPS 2024</a> conference. </p>
+        <p>The social will have a fireside chat with <a href="http://misha.belkin-wang.org/">Misha Belkin</a> on "Learning Theory Research in the Era of LLMs" followed by mentoring tables.</p>
+        <p>To attend the social, registration for NeurIPS 2024 is necessary. </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Social</h2>
+      <p>Event Schedule</p>
+    </div>
+    <div class="tab-content row justify-content-center">
+      <div class="col-lg-12 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="col-lg-12 tab-pane fade show active" role="tabpanel">
+          <div class="row schedule-item">
+            <div class="col-md-2"><time>December 12, 2024, 19:30 PST</time></div>
+            <div class="col-md-10">
+              <div class="speaker">
+                <img alt="Mikhail Belkin" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/misha.jpg"/>
+              </div>
+              <br/>
+              <h4>Fireside Chat: Learning Theory Research in the Era of LLMs. <span> <a href="http://misha.belkin-wang.org/">Misha Belkin</a></span></h4>
+              <p> Moderator: <a href="https://www.ccs.neu.edu/home/lydiazak/">Lydia Zakynthinou</a></p>
+              <p> Venue: East Meeting Room 8, 15, Vancouver Convention Center </p>
+            </div>
+          </div>
+          <div class="row schedule-item">
+            <div class="col-md-2"><time>Decemeber 12, 2024, 20:15 PST</time></div>
+            <div class="col-md-10">
+              <h4>Mentoring Tables. </h4>
+              <p> Mentors: Amin Karbasi, Cristóbal Guzmán, Gavin Brown, Vasilis Kontonis, Ankit Pensia, Ramya Vinayak, Maryam Aliakbarpour, Erin Grant, Surbhi Goel, Vatsal Sharan, Lydia Zakynthinou. </p>
+              <p> Venue: East Meeting Room 8, 15, Vancouver Convention Center </p>
+              <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row">
+      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania", "assets/img/trainers/surbhi.webp") }}
+      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
+      {{ person("Gautam Kamath", "http://www.gautamkamath.com/", "Assistant Professor, University of Waterloo CS", "assets/img/highlights/gautam.webp") }}
+      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
+      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
+      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
+      {{ person("Lydia Zakynthinou", "https://www.ccs.neu.edu/home/lydiazak/", "Postdoc, Simons Institute", "assets/img/speakers/lydia.jpg") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "COLT 2026 Community Event" %}
+{% set description = "COLT 2026 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>COLT 2026 Community Event</h1>
+    <p>We are organizing an in-person community event at COLT 2026 for senior Undergraduate students, PhD students, Postdocs, and Junior Faculty on Mon. June 29, 2026. </p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p> The event will take place <b>in-person</b> between 14:30-17:00pm PDT (Pacific Daylight Time) on Monday, June 29, 2026, the first-day of the <a href="http://learningtheory.org/colt2026/">COLT 2026</a> conference dedicated to workshops, tutorials, &amp; community events. </p>
+        <p>The event will begin with a fireside chat with Sanjoy Dasgupta and Nika Haghtalab about their thoughts on research, mentorship, and how the discipline of machine learning theory has evolved during their careers. Following the fireside chat, we will have a mentorship roundtable event in which mentors can share their advice with attendees in small discussion groups. </p>
+        <p>To attend the event, a <a href="https://learningtheory.org/colt2026/registration.html">registration</a> for COLT 2026 is necessary. </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Community Event</h2>
+      <p>Event Schedule</p>
+    </div>
+    <div class="tab-content row justify-content-center">
+      <div class="col-lg-12 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="col-lg-12 tab-pane fade show active" role="tabpanel">
+          <div class="row schedule-item">
+            <div class="col-md-2"><time>June 29, 2026, 14:30 PDT</time></div>
+            <div class="col-md-10">
+              <div class="speaker">
+                <img alt="Sanjoy Dasgupta" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/sanjoy.jpg"/>
+              </div>
+              <div class="speaker">
+                <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
+              </div>
+              <br/>
+              <h4>Fireside Chat. <span> <a href="https://cseweb.ucsd.edu/~dasgupta/">Sanjoy Dasgupta</a>, <a href="https://people.eecs.berkeley.edu/~nika/">Nika Haghtalab</a></span></h4>
+              <p> Moderator: <a href="https://jlsorrell.github.io/">Jessica Sorrell</a></p>
+              <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
+            </div>
+          </div>
+          <div class="row schedule-item">
+            <div class="col-md-2"><time>June 29, 2026, 16:00 PDT</time></div>
+            <div class="col-md-10">
+              <h4>Mentoring Roundtable.</h4>
+              <p> Mentors: Shaddin Dughmi, Nika Haghtalab, Arya Mazumdar, Ayush Sekhari, Barna Saha, Christophe Giraud, Maryam Aliakbarpour, Nikita Zhivotovskiy, Vidya Muthukumar, Emmanuel Esposito, Jason Lee, Jessica Sorrell</p>
+              <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row justify-content-center">
+      {{ person("Ira Globus-Harris", "https://globusharris.github.io/", "Assistant Research Professor, Cornell University", "assets/img/speakers/ira.webp") }}
+      {{ person("Gautam Kamath", "http://www.gautamkamath.com/", "Assistant Professor, University of Waterloo", "assets/img/speakers/gautam.webp") }}
+      {{ person("Bingbin Liu", "https://clarabing.github.io/", "Postdoctoral Fellow, Kempner Institute, Harvard", "assets/img/speakers/bingbin.webp") }}
+      {{ person("Jessica Sorrell", "https://jlsorrell.github.io/", "Assistant Professor, Johns Hopkins University", "assets/img/speakers/jess.webp") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set title = "Podcast" %}
+{% set description = "Probably Approximately Correct Learners podcast by Learning Theory Alliance, hosted by Chara Podimata." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>Podcast</h1>
+    <p>Probably Approximately Correct Learners</p>
+  </div>
+</div>
+<section class="resources" id="podcast">
+  <div class="container">
+    <div class="resource-group podcast-resource podcast-hero">
+      <div class="row align-items-center">
+        <div class="col-lg-4 col-md-5">
+          <img alt="Probably Approximately Correct Learners cover art" class="img-fluid podcast-cover" decoding="async" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/41/1b/2a/411b2adb-bb49-19fe-82cf-031dbf138a56/mza_9759988679686481043.jpg/600x600bb.jpg"/>
+        </div>
+        <div class="col-lg-8 col-md-7">
+          <h3 class="podcast-host-title">
+            Hosted by <a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">Chara Podimata</a>
+            <span class="speaker"><img alt="Portrait of Chara Podimata" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/chara.webp"/></span>
+          </h3>
+          <p>
+            Our podcast features interviews
+            with members of the learning theory and AI community on research, career growth,
+            mentorship, and work-life balance.
+          </p>
+          <p class="podcast-hostline">
+            <strong>Host page:</strong>
+            <a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">Chara Podimata</a>
+          </p>
+          <div class="podcast-links">
+            <a href="https://open.spotify.com/show/6RIJdEndnwwrWZkjotvtir" rel="noopener" target="_blank"> Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/probably-approximately-correct-learners/id1762713328" rel="noopener" target="_blank"> Apple Podcasts</a>
+            <a href="https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA" rel="noopener" target="_blank"> YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title">
+      <p>Latest Episodes</p>
+    </div>
+    <div class="resource-group podcast-resource">
+      <div class="row podcast-preview-grid">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <article class="podcast-preview-card">
+            <div class="podcast-video-wrap">
+              <iframe allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/lRlcz9cDM6Q" title="Ep. 5: Hamsa Bastani"></iframe>
+            </div>
+            <h4><a href="https://www.youtube.com/watch?v=lRlcz9cDM6Q" rel="noopener" target="_blank">Ep. 5: Hamsa Bastani</a></h4>
+            <span class="podcast-episode-date">June 24, 2026</span>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <article class="podcast-preview-card">
+            <div class="podcast-video-wrap">
+              <iframe allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/MyWSqtAd3nI" title="Ep. 4: Nicole Immorlica"></iframe>
+            </div>
+            <h4><a href="https://www.youtube.com/watch?v=MyWSqtAd3nI" rel="noopener" target="_blank">Ep. 4: Nicole Immorlica</a></h4>
+            <span class="podcast-episode-date">April 2, 2026</span>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <article class="podcast-preview-card">
+            <div class="podcast-video-wrap">
+              <iframe allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/1oeAGsXQpg4" title="Ep. 3: Sam Hopkins"></iframe>
+            </div>
+            <h4><a href="https://www.youtube.com/watch?v=1oeAGsXQpg4" rel="noopener" target="_blank">Ep. 3: Sam Hopkins</a></h4>
+            <span class="podcast-episode-date">September 12, 2025</span>
+          </article>
+        </div>
+      </div>
+      <div class="podcast-links">
+        <a href="https://open.spotify.com/show/6RIJdEndnwwrWZkjotvtir" rel="noopener" target="_blank"> View all episodes</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

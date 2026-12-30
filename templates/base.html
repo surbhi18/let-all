@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Website styles adapted from Mentor by BootstrapMade.com, https://bootstrapmade.com/license/ -->
+  {% if preview %}
+  <meta name="robots" content="noindex">
+  {% endif %}
+  <title>{% if title %}{{ title }} · {% endif %}Learning Theory Alliance</title>
+  {% if description %}
+  <meta name="description" content="{{ description }}">
+  {% endif %}
+  <link rel="icon" href="{{ base }}assets/img/logo.png">
+  <link rel="stylesheet" href="{{ base }}assets/css/layout.css">
+  <link rel="stylesheet" href="{{ base }}assets/css/style.css">
+  {% if section in ['Blog', 'Events'] %}
+  <link rel="stylesheet" href="{{ base }}assets/css/blog.css">
+  {% endif %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
+  <script defer src="{{ base }}assets/js/main.js"></script>
+  {% if math %}
+  {% include 'math.html' %}
+  {% endif %}
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include 'header.html' %}
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+  <footer id="footer">
+    <div class="container">
+      <a href="https://groups.google.com/g/let-all">Join our mailing list</a>
+      <a href="{{ base }}contact.html">Contact</a>
+    </div>
+  </footer>
+  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+</body>
+</html>

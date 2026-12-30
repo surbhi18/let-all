@@ -1,0 +1,57 @@
+# Learning Theory Alliance
+
+[GitHub Pages preview](https://surbhi18.github.io/let-all/) · [Blog](https://surbhi18.github.io/let-all/blog/)
+
+The public website lives in `docs/`. Its HTML, images, slides and styles are ready to serve. The blog includes the 12 published WordPress articles from 2021–2025 at their original dated URLs. The pages use MathJax for equations and require no WordPress installation or database.
+
+## Editing
+
+Run the build below after editing a source file. The generated HTML is in `docs/`. One build updates all pages, including the podcast alias and both addresses of the blog archive.
+
+- **Navigation and footer** — Edit `templates/header.html` or `templates/base.html`.
+- **Events** — Add a page under `templates/pages/` and an entry in `templates/events.json`. That list drives the menu and archive. The first three entries with descriptions appear on the homepage.
+- **Other pages** — Edit `templates/pages/<name>.html`. The profile cards use one macro in `templates/person.html`. A profile can include a booking link. Workshop pages retain the roles people held at the time.
+- **Blog** — Edit `posts/`, `templates/blog.html`, or `templates/post.html`. Only pages with math request MathJax.
+- **Appearance and behavior** — Layout, site and article styles live in `docs/assets/css/`. The menu and tabs share `docs/assets/js/main.js`. Store public photos under `docs/assets/img/` and slides under `docs/assets/slides/`.
+
+## Local build
+
+Use Python 3.9 or newer. For Markdown posts, install Pandoc as well.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 tools/build.py --require-complete
+python3 tools/check.py
+python3 -m unittest discover -s tools -v
+```
+
+To add a post, create a file such as `posts/2026-06-01-example.md`. Start with a one-line JSON header, then add Markdown. Use dollar signs for inline TeX and double dollar signs for display math.
+
+```markdown
+{"title":"An example post","author":"Author name"}
+
+Here is a bound on the error $R(h)$.
+```
+
+Run the build and checks above, review the changes and commit both the source and the generated pages. The date and slug determine the URL. Imported posts use the same header followed by HTML. When removing a post, remove its generated page too.
+
+## Reimporting the WordPress archive
+
+Keep the entire hosting backup, database and XML export **outside this repository**. The public repository contains the website and tools only. Never copy the full hosting directory into the Pages folder.
+
+Use **one** of the following commands, with the actual local paths. The first accepts a WordPress Tools → Export file. The second accepts a standard cPanel MySQL dump, plain or gzipped. Replace `wp_posts` with the exact table name. The importer reads the dump as text and never executes SQL.
+
+```sh
+python3 tools/import_wordpress.py ../export.xml --uploads ../public_html/blog/wp-content/uploads
+python3 tools/import_wordpress.py ../database.sql.gz --table wp_posts --uploads ../public_html/blog/wp-content/uploads
+```
+
+Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. Guest bylines are maintained in `posts/archive.json`. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
+
+## Publishing
+
+The website can be hosted from `main` and `/docs` in Settings → Pages. If Pages is configured for the `gh-pages` branch, publish the contents of `docs/` at that branch's root. Only the web files belong in the published site.
+
+For the preview, leave the custom domain empty. For a later cutover, rebuild with `python3 tools/build.py --require-complete --production` to allow indexing, then run `python3 tools/check.py --cutover`. Confirm old event links, dated post URLs, figures, equations, slides and the mailing list. Configure the domain in Pages before updating web DNS. Preserve mail records and check HTTPS on both hostnames before retiring the old host.

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "Fall 2026 Mentorship Workshop" %}
+{% set description = "Fall 2026 Mentorship Workshop: AI and the Future of Learning Theory. Virtual workshop on November 16 and 17, 2026 for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>Fall 2026 Mentorship Workshop</h1>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p><b>About:</b> This workshop's theme is <em>"AI and the Future of Learning Theory"</em>. We welcome researchers, students, postdocs, and faculty of all levels, across theoretical computer science, machine learning, and adjacent fields.</p>
+        <p><b>When:</b> The event will take place virtually in two sessions, on <b>Monday, November 16 from 10am - 1pm ET</b> and <b>from 9pm - 12am ET</b>.
+        </p>
+        <p><b>Speakers</b>:
+          <a href="https://www.scottaaronson.com/">Scott Aaronson</a> (UT Austin),
+          <a href="https://misha.belkin-wang.org/">Misha Belkin</a>(UCSD),
+          <a href="https://ccanonne.github.io/">Clément Canonne</a> (USydney),
+          <a href="https://www.dpmms.cam.ac.uk/~pll28/">Po-Ling Loh</a> (UCambridge),
+          <a href="https://kaifeng.ac/">Kaifeng Lyu</a> (Tsinghua),
+          <a href="https://omereingold.wordpress.com/">Omer Reingold</a> (Stanford).
+        </p>
+        <p><b>Mentors</b>:
+          <ul>
+            <li>Session 1: Surbhi Goel, Daniel Hsu, Gautam Kamath, Michael Kearns, Bobby Kleinberg, Jasper Lee, Eran Malach, Chara Podimata</li>
+            <li>Session 2: Misha Belkin, Clément Canonne, Shuangping Li, Kavya Ravichandran, Omer Reingold, Andrej Risteski, Jon Schneider, Grigoris Velegkas</li>
+          </ul>
+        </p>
+        <p>Each of the workshop's two sessions include talks from invited speakers, followed by a mentorship roundtable event. Please find the full schedule below.
+        </p>
+        <p><b>Registration:</b> Please register at <a href="https://docs.google.com/forms/d/e/1FAIpQLSe9PoIUH6UvRHXrBwu5a1Q_CXcKo6WRlYTHGH-k4sOY3DoDhw/viewform?usp=dialog">this link</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mentorship Workshop</h2>
+      <p>Event Schedule</p>
+    </div>
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
+      </li>
+      <li class="nav-item">
+        <a aria-controls="day-2" aria-selected="false" class="nav-link" href="#day-2" id="link-day-2" role="tab">Session 2</a>
+      </li>
+    </ul>
+    <div class="tab-content row justify-content-center">
+      <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 10:00-10:10 AM ET</time></div>
+          <div class="col-md-9">
+            <h4>Welcome Remarks.
+            </h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 10:10-10:45 AM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Kaifeng Lyu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kaifeng.webp"/>
+            </div>
+            <h4>Speaker: <a href="https://kaifeng.ac/">Kaifeng Lyu</a>
+              <span>Tsinghua University</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 10:45-11:20 AM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Scott Aaronson" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/scott_aaronson.webp"/>
+            </div>
+            <h4>Speaker: <a href="https://www.scottaaronson.com/">Scott Aaronson</a>
+              <span>University of Texas at Austin</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 11:20-11:55 AM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po-ling.jpeg"/>
+            </div>
+            <h4>Speaker: <a href="https://www.dpmms.cam.ac.uk/~pll28/">Po-Ling Loh</a>
+              <span>University of Cambridge</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 12:10-1:00 PM ET</time></div>
+          <div class="col-md-9">
+            <h4>Mentorship roundtable </h4>
+          </div>
+        </div>
+      </div>
+      <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 9:00-9:10 PM ET</time></div>
+          <div class="col-md-9">
+            <h4>Welcome Remarks.
+            </h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 9:10-9:45 PM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Misha Belkin" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/misha.jpg"/>
+            </div>
+            <h4>Speaker: <a href="https://misha.belkin-wang.org/">Misha Belkin</a>
+              <span>University of California San Diego</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 9:45-10:20 PM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Omer Reingold" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/omer.webp"/>
+            </div>
+            <h4>Speaker: <a href="https://omereingold.wordpress.com/">Omer Reingold</a>
+              <span>Stanford University</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 10:20-10:55 PM ET</time></div>
+          <div class="col-md-9">
+            <div class="speaker">
+              <img alt="Clément Canonne" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/clement.jpg"/>
+            </div>
+            <h4>Speaker: <a href="https://ccanonne.github.io/">Clément Canonne</a>
+              <span>University of Sydney</span></h4>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-3"><time>November 16, 2026 11:10 PM-12:00 AM ET</time></div>
+          <div class="col-md-9">
+            <h4>Mentorship roundtable </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row justify-content-center">
+      {{ person("Ira Globus-Harris", "https://globusharris.github.io/", "Assistant Research Professor, Cornell University", "assets/img/speakers/ira.webp") }}
+      {{ person("Gautam Kamath", "https://www.gautamkamath.com/", "Assistant Professor, NYU", "assets/img/speakers/gautam.webp") }}
+      {{ person("Bingbin Liu", "https://clarabing.github.io/", "Postdoc Research Fellow, Kempner Institute, Harvard University", "assets/img/speakers/bingbin.webp") }}
+      {{ person("Jessica Sorrell", "https://jlsorrell.github.io/", "Assistant Professor, JHU", "assets/img/speakers/jess.webp") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

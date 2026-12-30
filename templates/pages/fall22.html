@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "Fall 2022 Mentorship Workshop" %}
+{% set description = "Fall 2022 Mentorship Workshop organized by Learning Theory Alliance providing mentorship, community building, and career guidance for learning theory researchers." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>Fall 2022 Mentorship Workshop</h1>
+    <p>This Fall, we organized a mentorship workshop, in collaboration with FODSI, for Undergraduate, Masters, PhD students, and Postdocs interested in Learning Theory and adjacent fields. </p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p>
+          The event took place virtually (on gather.town) on October 26-27 2022.
+        </p>
+        <p><b>Speakers</b>: Hamsa Bastani, Sébastien Bubeck, Clément Canonne, Stefanie Jegelka, Jelani Nelson, Behnam Neyshabur, Emma Pierson, Chara Podimata, Jacob Steinhardt, and ‪Vasilis Syrgkanis.
+        </p>
+        <p><b>Mentors</b>: Boaz Barak, Hamsa Bastani, Clément Canonne, Sarah Cen, Vaggos Chatziafratis, Sitan Chen, Lee Cohen, Kate Donahue, Simon Du, Noah Golowich, Sam Hopkins, Kevin Jamieson, Gautam Kamath, Tengyu Ma, Eric Mazumdar, Vaishnavh Nagarajan, Sloan Nietert, Chara Podimata, Shibani Santurkar, Ayush Sekhari, Abhishek Shetty, Jess Sorrell, Dimitris Tsipras, Colin White, Manolis Zampetakis, Cyril Zhang, and Tijana Zrnic.
+        </p>
+        <p> See the schedule below.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mentorship Workshop</h2>
+      <p>Event Schedule</p>
+    </div>
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
+      </li>
+      <li class="nav-item">
+        <a aria-controls="day-2" aria-selected="false" class="nav-link" href="#day-2" id="link-day-2" role="tab">Session 2</a>
+      </li>
+    </ul>
+    <div class="tab-content row justify-content-center">
+      <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 09:15 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/surbhi.webp"/>
+            </div>
+            <h4>Welcome Remarks.
+              <span><a href="https://www.surbhigoel.com/"><b>Surbhi Goel</b></a></span>
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 09:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Stefanie Jegelka" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/stefanie.jpg"/>
+            </div>
+            <h4>How-to Talk 1: Starting your Research Journey. <span><a href="https://people.csail.mit.edu/stefje/"><b>Stefanie Jegelka</b></a></span></h4>
+            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Stefanie.pdf">Slides</a>]</p>
+            <p> Session chair: <a href="https://www.cs.cornell.edu/~nietert/">Sloan Nietert</a></p>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>This session will be geared towards senior undergrads and junior grad students and will mostly cover the following topics: how to find your first research opportunity and advisor, prepare for research meetings, foster a good relationship with your research advisor, and more generally navigate your first few research projects.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 10:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 10:45 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Emma Pierson" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/emmap.webp"/>
+            </div>
+            <h4>How-to Talk 2: Expanding your Research Profile. <span><a href="https://www.cs.cornell.edu/~emmapierson/"><b>Emma Pierson</b></a></span></h4>
+            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Emma.pdf">Slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0">Video</a>]</p>
+            <p> Session chair: <a href="https://www.cs.cmu.edu/~sprasad2/">Siddharth Prasad</a></p>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>
+              This session will be geared towards grad students and postdocs, and will mostly cover the following topics: how to decide what to work on, define new research projects, find collaborators, and develop a research vision.
+            </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 11:45 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 12:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Hamsa Bastani" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/hamsa.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Sébastien Bubeck" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/seb.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Vasilis Syrgkanis" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vasilis.jpg"/>
+            </div>
+            <h4> Panel: Evolution of a project / thesis / career. <span><a href="https://hamsabastani.github.io/"><b>Hamsa Bastani</b></a>, <a href="http://sbubeck.com/"><b>Sébastien Bubeck</b></a>, <a href="http://vsyrgkanis.com/"><b>Vasilis Syrgkanis</b></a></span></h4>
+            <p> Moderator: <a href="https://mitmgmtfaculty.mit.edu/tlykouris/">Thodoris Lykouris</a></p>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 13:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p> Mentors: Boaz Barak, Hamsa Bastani, Sarah Cen, Lee Cohen, Kate Donahue, Noah Golowich, Sam Hopkins, Gautam Kamath, Vaishnavh Nagarajan, Sloan Nietert, Ayush Sekhari, Jess Sorrell, and Cyril Zhang</p>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 14:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour </h4>
+            <p> Venue: Lounge/Beach (gather.town) </p>
+            <p>This session will be a social gathering with virtual board games and dancing.</p>
+          </div>
+        </div>
+      </div>
+      <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 20:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/nika.webp"/>
+            </div>
+            <h4>Welcome Remarks.
+              <span><a href="https://people.eecs.berkeley.edu/~nika/"><b>Nika Haghtalab</b></a></span>
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 20:15 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Behnam Neyshabur" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/behnam.webp"/>
+            </div>
+            <h4>How-to Talk 1: Starting your Research Journey. <span><a href="https://www.neyshabur.net/"><b>Behnam Neyshabur</b></a></span></h4>
+            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Behnam.pdf">Slides</a>]</p>
+            <p> Session chair: <a href="https://mjagadeesan.github.io/">Meena Jagadeesan</a></p>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>This session will be geared towards senior undergrads and junior grad students and will mostly cover the following topics: how to find your first research opportunity and advisor, prepare for research meetings, foster a good relationship with your research advisor, and more generally navigate your first few research projects.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 21:15 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 21:20 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Jacob Steinhardt" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/jacob.jpg"/>
+            </div>
+            <h4>How-to Talk 2: Expanding your Research Profile. <span><a href="https://jsteinhardt.stat.berkeley.edu/"><b>Jacob Steinhardt</b></a></span></h4>
+            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Jacob.pdf">Slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A">Video</a>]</p>
+            <p> Session chair: <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>
+              This session will be geared towards grad students and postdocs, and will mostly cover the following topics: how to decide what to work on, define new research projects, find collaborators, and develop a research vision.
+            </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 22:20 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 26, 2022, 22:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Clément Canonne" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/clement.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Jelani Nelson" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/jelani.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Chara Podimata" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/chara.webp"/>
+            </div>
+            <h4> Panel: Evolution of a project / thesis / career. <span><a href="https://ccanonne.github.io/"><b>Clément Canonne</b></a>, <a href="https://people.eecs.berkeley.edu/~minilek/"><b>Jelani Nelson</b></a>,  <a href="https://www.charapodimata.com/"><b>Chara Podimata</b></a></span></h4>
+            <p> Moderator: <a href="https://vitercik.github.io/">Ellen Vitercik</a></p>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 27, 2022, 23:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p>Mentors: Clément Cannone, Vaggos Chatziafratis, Sitan Chen, Simon Du, Kevin Jamieson, Tengyu Ma, Eric Mazumdar, Chara Podimata, Shibani Santurkar, Abhishek Shetty, Dimitris Tsipras, Colin White, Manolis Zampetakis, and Tijana Zrnic.</p>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>October 27, 2022, 00:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour </h4>
+            <p> Venue: Lounge/Beach (gather.town) </p>
+            <p>This session will be a social gathering with virtual board games and dancing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row">
+      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Postdoc Researcher, Microsoft Research NYC", "assets/img/trainers/surbhi.webp") }}
+      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
+      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
+      {{ person("Vidya Muthukumar", "https://vmuthukumar.ece.gatech.edu/", "Assistant Professor, GaTech ECE and ISyE", "assets/img/alt22/vidya.jpeg") }}
+      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

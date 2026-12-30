@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "Fall 2024 Mentorship Workshop" %}
+{% set description = "Fall 2024 Mentorship Workshop organized by Learning Theory Alliance providing mentorship, networking, and professional development for the learning theory community." %}
+{% block main %}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>Fall 2024 Mentorship Workshop</h1>
+    <p>In Fall 2024, we will organize a mentorship workshop centered on diversity in approaches to learning theory research for Masters/senior undergraduate students, PhD students, and Postdocs interested in Learning Theory and adjacent fields. Sponsored in part by FODSI!</p>
+  </div>
+</div>
+<section class="course-details" id="course-details">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <p>
+          The event will take place virtually (on gather.town) on November 13-14, 2024.
+        </p>
+        <p>Register by filling out this <a href="https://docs.google.com/forms/d/e/1FAIpQLSf9cT3ux3wCC0WzSIrwqgjFI_R1yALUmOFmunD2Z8kFkpK_fw/viewform?usp=sf_link"><b>short form</b></a>.</p>
+        <p><b>Speakers</b>: Shipra Agrawal, Kamalika Chaudhuri, Nicolas Flammarion, Tor Lattimore, Gergely Neu, Ariel Procaccia, Aaron Roth, Jonathan Scarlett, Tselil Schramm, Aaron Sidford, Christina Lee Yu, Angela Zhou.
+        </p>
+        <p><b>Mentors</b>: TBD.
+        </p>
+        <p><b>Volunteers</b>: TBD.
+        </p>
+        <p> <b>There will be two sessions, Session 1 from 8.45-13.30 ET, and Session 2 from 20.15-01.00 ET.</b> Both sessions start on November 13 according to ET and will cover the same topics. Please find the full schedule below.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-with-bg" id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mentorship Workshop</h2>
+      <p>Event Schedule</p>
+    </div>
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
+      </li>
+      <li class="nav-item">
+        <a aria-controls="day-2" aria-selected="false" class="nav-link" href="#day-2" id="link-day-2" role="tab">Session 2</a>
+      </li>
+    </ul>
+    <div class="tab-content row justify-content-center">
+      <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 08:45 ET</time></div>
+          <div class="col-md-10">
+            <h4>Welcome Remarks.
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 09:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Nicolas Flammarion" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nicolas.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Christina Lee Yu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/christina.webp"/>
+            </div>
+            <h4>Discussion 1: Different types of learning theory research.
+              <span><a href="https://people.epfl.ch/nicolas.flammarion?lang=en"><b>Nicolas Flammarion</b></a>,
+              <a href="https://cleeyu.orie.cornell.edu/"><b>Christina Lee Yu</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics: modeling, algorithmic and analytical contributions; connecting theory to practice.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 10:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 10:15 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Shipra Agrawal" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/shipra.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Gergely Neu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/gergely.webp"/>
+            </div>
+            <h4>Discussion 2: "Fast" and "slow" approaches to research.
+              <span><a href="https://www.columbia.edu/~sa3305/"><b>Shipra Agrawal</b></a>,
+              <a href="https://cs.bme.hu/~gergo/"><b>Gergely Neu</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics: impact from single vs. multiple papers, differences between conference and journal submission.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 11:15 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 11:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Tor Lattimore" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/tor.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Aaron Roth" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaron_r.webp"/>
+            </div>
+            <h4>Discussion 3: Individual and collaborative approaches to research.
+              <span><a href="https://tor-lattimore.com/"><b>Tor Lattimore</b></a>,
+              <a href="https://www.cis.upenn.edu/~aaroth/"><b>Aaron Roth</b></a></span></h4>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p> Example topics: deciding when to collaborate, working individually.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 12:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 13:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+      </div>
+      <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 20:15 ET</time></div>
+          <div class="col-md-10">
+            <h4>Welcome Remarks.
+            </h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 20:30 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Ariel Procaccia" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ariel.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Tselil Schramm" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/tselil.webp"/>
+            </div>
+            <h4>Discussion 1: Different types of learning theory research.
+              <span><a href="https://procaccia.info/"><b>Ariel Procaccia</b></a>,
+              <a href="https://tselilschramm.org/"><b>Tselil Schramm</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics: modeling, algorithmic and analytical contributions; connecting theory to practice.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 21:30 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 21:45 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Kamalika Chaudhuri" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kamalika.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Angela Zhou" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/angela.webp"/>
+            </div>
+            <h4>Discussion 2: "Fast" and "slow" approaches to research.
+              <span><a href="https://cseweb.ucsd.edu/~kamalika/"><b>Kamalika Chaudhuri</b></a>,
+              <a href="https://angelamzhou.github.io/"><b>Angela Zhou</b></a></span></h4>
+            <p> Venue: Seminar room (gather.town) </p>
+            <p> Example topics: impact from single vs. multiple papers, differences between conference and journal submission..</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 22:45 ET</time></div>
+          <div class="col-md-10">
+            <h4>Break. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 13, 2024, 23:00 ET</time></div>
+          <div class="col-md-10">
+            <div class="speaker">
+              <img alt="Jonathan Scarlett" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/jonathan.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Aaron Sidford" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaron_s.jpg"/>
+            </div>
+            <h4>Discussion 3: Individual and collaborative approaches to research.
+              <span><a href="https://www.comp.nus.edu.sg/~scarlett/"><b>Jonathan Scarlett</b></a>,
+              <a href="https://www.aaronsidford.com/"><b>Aaron Sidford</b></a></span></h4>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p>Example topics: deciding when to collaborate, working individually.</p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 14, 2024, 00:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Mentoring Tables. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          </div>
+        </div>
+        <div class="row schedule-item">
+          <div class="col-md-2"><time>November 14, 2024, 01:00 ET</time></div>
+          <div class="col-md-10">
+            <h4>Social Hour. </h4>
+            <p> Venue: Lounge (gather.town) </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Organizers</p>
+    </div>
+    <div class="row">
+      {{ person("Ciara Pike-Burke", "https://www.ma.imperial.ac.uk/~cpikebur/", "Lecturer in Statistics, Imperial College London Department of Mathematics", "assets/img/trainers/ciara.webp") }}
+      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
+      {{ person("Tijana Zrnic", "https://tijana-zrnic.github.io/", "Ram and Vijay Shriram Postdoctoral Fellow, Stanford Statistics", "assets/img/speakers/tijana.jpg") }}
+      {{ person("Vidya Muthukumar", "https://vmuthukumar.ece.gatech.edu", "Assistant Professor, ECE and ISyE, Georgia Tech", "assets/img/alt22/vidya.jpeg") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

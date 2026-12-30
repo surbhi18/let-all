@@ -1,0 +1,84 @@
+"""Check the static files as if mounted at https://example.org/let-all/."""
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, unquote
+from bs4 import BeautifulSoup
+
+SITE = Path(__file__).resolve().parents[1] / "docs"
+ORIGIN = "https://example.org/let-all/"
+
+
+def check(site=SITE, cutover=False):
+    errors = []
+    pages = {}
+    links = 0
+    for path in site.rglob("*"):
+        if path.is_symlink():
+            errors.append(f"Unexpected symbolic link: {path.relative_to(site)}")
+        if not path.is_file():
+            continue
+        if path.name != ".nojekyll" and (path.name.startswith(".") or
+                path.suffix.lower() not in (".html", ".css", ".js", ".jpg", ".jpeg", ".webp",
+                ".avif", ".gif", ".png", ".pdf", ".ico", ".mp4", ".webm", ".woff", ".woff2")):
+            errors.append(f"Unexpected file: {path.relative_to(site)}")
+        if path.suffix == ".html":
+            pages[path.relative_to(site)] = BeautifulSoup(path.read_text(), "html.parser")
+    files = {p.relative_to(site) for p in site.rglob("*") if p.is_file()}
+    for css in site.rglob("*.css"):
+        if not css.is_file():
+            continue
+        for raw in re.findall(r"url\(([^)]+)\)", css.read_text()):
+            raw = raw.strip().strip("'\"")
+            if raw.startswith(("data:", "#", "https://")):
+                continue
+            links += 1
+            target = urlsplit(urljoin(ORIGIN + css.relative_to(site).as_posix(), raw))
+            if not target.path.startswith("/let-all/") or Path(unquote(target.path[len("/let-all/"):])) not in files:
+                errors.append(f"{css.name}: missing {raw}")
+    for path, page in pages.items():
+        ids = [t['id'] for t in page.select('[id]')]
+        if len(ids) != len(set(ids)):
+            errors.append(f"{path}: duplicate element ID")
+        if not page.select_one('nav#navigation a') or not page.select_one('footer'):
+            errors.append(f"{path}: missing shared navigation or footer")
+        for tabs in page.select('[role="tablist"]'):
+            if len(tabs.select('[role="tab"].active')) != 1:
+                errors.append(f"{path}: exactly one tab should be selected")
+            for tab in tabs.select('[role="tab"]'):
+                target = page.find(id=tab.get("aria-controls"))
+                if not target or ('active' in tab['class']) != ('active' in target['class']):
+                    errors.append(f"{path}: session tab does not match its panel")
+        if not page.title or not page.h1:
+            errors.append(f"{path}: missing page title or main heading")
+        if cutover and page.find("meta", attrs={"name": "robots", "content": "noindex"}):
+            errors.append(f"{path}: preview still has noindex")
+        for tag in page.select("[href], [src], [poster]"):
+            for key in ("href", "src", "poster"):
+                if key not in tag.attrs:
+                    continue
+                link = tag[key]
+                url = urlsplit(urljoin(ORIGIN + path.as_posix(), link))
+                if url.hostname in {"www.let-all.com", "let-all.com"} and cutover:
+                    errors.append(f"{path}: still points to the legacy site: {link}")
+                if url.hostname != "example.org" or url.scheme == "mailto":
+                    continue
+                links += 1
+                if not url.path.startswith("/let-all/"):
+                    errors.append(f"{path}: link escapes project: {link}")
+                    continue
+                dest = Path(unquote(url.path[len("/let-all/"):]))
+                if (site / dest).is_dir():
+                    dest /= "index.html"
+                if dest not in files:
+                    errors.append(f"{path}: missing {dest}")
+                elif url.fragment and dest in pages and not pages[dest].find(id=unquote(url.fragment)):
+                    errors.append(f"{path}: missing target {link}")
+    print(f"Checked {len(pages)} HTML pages and {links} local references.")
+    return errors
+
+
+if __name__ == "__main__":
+    problems = check(cutover="--cutover" in sys.argv)
+    if problems:
+        raise SystemExit("\n".join(problems))

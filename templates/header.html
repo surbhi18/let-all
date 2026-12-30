@@ -1,0 +1,45 @@
+{% macro link(url, label) -%}
+  <a href="{{ base }}{{ url }}"{% if url == current %} aria-current="page"{% endif %}>{{ label }}</a>
+{%- endmacro %}
+<header id="header" class="fixed-top">
+  <div class="container d-flex align-items-center">
+    <div class="logo mr-auto">
+      <img src="{{ base }}assets/img/logo.png" width="56" height="56" alt="">
+      <a href="{{ base }}index.html">Learning Theory Alliance</a>
+    </div>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation" aria-label="Main">
+      {{ link('index.html', 'Home') }}
+      <details>
+        <summary>About</summary>
+        <div>
+          {{ link('mission.html', 'Mission') }}
+          {{ link('team.html', 'Team') }}
+          {{ link('code.html', 'Code of conduct') }}
+        </div>
+      </details>
+      <details>
+        <summary>Events</summary>
+        <div>
+          {{ link('events.html', 'All events') }}
+          {% for year, group in events | groupby('year') | reverse %}
+          <strong>{{ year }} Events</strong>
+          {% for event in group %}
+          {{ link(event.url, event.title) }}
+          {% endfor %}
+          {% endfor %}
+        </div>
+      </details>
+      <details>
+        <summary>Community</summary>
+        <div>
+          {{ link('blog/index.html', 'Blog') }}
+          {{ link('podcast.html', 'Podcast') }}
+          {{ link('officehours.html', 'Office Hours') }}
+        </div>
+      </details>
+      {{ link('resources.html', 'Resources') }}
+      {{ link('contact.html', 'Contact') }}
+    </nav>
+  </div>
+</header>

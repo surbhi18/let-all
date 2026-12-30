@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "person.html" import person with context %}
+{% set title = "" %}
+{% set description = "Learning Theory Alliance - Fostering a strong, supportive learning theory community through mentorship workshops, events, and resources for researchers at all career stages." %}
+{% block main %}
+<section class="d-flex justify-content-center align-items-center" id="hero">
+  <div class="container position-relative">
+    <h1>"Alone, we can do so little; <br/>together, we can do so much."</h1> <h2>- Helen Keller </h2>
+    <br/><h2>Our mission is to develop a strong, supportive learning theory community and ensure its healthy growth by fostering inclusive community engagement and encouraging active contributions from researchers at all stages of their careers.</h2>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 order-1 order-lg-2">
+        <img alt="" class="img-fluid" decoding="async" loading="lazy" src="{{ base }}assets/img/Mentorship.jpg"/>
+      </div>
+      <div class="col-lg-8 pt-4 pt-lg-0 order-2 order-lg-1 content">
+        <p class="font-italic">
+          Towards this goal, we aim to
+        </p>
+        <ul>
+          <li><i aria-hidden="true">✓</i> broaden the participation of a wider range of researchers from diverse backgrounds,</li>
+          <li><i aria-hidden="true">✓</i> provide mentorship to new and existing members to excel in their careers,</li>
+          <li><i aria-hidden="true">✓</i> create avenues for junior members to lead research- and community-oriented activities,</li>
+          <li><i aria-hidden="true">✓</i> promote the achievements of the learning theory community, and</li>
+          <li><i aria-hidden="true">✓</i> cultivate strong social and research connections.</li>
+        </ul>
+        <p>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="courses" id="popular-courses">
+  <div class="container">
+    <div class="section-title">
+      <h2>Events</h2>
+      <p>Upcoming/Recent Events</p>
+    </div>
+    {% include "featured.html" %}
+  </div>
+</section>
+<section class="resources section-bg podcast-highlight" id="podcast">
+  <div class="container">
+    <div class="section-title">
+      <h2>Podcast</h2>
+      <p>Probably Approximately Correct Learners</p>
+    </div>
+    <div class="resource-group podcast-resource">
+      <h3>Hosted by Chara Podimata</h3>
+      <p>
+        As part of the LeT-All initiative, this monthly podcast features interviews
+        with researchers from the learning theory and AI community, covering research,
+        mentorship, career growth, and work-life balance.
+      </p>
+      <div class="podcast-links">
+        <a href="https://open.spotify.com/show/6RIJdEndnwwrWZkjotvtir" rel="noopener" target="_blank">Listen on Spotify</a>
+        <a href="https://podcasts.apple.com/us/podcast/probably-approximately-correct-learners/id1762713328" rel="noopener" target="_blank">Apple Podcasts</a>
+        <a href="https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA" rel="noopener" target="_blank">YouTube</a>
+        <a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">Host page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Founding Committee</p>
+    </div>
+    <div class="row">
+      {{ person("Surbhi Goel", "https://www.surbhigoel.com/", "Assistant Professor, UPenn CIS", "assets/img/trainers/surbhi.webp") }}
+      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
+      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
+    </div>
+  </div>
+</section>
+<section class="trainers" id="trainers-2">
+  <div class="container">
+    <div class="section-title">
+      <h2>Team</h2>
+      <p>Advisory Committee</p>
+    </div>
+    <div class="row">
+      {{ person("Peter Bartlett", "https://www.stat.berkeley.edu/~bartlett/", "Professor, UC Berkeley CS and Statistics", "assets/img/trainers/peter.webp") }}
+      {{ person("Avrim Blum", "https://ttic.uchicago.edu/~avrim/", "Professor and Chief Academic Officer, TTIC", "assets/img/trainers/avrim.webp") }}
+      {{ person("Stefanie Jegelka", "https://people.csail.mit.edu/stefje/", "Associate Professor, MIT EECS", "assets/img/trainers/stefanie.jpg") }}
+      {{ person("Po-Ling Loh", "https://www.dpmms.cam.ac.uk/~pll28/", "Lecturer, Department of Pure Mathematics and Mathematical Statistics, University of Cambridge", "assets/img/trainers/po.jpg") }}
+      {{ person("Jenn Wortman Vaughan", "http://www.jennwv.com", "Senior Principal Researcher, Microsoft Research NYC", "assets/img/trainers/jenn.jpg") }}
+    </div>
+  </div>
+</section>
+{% endblock %}
