@@ -14,8 +14,11 @@
   <link rel="icon" href="{{ base }}assets/img/logo.png">
   <link rel="stylesheet" href="{{ base }}assets/css/layout.css">
   <link rel="stylesheet" href="{{ base }}assets/css/style.css">
-  {% if section in ['Blog', 'Events'] %}
+  {% if section == 'Blog' %}
   <link rel="stylesheet" href="{{ base }}assets/css/blog.css">
+  {% elif section == 'Events' %}
+  <link rel="stylesheet" href="{{ base }}assets/css/events.css">
+  <script defer src="{{ base }}assets/js/events.js"></script>
   {% endif %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
   <script defer src="{{ base }}assets/js/main.js"></script>

@@ -1,16 +1,9 @@
-<div class="row">
-  {% for event in (events | selectattr('description', 'defined') | list)[:3] %}
-  <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-    <div class="course-item">
-      <div class="course-content">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h4>{{ event.category }}</h4>
-          <p class="price">{{ event.date }}, {{ event.year }}</p>
-        </div>
-        <h3><a href="{{ base }}{{ event.url }}">{{ event.title }}</a></h3>
-        <p>{{ event.description }}</p>
-      </div>
-    </div>
-  </div>
+<div class="latest-list">
+  {% for event in events[:3] %}
+  <a href="{{ base }}{{ event.url }}">
+    <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>
+    <h3>{{ event.title }}</h3>
+    <p>{{ event.description }}</p>
+  </a>
   {% endfor %}
 </div>

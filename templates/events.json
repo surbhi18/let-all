@@ -4,98 +4,196 @@
     "title": "Fall 2026 Mentorship Workshop",
     "url": "fall26.html",
     "date": "November 16",
-    "description": "The workshop's theme is \"AI and the Future of Learning Theory\". The workshop welcomes researchers, students, postdocs, and faculty of all levels.",
-    "category": "Mentorship"
+    "start": "2026-11-16",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Two sessions paired talks on “AI and the Future of Learning Theory” with mentoring roundtables.",
+    "schedule": "schedule"
   },
   {
     "year": 2026,
     "title": "COLT 2026 Mentoring Event",
     "url": "colt26.html",
     "date": "June 29",
-    "description": "The workshop comprises a fireside chat with Sanjoy Dasgupta and Nika Haghtalab, followed by mentoring roundtables. The workshop welcomes researchers, students, postdocs, and faculty of all levels.",
-    "category": "Mentorship"
+    "start": "2026-06-29",
+    "category": "Conference events",
+    "description": "Sanjoy Dasgupta and Nika Haghtalab discussed mentorship and how learning theory has changed over their careers.",
+    "location": "San Diego",
+    "schedule": "schedule"
+  },
+  {
+    "year": 2025,
+    "title": "EurIPS 2025 Social",
+    "url": "eurips25.html",
+    "date": "December 4",
+    "start": "2025-12-04",
+    "location": "Copenhagen",
+    "category": "Socials",
+    "description": "A panel on research careers in Europe and the US opened the social, followed by mentoring tables and lunch.",
+    "schedule": "schedule"
+  },
+  {
+    "year": 2025,
+    "title": "NeurIPS 2025 Social",
+    "url": "neurips25.html",
+    "date": "December 3",
+    "start": "2025-12-03",
+    "location": "San Diego",
+    "category": "Socials",
+    "description": "Gautam Kamath hosted a fireside chat with Jon Kleinberg, followed by small-group mentoring.",
+    "schedule": "schedule"
   },
   {
     "year": 2025,
     "title": "Fall 2025 Mentorship Workshop",
     "url": "fall25.html",
-    "date": "November 20",
-    "description": "The workshop's theme is \"Harnessing AI for Research, Learning, and Communicating\". The workshop welcomes researchers, students, postdocs, and faculty of all levels.",
-    "category": "Mentorship"
-  },
-  {
-    "year": 2025,
-    "title": "EurIPS 2025 Social",
-    "url": "eurips25.html"
-  },
-  {
-    "year": 2025,
-    "title": "NeurIPS 2025 Social",
-    "url": "neurips25.html"
+    "date": "November 20–21",
+    "start": "2025-11-20",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "“Harnessing AI for Research, Learning, and Communicating” paired hands-on prompting exercises with panels on how AI is changing research.",
+    "schedule": "schedule"
   },
   {
     "year": 2025,
     "title": "COLT 2025 Mentoring Event",
-    "url": "colt25.html"
+    "url": "colt25.html",
+    "date": "June 30",
+    "start": "2025-06-30",
+    "location": "Lyon",
+    "category": "Conference events",
+    "description": "After a fireside chat with Peter Bartlett and Vitaly Feldman, participants practiced pitching their research to mentors.",
+    "schedule": "schedule"
   },
   {
     "year": 2024,
     "title": "NeurIPS 2024 Social",
-    "url": "neurips24.html"
+    "url": "neurips24.html",
+    "date": "December 12",
+    "start": "2024-12-12",
+    "location": "Vancouver",
+    "category": "Socials",
+    "description": "Lydia Zakynthinou interviewed Misha Belkin about “Learning Theory Research in the Era of LLMs” before the mentoring sessions.",
+    "schedule": "schedule"
   },
   {
     "year": 2024,
     "title": "Fall 2024 Mentorship Workshop",
-    "url": "fall24.html"
+    "url": "fall24.html",
+    "date": "November 13–14",
+    "start": "2024-11-13",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Researchers compared fast and slow approaches to theory problems and discussed when to work alone or with collaborators.",
+    "schedule": "schedule"
   },
   {
     "year": 2024,
     "title": "Spring 2024 Mentorship Workshop",
-    "url": "spring24.html"
+    "url": "spring24.html",
+    "date": "June 4–5",
+    "start": "2024-06-04",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Speakers shared how they build collaborations and break large research questions into smaller problems.",
+    "schedule": "schedule"
   },
   {
     "year": 2023,
     "title": "Fall 2023 Mentorship Workshop",
-    "url": "fall23.html"
+    "url": "fall23.html",
+    "date": "October 26–27",
+    "start": "2023-10-26",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Students practiced research pitches and gave one another feedback on talks in small groups.",
+    "schedule": "schedule"
   },
   {
     "year": 2023,
     "title": "COLT 2023 Mentorship Panel",
-    "url": "colt23.html"
+    "url": "colt23.html",
+    "date": "July 12",
+    "start": "2023-07-12",
+    "location": "Bangalore",
+    "category": "Conference events",
+    "description": "The “Growing your Research Sphere” panel explored how to find collaborators across disciplines and borders.",
+    "schedule": "schedule"
   },
   {
     "year": 2022,
     "title": "Fall 2022 Mentorship Workshop",
-    "url": "fall22.html"
+    "url": "fall22.html",
+    "date": "October 26–27",
+    "start": "2022-10-26",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Researchers discussed how a first project can grow into a thesis and shape a career.",
+    "schedule": "schedule"
   },
   {
     "year": 2022,
     "title": "COLT 2022 Mentorship Panel",
-    "url": "colt22.html"
+    "url": "colt22.html",
+    "date": "July 2",
+    "start": "2022-07-02",
+    "location": "London",
+    "category": "Conference events",
+    "description": "The “Starting your Academic Journey” panel covered finding and starting research jobs in academia and industry.",
+    "schedule": "schedule"
   },
   {
     "year": 2022,
     "title": "ALT 2022 Mentorship Workshop",
-    "url": "alt22.html"
-  },
-  {
-    "year": 2021,
-    "title": "ALT 2021 Mentorship Workshop",
-    "url": "alt.html"
-  },
-  {
-    "year": 2021,
-    "title": "ALT 2021 Highlights",
-    "url": "highlights.html"
-  },
-  {
-    "year": 2021,
-    "title": "COLT 2021 Mentorship Workshop",
-    "url": "colt.html"
+    "url": "alt22.html",
+    "date": "March 14–15",
+    "start": "2022-03-14",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Nicole Immorlica discussed constructive peer review, and Aaditya Ramdas shared strategies for reading papers.",
+    "schedule": "schedule"
   },
   {
     "year": 2021,
     "title": "Graduate Applications Support Program 2021",
-    "url": "gradsupport.html"
+    "url": "gradsupport.html",
+    "date": "November 8–12 and 22–24",
+    "start": "2021-11-08",
+    "category": "Programs",
+    "description": "PhD applicants met with senior mentors twice to review their application drafts and revisions."
+  },
+  {
+    "year": 2021,
+    "title": "COLT 2021 Mentorship Workshop",
+    "url": "colt.html",
+    "date": "August 4–5",
+    "start": "2021-08-04",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "The workshop paired research spotlight talks with advice on graduate admissions, fellowships and academic jobs.",
+    "schedule": "schedule"
+  },
+  {
+    "year": 2021,
+    "title": "ALT 2021 Highlights",
+    "url": "highlights.html",
+    "date": "April 20",
+    "start": "2021-04-20",
+    "location": "Online",
+    "category": "Programs",
+    "description": "Junior researchers launched a series of interviews and reports on ALT 2021 and its first mentoring workshop.",
+    "report": "blog/2021/04/20/alt-highlights-2021/index.html"
+  },
+  {
+    "year": 2021,
+    "title": "ALT 2021 Mentorship Workshop",
+    "url": "alt.html",
+    "date": "March 4–5",
+    "start": "2021-03-04",
+    "location": "Online",
+    "category": "Workshops",
+    "description": "Jacob Abernethy and Pravesh Kothari shared advice on giving talks, writing reviews and making the most of poster sessions.",
+    "schedule": "schedule",
+    "report": "blog/2021/05/06/alt-highlights-a-report-on-the-first-alt-mentoring-workshop/index.html"
   }
 ]

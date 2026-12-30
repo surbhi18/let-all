@@ -1,5 +1,5 @@
 {% macro link(url, label) -%}
-  <a href="{{ base }}{{ url }}"{% if url == current %} aria-current="page"{% endif %}>{{ label }}</a>
+  <a href="{{ base }}{{ url }}"{% if url == current or (url == 'events.html' and current == 'events/index.html') %} aria-current="page"{% endif %}>{{ label }}</a>
 {%- endmacro %}
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center">
@@ -18,18 +18,21 @@
           {{ link('code.html', 'Code of conduct') }}
         </div>
       </details>
-      <details>
-        <summary>Events</summary>
-        <div>
-          {{ link('events.html', 'All events') }}
-          {% for year, group in events | groupby('year') | reverse %}
-          <strong>{{ year }} Events</strong>
-          {% for event in group %}
-          {{ link(event.url, event.title) }}
-          {% endfor %}
-          {% endfor %}
-        </div>
-      </details>
+      <div class="events-nav">
+        {{ link('events.html', 'Events') }}
+        <details>
+          <summary aria-label="Browse events by year"></summary>
+          <div>
+            {{ link('events.html', 'All events') }}
+            {% for year, group in events | groupby('year') | reverse %}
+            <strong>{{ year }}</strong>
+            {% for event in group %}
+            {{ link(event.url, event.title) }}
+            {% endfor %}
+            {% endfor %}
+          </div>
+        </details>
+      </div>
       <details>
         <summary>Community</summary>
         <div>

@@ -58,17 +58,33 @@ def render(destination, template, **context):
     path.write_text(html + "\n", encoding="utf-8")
 
 
+def read_events():
+    """Sort workshop pages once for the archive, navigation and homepage."""
+    events = json.loads((TEMPLATES / "events.json").read_text())
+    urls = set()
+    for item in events:
+        if not all(item.get(k) for k in ("title", "url", "start", "date", "category", "description")):
+            raise ValueError(f"Incomplete event listing: {item}")
+        if item["year"] != date.fromisoformat(item["start"]).year:
+            raise ValueError(f"Year mismatch: {item['url']}")
+        if item["url"] in urls:
+            raise ValueError(f"Duplicate event: {item['url']}")
+        urls.add(item["url"])
+    return sorted(events, key=lambda item: item["start"], reverse=True)
+
+
 def build(require_complete=False, production=False):
     posts = list(read_posts())
     missing = [p for p in posts if p["body"] is None]
     if (require_complete or production) and missing:
         raise SystemExit("Missing post bodies:\n" + "\n".join(p["path"] for p in missing))
-    env.globals.update(events=json.loads((TEMPLATES / "events.json").read_text()),
+    env.globals.update(events=read_events(),
                        math=False, preview=not production, section="", description="")
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
         render(source.name, "pages/" + source.name)
     render("podcast/index.html", "pages/podcast.html")
-    render("events.html", "events.html", title="Events", section="Events")
+    for destination in ("events.html", "events/index.html"):
+        render(destination, "events.html", title="Events", section="Events")
     for destination in ("blog/index.html", "blog/page/2/index.html"):
         render(destination, "blog.html", title="Blog", section="Blog", posts=posts)
     for post in posts:

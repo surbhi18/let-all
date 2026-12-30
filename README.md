@@ -9,7 +9,7 @@ The public website lives in `docs/`. Its HTML, images, slides and styles are rea
 Run the build below after editing a source file. The generated HTML is in `docs/`. One build updates all pages, including the podcast alias and both addresses of the blog archive.
 
 - **Navigation and footer** — Edit `templates/header.html` or `templates/base.html`.
-- **Events** — Add a page under `templates/pages/` and an entry in `templates/events.json`. That list drives the menu and archive. The first three entries with descriptions appear on the homepage.
+- **Events** — Add a page under `templates/pages/` and an entry in `templates/events.json`. Include the title, URL, ISO start date, display date, year, category and description. Location, schedule anchor and report URL are optional. The build sorts by start date and updates the menu, the three latest homepage entries, and the archive at both `events.html` and `events/`. All entries are available without JavaScript. The optional filters are in `docs/assets/js/events.js`.
 - **Other pages** — Edit `templates/pages/<name>.html`. The profile cards use one macro in `templates/person.html`. A profile can include a booking link. Workshop pages retain the roles people held at the time.
 - **Blog** — Edit `posts/`, `templates/blog.html`, or `templates/post.html`. Only pages with math request MathJax.
 - **Appearance and behavior** — Layout, site and article styles live in `docs/assets/css/`. The menu and tabs share `docs/assets/js/main.js`. Store public photos under `docs/assets/img/` and slides under `docs/assets/slides/`.

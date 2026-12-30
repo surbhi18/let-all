@@ -1,0 +1,80 @@
+/* Standalone event archive */
+.events-page { padding-block: 8.5rem 4rem }
+.events-page h1, .events-page h2, .events-page h3 {
+  color: var(--color-primary);
+  font-family: Poppins, sans-serif;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+.events-page h1 { font-size: clamp(2.2rem, 4vw, 3.2rem) }
+.events-intro { font-size: 1.1rem; margin: 0 0 .8rem }
+.event-links { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem }
+.event-links a, .event-filters button {
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-underline-offset: .2em;
+}
+.events-page a:hover, .event-filters button:hover { text-decoration: underline }
+.event-filters:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(15rem, 2fr) minmax(8rem, 1fr) minmax(13rem, 1.2fr) auto;
+  gap: .9rem 1rem;
+  align-items: end;
+  margin-block: 2.5rem .85rem;
+}
+.event-filters label { font-weight: 600; font-size: .9rem }
+.event-filters :is(input, select) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 1px solid #aca1a6;
+  border-radius: 6px;
+  background: white;
+  color: var(--color-heading);
+  font: 400 1rem/1.5 var(--font-sans);
+  margin-top: .25rem;
+}
+.event-filters button { min-height: 44px; border: 0; background: none; cursor: pointer }
+.event-filters output { grid-column: 1/-1; font-size: .94rem }
+.event-list section:not([hidden]) {
+  display: grid;
+  grid-template-columns: 16% minmax(0, 1fr);
+  padding: 0;
+  margin-bottom: 1rem;
+  border-top: 1px solid #c6b4ba;
+  overflow: visible;
+}
+.event-list h2 { font-size: 2rem; margin: 1.6rem 0 0 }
+.event-list article:not([hidden]) {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  padding: 1.75rem 0;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.event-list article:last-child { border-bottom: 0 }
+.event-list h3 { margin: 0; font-size: 1.28rem; line-height: 1.4 }
+.event-list h3 a { color: var(--color-heading); text-underline-offset: .2em }
+.event-list h3 a:hover { color: var(--color-primary) }
+.event-list p { margin: .45rem 0; max-width: 68ch; font-size: 1rem }
+.event-list .event-links { font-size: .9rem }
+.event-meta { color: #665a60 }
+.event-meta time { display: block; font-weight: 600; color: var(--color-primary) }
+@media (max-width: 991px) {
+  .events-page { padding-top: 6.5rem }
+  .event-filters:not([hidden]) { grid-template-columns: 1fr 1.6fr }
+  .event-filters label:first-child { grid-column: 1/-1 }
+  .event-filters button { grid-area: 3 / 2; justify-self: end; padding-inline: 0 }
+  .event-filters output { grid-area: 3 / 1; align-self: center }
+  .event-list section:not([hidden]) { grid-template-columns: 1fr }
+  .event-list h2 { margin-top: 1.2rem; font-size: 1.65rem }
+}
+@media (max-width: 575px) {
+  .event-filters:not([hidden]) { column-gap: .55rem }
+  .event-filters label { min-width: 0 }
+  .event-list article:not([hidden]) { grid-template-columns: 1fr; gap: .45rem; padding: 1.2rem 0 }
+  .event-list h3 { font-size: 1.13rem }
+  .event-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .92rem }
+}
+@media print { .event-filters:not([hidden]) { display: none } }

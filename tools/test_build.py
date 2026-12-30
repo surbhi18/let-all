@@ -27,7 +27,12 @@ class BlogTest(unittest.TestCase):
                     target.touch()
             key = "2024-05-06-post-1"
             (posts / "archive.json").write_text(json.dumps({key: ["Title", "Guest researcher"]}))
-            with patch.object(build, "SITE", site), patch.object(build, "POSTS", posts):
+            # A one-post test archive has no reports about real workshops.
+            events = build.read_events()
+            for event in events:
+                event.pop("report", None)
+            with patch.object(build, "SITE", site), patch.object(build, "POSTS", posts), \
+                    patch.object(build, "read_events", return_value=events):
                 build.build()
                 self.assertIn('href="https://www.let-all.com/blog/2024/05/06/post-1/"',
                               (site / "blog/index.html").read_text())
@@ -57,6 +62,45 @@ class BlogTest(unittest.TestCase):
                     self.assertIn("<strong>bold text</strong>", new)
                     self.assertIn(r"\(x_1\)", new)
                 self.assertEqual(check(site), [])
+
+
+class EventTest(unittest.TestCase):
+    def test_archive(self):
+        events = build.read_events()
+        urls = [e["url"] for e in events]
+        self.assertEqual([e['start'] for e in events], sorted((e['start'] for e in events), reverse=True))
+        for directory in ("", "events/"):
+            with self.subTest(directory=directory):
+                base = "../" if directory else ""
+                path = "events/index.html" if directory else "events.html"
+                html = BeautifulSoup((build.SITE / path).read_text(), "html.parser")
+                rows = html.select(".event-list article")
+                self.assertEqual([a['href'] for a in html.select("article h3 a")],
+                                 [base + url for url in urls])
+                for row, item in zip(rows, events):
+                    self.assertEqual(row.time["datetime"], item["start"])
+                    self.assertEqual(row["data-type"], item["category"])
+                    self.assertEqual(row.find_parent("section")["data-year"], str(item["year"]))
+                    if item.get("report"):
+                        self.assertIsNotNone(row.find("a", href=base + item["report"]))
+                    if item.get("schedule"):
+                        self.assertIsNotNone(row.find("a", href=base + item["url"] + "#" + item["schedule"]))
+                for field, key in (("year", "year"), ("type", "category")):
+                    options = html.select(f'select[name="{field}"] option')[1:]
+                    self.assertEqual({o.get_text() for o in options}, {str(e[key]) for e in events})
+
+    def test_event_navigation(self):
+        home = BeautifulSoup((build.SITE / "index.html").read_text(), "html.parser")
+        self.assertEqual([a['href'] for a in home.select(".latest-list a")],
+                         [e["url"] for e in build.read_events()[:3]])
+        self.assertIsNotNone(home.select_one('.latest-events a[href="events.html"]'))
+        for path in build.SITE.rglob("*.html"):
+            page = BeautifulSoup(path.read_text(), "html.parser")
+            nav = page.select_one('nav .events-nav')
+            self.assertIsNotNone(nav, str(path))
+            link = nav.find('a', recursive=False)
+            self.assertEqual((path.parent / link['href']).resolve(), build.SITE / "events.html")
+            self.assertIsNotNone(nav.select_one("details summary[aria-label]"))
 
 
 if __name__ == "__main__":
