@@ -65,6 +65,15 @@ class BlogTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
+    def test_public_signup(self):
+        home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
+        signup = home.find("a", string="Join the mailing list")
+        self.assertEqual(signup["href"], "contact.html#mailing-list")
+        page = BeautifulSoup((build.SITE / "contact.html").read_text(), "html.parser")
+        instructions = page.find(id="mailing-list").find_parent("section")
+        self.assertIsNotNone(instructions.find("a", href="mailto:let-all+subscribe@googlegroups.com"))
+        self.assertIsNotNone(instructions.find("a", href="https://groups.google.com/g/let-all/about"))
+
     def test_unusable_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

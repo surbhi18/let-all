@@ -858,52 +858,13 @@ section {
 }
 
 /* Contact */
-.contact {
-  padding-top: 5px;
-}
-
-.contact .info {
-  width: 100%;
-  background: #fff;
-}
-
-.contact .info i {
-  font-size: 20px;
-  color: #5d001e;
-  float: left;
-  width: 44px;
-  height: 44px;
-  background: #e3e2df;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50px;
-  transition: all 0.3s ease-in-out;
-}
-
-.contact .info h4 {
-  padding: 0 0 0 60px;
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 5px;
-  color: #382f35;
-}
-
-.contact .info p {
-  padding: 0 0 0 60px;
-  margin-bottom: 0;
-  font-size: 14px;
-  color: #657a6d;
-}
-
-.contact .info .email, .contact .info .phone {
-  margin-top: 40px;
-}
-
-.contact .info .email:hover i, .contact .info .address:hover i, .contact .info .phone:hover i {
-  background: #5d001e;
-  color: #fff;
-}
+.contact.container { max-width: 46rem; padding-inline: 1.5rem; font-size: 1.05rem }
+.contact section { padding: clamp(2rem, 5vw, 3rem) 0; overflow: visible }
+.contact section + section { border-top: 1px solid var(--color-border) }
+.contact h2 { color: var(--color-primary); font-size: 1.6rem; margin: 0 0 .85rem }
+.contact p:last-child { margin-bottom: 0 }
+.contact a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .2em }
+.contact a:hover { color: var(--color-secondary) }
 
 @media (min-width: 1200px) {
   .trainers .col-lg-4 {
@@ -1281,7 +1242,7 @@ html { scroll-padding-top: 92px }
 .back-to-top:hover { background: var(--color-secondary); color: white }
 #schedule summary { color: var(--color-primary); cursor: pointer; font-weight: 600 }
 #schedule details { padding-block: .3rem }
-.about .content ul i, .contact .info i { font-style: normal; line-height: 1 }
+.about .content ul i { font-style: normal; line-height: 1 }
 @media print { #header, #footer, .back-to-top { display: none } }
 
 #navigation details:focus-within { z-index: 1 }
