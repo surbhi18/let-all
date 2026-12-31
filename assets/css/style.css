@@ -1259,7 +1259,7 @@ html { scroll-padding-top: 92px }
 
 @media(min-width:992px) {
   #header { padding:14px 0 }
-  #navigation .events-nav details div { right:auto; left:-4rem }
+  #navigation details div { min-width: 11rem }
 }
 @media(max-width:991px) {
   #navigation a, #navigation summary { min-height:44px }
