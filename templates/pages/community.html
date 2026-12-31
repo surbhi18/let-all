@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set title = "Community" %}
+{% set description = "Explore the Learning Theory Alliance blog, podcast, videos, workshop resources and office hours." %}
+{% macro entry(url, name, description, icon, external=false) -%}
+  <a href="{{ url }}"{% if external %} target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"{% endif %}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="{{ icon }}"/>
+    </svg>
+    <h2>{{ name }}</h2>
+    <span>{{ description }}</span>
+    <span aria-hidden="true">{{ '↗' if external else '→' }}</span>
+  </a>
+{%- endmacro %}
+{% block main %}
+<div class="community container">
+  <div class="latest-heading">
+    <h1>Community</h1>
+    <a href="{{ base }}contact.html#mailing-list">Join the mailing list <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="community-links">
+    {{ entry(base ~ 'blog/index.html', 'Blog', 'Research articles, interviews and conference reports.',
+             'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14') }}
+    {{ entry(base ~ 'podcast.html', 'Podcast', 'Probably Approximately Correct Learners, hosted by Chara Podimata.',
+             'M3 16v-4a9 9 0 0 1 18 0v4M3 14a1 1 0 0 1 1-1h3v8H5a2 2 0 0 1-2-2zM21 14a1 1 0 0 0-1-1h-3v8h2a2 2 0 0 0 2-2z') }}
+    {{ entry(youtube_channel, 'YouTube', 'Watch LeT-All talks and podcast episodes.',
+             'M6 5h12q4 0 4 4v6q0 4-4 4H6q-4 0-4-4V9q0-4 4-4zM10 9l5 3-5 3z', external=true) }}
+    {{ entry(base ~ 'resources.html', 'Resources', 'Workshop slides and guides to research, writing and graduate school.',
+             'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18') }}
+    {{ entry(base ~ 'officehours.html', 'Office Hours', 'Book a one-on-one conversation with a learning theorist.',
+             'M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 21l1.4-5.5A9 8 0 1 1 21 11zM8 11h.1m3.9 0h.1m3.9 0h.1') }}
+  </div>
+</div>
+{% endblock %}

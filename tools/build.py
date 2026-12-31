@@ -60,7 +60,7 @@ def render(destination, template, **context):
 
 
 def read_events():
-    """Sort workshop pages once for the archive, navigation and homepage."""
+    """Sort workshop pages once for the archive and homepage."""
     events = json.loads((TEMPLATES / "events.json").read_text())
     urls = set()
     for item in events:
@@ -99,6 +99,10 @@ def build(require_complete=False, production=False):
                        math=False, preview=not production, section="", description="")
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
         render(source.name, "pages/" + source.name, event=events_by_url.get(source.name))
+    # Keep legacy mission links and support both forms of top-level URLs.
+    render("about.html", "pages/mission.html")
+    render("about/index.html", "pages/mission.html")
+    render("community/index.html", "pages/community.html")
     render("podcast/index.html", "pages/podcast.html")
     for destination in ("events.html", "events/index.html"):
         render(destination, "events.html", title="Events", section="Events")

@@ -1,39 +1,3 @@
-// The same navigation works on mobile and desktop.
-const menu = document.querySelector('#menu');
-const nav = document.querySelector('#navigation');
-const groups = nav.querySelectorAll('details');
-
-function closeNavigation() {
-  for (const group of groups) group.open = false;
-  menu.setAttribute('aria-expanded', 'false');
-}
-
-menu.addEventListener('click', () => {
-  if (menu.getAttribute('aria-expanded') === 'true') closeNavigation();
-  else menu.setAttribute('aria-expanded', 'true');
-});
-for (const group of groups) {
-  group.addEventListener('toggle', () => {
-    if (group.open) for (const other of groups) if (group !== other) other.open = false;
-  });
-}
-document.addEventListener('click', event => {
-  if (!event.target.closest('#header')) closeNavigation();
-});
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  const open = nav.querySelector('details[open]');
-  if (open) {
-    open.open = false;
-    open.querySelector('summary').focus();
-  } else if (menu.getAttribute('aria-expanded') === 'true') {
-    closeNavigation();
-    menu.focus();
-  }
-});
-
-document.getElementById('header').classList.add('menu-ready');
-
 // Preserve deep links to workshop sessions and code-of-conduct sections.
 for (const list of document.querySelectorAll('[role="tablist"]')) {
   const tabs = Array.from(list.querySelectorAll('[role="tab"]'));

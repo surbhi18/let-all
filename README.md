@@ -1,6 +1,6 @@
 # Learning Theory Alliance
 
-[GitHub Pages preview](https://surbhi18.github.io/let-all/) · [Events](https://surbhi18.github.io/let-all/events.html) · [Blog](https://surbhi18.github.io/let-all/blog/)
+[GitHub Pages preview](https://surbhi18.github.io/let-all/) · [Events](https://surbhi18.github.io/let-all/events.html) · [Community](https://surbhi18.github.io/let-all/community.html) · [About](https://surbhi18.github.io/let-all/about.html) · [Blog](https://surbhi18.github.io/let-all/blog/)
 
 The public website lives in `docs/`. Its HTML, images, slides and styles are ready to serve. The blog includes the 12 published WordPress articles from 2021–2025 at their original dated URLs. The pages use MathJax for equations and require no WordPress installation or database.
 
@@ -8,11 +8,11 @@ The public website lives in `docs/`. Its HTML, images, slides and styles are rea
 
 Run the build below after editing a source file. The generated HTML is in `docs/`. One build updates all pages, including the podcast alias and both addresses of the blog archive.
 
-- **Navigation and footer** — Edit `templates/header.html` or `templates/base.html`.
-- **Events** — Add a page under `templates/pages/` and an entry in `templates/events.json`. Include the title, URL, ISO start date, display date, year, category and description. Location, schedule anchor and report URL are optional. Include `{% include "event-link.html" %}` after the heading to link back to the archive. Rebuild after events to update the upcoming and recent lists and remove expired registration links from the page template. The build sorts by start date and updates the menu, homepage and archive at both `events.html` and `events/`. All entries are available without JavaScript. The optional filters are in `docs/assets/js/events.js`.
+- **Navigation and footer** — Edit `templates/header.html` or `templates/base.html`. The Community links live in `templates/pages/community.html`. About and the original Mission URL share `templates/pages/mission.html`.
+- **Events** — Add a page under `templates/pages/` and an entry in `templates/events.json`. Include the title, URL, ISO start date, display date, year, category and description. Location, schedule anchor and report URL are optional. Include `{% include "event-link.html" %}` after the heading to link back to the archive. Rebuild after events to update the upcoming and recent lists and remove expired registration links from the page template. The build sorts by start date and updates the homepage and archive at both `events.html` and `events/`. All entries are available without JavaScript. The optional filters are in `docs/assets/js/events.js`.
 - **Other pages** — Edit `templates/pages/<name>.html`. The profile cards use one macro in `templates/person.html`. A profile can include a booking link. Workshop pages retain the roles people held at the time.
 - **Blog** — Edit `posts/`, `templates/blog.html`, or `templates/post.html`. Only pages with math request MathJax.
-- **Appearance and behavior** — Layout, site and article styles live in `docs/assets/css/`. The menu and tabs share `docs/assets/js/main.js`. Rebuild after editing CSS or JavaScript so the generated pages request the latest file versions. Store public photos under `docs/assets/img/` and slides under `docs/assets/slides/`.
+- **Appearance and behavior** — Layout, site and article styles live in `docs/assets/css/`. Tabs and the back-to-top link use `docs/assets/js/main.js`. Rebuild after editing CSS or JavaScript so the generated pages request the latest file versions. Store public photos under `docs/assets/img/` and slides under `docs/assets/slides/`.
 
 ## Local build
 

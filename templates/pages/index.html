@@ -53,8 +53,11 @@
   </div>
 </section>
 <section class="voices container" aria-labelledby="stories">
-  <h2 id="stories">From the community</h2>
-  <div>
+  <div class="latest-heading">
+    <h2 id="stories">From the community</h2>
+    <a href="{{ base }}community.html">Explore the community <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="voice-list">
     <article>
       <h3><a href="{{ base }}blog/index.html">Research blog <span aria-hidden="true">→</span></a></h3>
       {% if featured_post %}

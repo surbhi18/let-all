@@ -1,52 +1,15 @@
-{% set active_page = {
-  'events/index.html': 'events.html',
-  'blog/page/2/index.html': 'blog/index.html',
-  'podcast/index.html': 'podcast.html'
-}.get(current, current) %}
-{% macro link(url, label) -%}
-  <a href="{{ base }}{{ url }}"{% if url == active_page %} aria-current="page"{% elif url == 'blog/index.html' and section == 'Blog' %} aria-current="true"{% endif %}>{{ label }}</a>
+{% macro link(url, label, in_section) -%}
+  <a href="{{ base }}{{ url }}"{% if current == url or current == label|lower ~ '/index.html' %} aria-current="page"{% elif in_section %} aria-current="true"{% endif %}>{{ label }}</a>
 {%- endmacro %}
-<header id="header" class="fixed-top">
+<header id="header">
   <div class="container d-flex align-items-center">
-    <div class="logo mr-auto">
-      <a href="{{ base }}index.html" aria-label="Learning Theory Alliance home"><img src="{{ base }}assets/img/logo.png" width="44" height="44" alt="">LeT-All</a>
+    <div class="logo">
+      <a href="{{ base }}index.html" aria-label="Learning Theory Alliance home"><img src="{{ base }}assets/img/logo.png" width="44" height="44" alt=""><span>LeT-All</span></a>
     </div>
-    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main">
-      <div class="events-nav">
-        {{ link('events.html', 'Events') }}
-        <details>
-          <summary aria-label="Browse events by year"></summary>
-          <div>
-            {{ link('events.html', 'All events') }}
-            {% for year, group in events | groupby('year') | reverse %}
-            <strong>{{ year }}</strong>
-            {% for event in group %}
-            {{ link(event.url, event.title) }}
-            {% endfor %}
-            {% endfor %}
-          </div>
-        </details>
-      </div>
-      <details>
-        <summary>Community</summary>
-        <div>
-          {{ link('blog/index.html', 'Blog') }}
-          {{ link('podcast.html', 'Podcast') }}
-          <a href="{{ youtube_channel }}" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)">YouTube <span aria-hidden="true">↗</span></a>
-          {{ link('resources.html', 'Resources') }}
-          {{ link('officehours.html', 'Office Hours') }}
-        </div>
-      </details>
-      <details>
-        <summary>About</summary>
-        <div>
-          {{ link('mission.html', 'Mission') }}
-          {{ link('team.html', 'Team') }}
-          {{ link('code.html', 'Code of conduct') }}
-          {{ link('contact.html', 'Contact') }}
-        </div>
-      </details>
+      {{ link('events.html', 'Events', event is defined and event) }}
+      {{ link('community.html', 'Community', section == 'Blog' or current in ['officehours.html', 'resources.html', 'podcast.html', 'podcast/index.html']) }}
+      {{ link('about.html', 'About', current in ['mission.html', 'team.html', 'code.html', 'contact.html']) }}
     </nav>
   </div>
 </header>

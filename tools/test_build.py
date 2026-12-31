@@ -66,24 +66,51 @@ class BlogTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
-    def test_community_menu(self):
-        destinations = [
-            ("Blog", "blog/index.html"), ("Podcast", "podcast.html"),
-            ("YouTube ↗", "https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA"),
-            ("Resources", "resources.html"), ("Office Hours", "officehours.html")
-        ]
+    def test_direct_navigation(self):
+        links = [("Events", "events.html"), ("Community", "community.html"), ("About", "about.html")]
+        event_pages = {event["url"] for event in build.read_events()}
         for path in build.SITE.rglob("*.html"):
-            with self.subTest(page=path.relative_to(build.SITE)):
+            route = path.relative_to(build.SITE).as_posix()
+            with self.subTest(page=route):
                 html = BeautifulSoup(path.read_text(), "html.parser")
-                menu = html.nav.find("summary", string="Community").parent
-                self.assertEqual(menu.name, "details")
-                self.assertEqual([(a.get_text(" ", strip=True), urljoin(path.as_uri(), a["href"]))
-                                  for a in menu.select("a[href]")],
-                                 [(name, urljoin(build.SITE.as_uri() + "/", url)) for name, url in destinations])
-                if "blog" in path.relative_to(build.SITE).parts:
-                    self.assertEqual(menu.select_one("a[aria-current]").get_text(), "Blog")
+                self.assertIsNone(html.header.select_one("details, summary, button"))
+                self.assertEqual([(a.get_text(strip=True), (path.parent / a["href"]).resolve())
+                                  for a in html.nav.find_all("a", recursive=False)],
+                                 [(name, build.SITE / url) for name, url in links])
+                active = [a.get_text(strip=True) for a in html.nav.select("[aria-current]")]
+                if route == "index.html":
+                    self.assertEqual(active, [])
+                elif route in event_pages or route in ("events.html", "events/index.html"):
+                    self.assertEqual(active, ["Events"])
+                elif route in ("about.html", "about/index.html", "mission.html", "team.html",
+                               "code.html", "contact.html"):
+                    self.assertEqual(active, ["About"])
+                else:
+                    self.assertEqual(active, ["Community"])
                 if html.select_one(".archive"):
                     self.assertIsNotNone(html.select_one(".archive > h1 + section.year"))
+
+    def test_community_destinations(self):
+        destinations = [
+            ("Blog", "blog/index.html"), ("Podcast", "podcast.html"),
+            ("YouTube", "https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA"),
+            ("Resources", "resources.html"), ("Office Hours", "officehours.html")
+        ]
+        for route in ("community.html", "community/index.html"):
+            path = build.SITE / route
+            page = BeautifulSoup(path.read_text(), "html.parser")
+            self.assertEqual([(a.h2.get_text(strip=True), urljoin(path.as_uri(), a["href"]))
+                              for a in page.select(".community-links a")],
+                             [(name, urljoin(build.SITE.as_uri() + "/", url))
+                              for name, url in destinations])
+
+    def test_about_destinations(self):
+        for route in ("about.html", "about/index.html", "mission.html"):
+            path = build.SITE / route
+            page = BeautifulSoup(path.read_text(), "html.parser")
+            self.assertIn("Our mission is to develop", page.main.get_text())
+            self.assertEqual([(path.parent / a["href"]).resolve() for a in page.main.select("a")],
+                             [build.SITE / target for target in ("team.html", "code.html", "contact.html")])
 
     def test_asset_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -168,13 +195,6 @@ class EventTest(unittest.TestCase):
         self.assertEqual([a['href'] for a in home.select(".latest-list a")],
                          [e["url"] for e in build.read_events() if e["start"] < build.date.today().isoformat()][:3])
         self.assertIsNotNone(home.select_one('.latest-events a[href="events.html"]'))
-        for path in build.SITE.rglob("*.html"):
-            page = BeautifulSoup(path.read_text(), "html.parser")
-            nav = page.select_one('nav .events-nav')
-            self.assertIsNotNone(nav, str(path))
-            link = nav.find('a', recursive=False)
-            self.assertEqual((path.parent / link['href']).resolve(), build.SITE / "events.html")
-            self.assertIsNotNone(nav.select_one("details summary[aria-label]"))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 /* Standalone event archive */
-.events-page { padding-block: 8.5rem 4rem }
+.events-page { padding-block: 4rem }
 .events-page h1, .events-page h2, .events-page h3 {
   color: var(--color-primary);
   font-family: var(--font-display);
@@ -62,7 +62,7 @@
 .event-meta { color: #665a60 }
 .event-meta time { display: block; font-weight: 600; color: var(--color-primary) }
 @media (max-width: 991px) {
-  .events-page { padding-top: 6.5rem }
+  .events-page { padding-top: 2.5rem }
   .event-filters:not([hidden]) { grid-template-columns: 1fr 1.6fr }
   .event-filters label:first-child { grid-column: 1/-1 }
   .event-filters button { grid-area: 3 / 2; justify-self: end; padding-inline: 0 }
