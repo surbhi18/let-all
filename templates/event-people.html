@@ -1,3 +1,9 @@
+{% macro mentor_names(names) -%}
+  {% for name in names -%}
+    <a href="{{ mentor_links[name] }}">{{ name }}</a>{{ ", " if not loop.last else "" }}
+  {%- endfor %}
+{%- endmacro %}
+
 {# Archive entries keep the name, website and portrait from the event. #}
 {% macro event_people(title, anchor, roster, mentors=none, volunteers=none) -%}
 <section class="committee event-people container" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
@@ -13,7 +19,7 @@
     {% endfor %}
   </ul>
   {% if mentors %}
-  <p class="mentor-list"><strong>Mentors</strong> {{ mentors|unique|sort|join(", ") }}</p>
+  <p class="mentor-list"><strong>Mentors</strong> {{ mentor_names(mentors|unique|sort) }}</p>
   {% endif %}
   {% if volunteers %}
   <h3>Volunteers</h3>

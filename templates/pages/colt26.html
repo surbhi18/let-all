@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% set title = "COLT 2026 Community Event" %}
 {% set description = "COLT 2026 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
-{% from "event-people.html" import event_people with context %}
+{% set workshop_mentors = [
+  "Shaddin Dughmi", "Nika Haghtalab", "Arya Mazumdar", "Ayush Sekhari",
+  "Barna Saha", "Christophe Giraud", "Maryam Aliakbarpour", "Nikita Zhivotovskiy",
+  "Vidya Muthukumar", "Emmanuel Esposito", "Jason Lee", "Jessica Sorrell"
+] %}
+{% from "event-people.html" import event_people, mentor_names with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -48,7 +53,7 @@
             <div class="col-md-2"><time>June 29, 2026, 16:00 PDT</time></div>
             <div class="col-md-10">
               <h4>Mentoring Roundtable.</h4>
-              <p> Mentors: Shaddin Dughmi, Nika Haghtalab, Arya Mazumdar, Ayush Sekhari, Barna Saha, Christophe Giraud, Maryam Aliakbarpour, Nikita Zhivotovskiy, Vidya Muthukumar, Emmanuel Esposito, Jason Lee, Jessica Sorrell</p>
+              <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
               <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
             </div>
           </div>

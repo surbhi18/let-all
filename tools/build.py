@@ -93,7 +93,10 @@ def build(require_complete=False, production=False):
     today = date.today().isoformat()
     events_by_url = {event["url"]: event for event in events}
     people = json.loads((TEMPLATES / "people.json").read_text())
-    env.globals.update(events=events, people=people, today=today, assets=asset_urls(SITE),
+    mentor_links = json.loads((TEMPLATES / "mentor-links.json").read_text())
+    mentor_links.update({name: entry["profile"] for name, entry in people.items()})
+    env.globals.update(events=events, people=people, mentor_links=mentor_links,
+                       today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
                        upcoming=[event for event in reversed(events) if event["start"] >= today],
                        featured_post=posts[0] if posts else None,

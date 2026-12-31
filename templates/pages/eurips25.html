@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% set title = "EurIPS 2025 Social" %}
 {% set description = "EurIPS 2025 Social event organized by Learning Theory Alliance providing networking opportunities for the learning theory community at EurIPS 2025." %}
-{% from "event-people.html" import event_people with context %}
+{% set workshop_mentors = [
+  "Peter Auer", "Nicolo Cesa-Bianchi", "Edwige Cyffers", "Dirk van der Hoeven",
+  "Nikola Konstantinov", "Tamalika Mukherjee", "Lorenzo Rosasco", "Yevgeny Seldin",
+  "Tim van Erven", "Claire Vernade"
+] %}
+{% from "event-people.html" import event_people, mentor_names with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -63,7 +68,7 @@
               <img alt="Tim van Erven" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/tim.webp"/>
               <img alt="Claire Vernade" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/claire.jpg"/>
             </div>
-            <p><strong>Mentors:</strong> <a href="https://infotech.unileoben.ac.at/lehrstuhl/peter-auer">Peter Auer</a>, <a href="https://cesa-bianchi.di.unimi.it/">Nicolo Cesa-Bianchi</a>, <a href="https://perso.ens-lyon.fr/edwige.cyffers/">Edwige Cyffers</a>, <a href="https://dirkvanderhoeven.com/">Dirk van der Hoeven</a>, <a href="https://ellis.eu/person/nikola-konstantinov-1">Nikola Konstantinov</a>, <a href="https://tamalikamukherjee.com/">Tamalika Mukherjee</a>, <a href="https://web.mit.edu/lrosasco/www/">Lorenzo Rosasco</a>, <a href="https://sites.google.com/site/yevgenyseldin/">Yevgeny Seldin</a>, <a href="https://www.timvanerven.nl/">Tim van Erven</a>, <a href="https://www.cvernade.com/">Claire Vernade</a></p>
+            <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions!</p>
           </div>
         </div>

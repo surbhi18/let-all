@@ -257,7 +257,9 @@ class EventTest(unittest.TestCase):
                 self.assertEqual(len(page.select(".mentor-list")), 1)
                 line = page.select_one("#speakers .roster + p.mentor-list")
                 self.assertEqual(line.strong.text, "Mentors")
-                names = line.get_text(strip=True).removeprefix("Mentors").strip().split(", ")
+                names = [a.get_text(strip=True) for a in line.select("a")]
+                self.assertEqual(names, sorted(names, key=str.lower))
+                self.assertEqual(line.get_text(strip=False).strip(), "Mentors " + ", ".join(names))
                 self.assertEqual(len(names), count)
                 self.assertEqual(len(set(names)), count)
                 self.assertNotIn("Mentors:", page.select_one("#schedule").get_text())
@@ -267,6 +269,25 @@ class EventTest(unittest.TestCase):
                 if workshop in ("fall23", "fall25"):
                     self.assertEqual(page.select_one("#trainers h3").text, "Volunteers")
                     self.assertTrue(page.select_one("#trainers h3 + p").get_text(strip=True))
+
+    def test_mentor_links(self):
+        profiles = json.loads((build.TEMPLATES / "mentor-links.json").read_text())
+        people = json.loads((build.TEMPLATES / "people.json").read_text())
+        profiles.update({name: entry["profile"] for name, entry in people.items()})
+        for event in build.read_events():
+            with self.subTest(event=event["url"]):
+                page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
+                for line in page.select(".mentor-list, #schedule p"):
+                    if not line.get_text().strip().startswith(("Mentors ", "Mentors:")):
+                        continue
+                    links = line.find_all("a")
+                    names = [a.get_text(strip=True) for a in links]
+                    self.assertTrue(names)
+                    credit = line.get_text().strip().removeprefix("Mentors").lstrip(": ").rstrip(".")
+                    self.assertEqual(credit, ", ".join(names))
+                    for name, link in zip(names, links):
+                        self.assertEqual(link["href"], profiles[name])
+                        self.assertRegex(link["href"], r"^https://[^/\s]+")
 
     def test_back_to_archive(self):
         for event in build.read_events():

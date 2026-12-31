@@ -1,7 +1,13 @@
 {% extends "base.html" %}
 {% set title = "NeurIPS 2025 Social" %}
 {% set description = "NeurIPS 2025 Social event organized by Learning Theory Alliance providing networking opportunities for the learning theory community at NeurIPS 2025." %}
-{% from "event-people.html" import event_people with context %}
+{% set workshop_mentors = [
+  "Shivani Agarwal", "Misha Belkin", "Dylan Foster", "Surbhi Goel",
+  "Hamed Hassani", "Tatsu Hashimoto", "Andrew Ilyas", "Chi Jin",
+  "Gautam Kamath", "Arya Mazumdar", "Courtney Paquette", "Vatsal Sharan",
+  "Yusu Wang", "Andrew Gordon Wilson"
+] %}
+{% from "event-people.html" import event_people, mentor_names with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -59,7 +65,7 @@
               <img alt="Yusu Wang" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/yusu-wang.webp"/>
               <img alt="Andrew Gordon Wilson" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/andrew-wilson.jpg"/>
             </div>
-            <p> <b>Mentors:</b> <span><a href="https://shivaniagarwal.net/">Shivani Agarwal</a></span>, <span><a href="https://misha.belkin-wang.org/">Misha Belkin</a></span>, <span><a href="https://www.dylanfoster.net/">Dylan Foster</a></span>, <span><a href="https://www.surbhigoel.com/">Surbhi Goel</a></span>, <span><a href="https://www.seas.upenn.edu/~hassani/">Hamed Hassani</a></span>, <span><a href="https://thashim.github.io/">Tatsu Hashimoto</a></span>, <span><a href="https://andrewilyas.com/">Andrew Ilyas</a></span>, <span><a href="https://sites.google.com/view/cjin/home">Chi Jin</a></span>, <span><a href="https://www.gautamkamath.com/">Gautam Kamath</a></span>, <span><a href="https://mazumdar.ucsd.edu/">Arya Mazumdar</a></span>, <span><a href="https://cypaquette.github.io/">Courtney Paquette</a></span>, <span><a href="https://vatsalsharan.github.io/">Vatsal Sharan</a></span>, <span><a href="http://yusu.belkin-wang.org/">Yusu Wang</a></span>, <span><a href="https://cims.nyu.edu/~andrewgw/">Andrew Gordon Wilson</a></span> </p>
+            <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
             <p> <b>Venue:</b> Upper Level Ballroom 6AB, San Diego Convention Center </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
