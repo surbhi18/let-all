@@ -1,0 +1,32 @@
+{# Archive entries keep the name, website and portrait from the event. #}
+{% macro event_people(title, anchor, roster) -%}
+<section class="committee event-people{% if anchor != 'speakers' %} container{% endif %}" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
+  <div class="heading-row">
+    <h2 id="{{ anchor }}-heading">{{ title }}</h2>
+    {% if anchor == 'speakers' %}
+    <a href="#schedule">View schedule <span aria-hidden="true">↓</span></a>
+    {% endif %}
+  </div>
+  <ul class="roster">
+    {% for name, (url, photo) in roster.items() %}
+    <li>
+      <a class="member" href="{{ url }}">
+        <img src="{{ base }}{{ photo }}" width="64" height="64" loading="lazy" decoding="async" alt="">
+        <span>{{ name }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{%- endmacro %}
+
+{# The schedule and the overview use the same names, links and image files. #}
+{% macro speaker_photo(name) -%}
+<div class="speaker">
+  <img alt="{{ name }}" decoding="async" loading="lazy" src="{{ base }}{{ speakers[name][1] }}">
+</div>
+{%- endmacro %}
+
+{% macro speaker_link(name) -%}
+<a href="{{ speakers[name][0] }}">{{ name }}</a>
+{%- endmacro %}

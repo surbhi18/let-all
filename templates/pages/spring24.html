@@ -1,7 +1,19 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "Spring 2024 Mentorship Workshop" %}
 {% set description = "Spring 2024 Mentorship Workshop organized by Learning Theory Alliance offering mentorship and community building opportunities for learning theory researchers." %}
+{% set speakers = {
+  "Shuchi Chawla": ("https://www.cs.utexas.edu/~shuchi/", "assets/img/speakers/shuchi.webp"),
+  "Adam Groce": ("https://people.reed.edu/~agroce/", "assets/img/speakers/adam.webp"),
+  "Zhiyi Huang": ("https://i.cs.hku.hk/~zhiyi/", "assets/img/speakers/zhiyi.jpg"),
+  "Varun Kanade": ("https://www.cs.ox.ac.uk/people/varun.kanade/website/", "assets/img/speakers/varun.jpg"),
+  "Po-Ling Loh": ("https://www.dpmms.cam.ac.uk/~pll28/", "assets/img/speakers/po.jpg"),
+  "Audra McMillan": ("https://audramarymcmillan.wixsite.com/mysite", "assets/img/speakers/audra.webp"),
+  "Ankur Moitra": ("https://people.csail.mit.edu/moitra/", "assets/img/speakers/ankur2.jpeg"),
+  "Devi Parikh": ("https://deviparikh.com/", "assets/img/speakers/devi.webp"),
+  "Aaditya Ramdas": ("https://web.stanford.edu/~aramdas/", "assets/img/speakers/aaditya2.webp"),
+  "Steven Wu": ("https://zstevenwu.com/", "assets/img/speakers/steven.webp")
+} %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -18,12 +30,8 @@
         <p>
           The event will take place virtually (on gather.town) on June 4-5, 2024.
         </p>
-        <p><b>Speakers</b>: Shuchi Chawla, Adam Groce, Zhiyi Huang, Varun Kanade, Po-Ling Loh,
-          Audra McMillan, Ankur Moitra, Devi Parikh, Aaditya Ramdas, and Steven Wu.
-        </p>
+        {{ event_people("Speakers", "speakers", speakers) }}
         <p><b>Mentors</b>: Avrim Blum, Sitan Chen, Karolina Dziugaite, Simon Du, Nan Jiang, Akshay Krishnamurthy, Shay Moran, Praneeth Netrapalli, Aditi Raghunathan, and Fanny Yang.
-        </p>
-        <p> See the schedule below.
         </p>
       </div>
     </div>
@@ -56,10 +64,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 09:30 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Steven Wu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/steven.webp"/>
-            </div>
-            <h4>How-to Talk 1: Collaboration. <span><a href="https://zstevenwu.com/"><b>Steven Wu</b></a></span></h4>
+            {{ speaker_photo("Steven Wu") }}
+            <h4>How-to Talk 1: Collaboration. <span>{{ speaker_link("Steven Wu") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>Examples topics include what a healthy collaboration looks like and
               best practices for being a good collaborator.</p>
@@ -75,10 +81,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 10:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Ankur Moitra" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ankur2.jpeg"/>
-            </div>
-            <h4>How-to Talk 2: Solving Theoretical Research Problems. <span><a href="https://people.csail.mit.edu/moitra/"><b>Ankur Moitra</b></a></span></h4>
+            {{ speaker_photo("Ankur Moitra") }}
+            <h4>How-to Talk 2: Solving Theoretical Research Problems. <span>{{ speaker_link("Ankur Moitra") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>Example topics include formulating research questions and theory problems,
               breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
@@ -94,18 +98,12 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 12:00 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Shuchi Chawla" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/shuchi.webp"/>
-            </div>
-            <div class="speaker">
-              <img alt="Varun Kanade" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/varun.jpg"/>
-            </div>
-            <div class="speaker">
-              <img alt="Devi Parikh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/devi.webp"/>
-            </div>
-            <h4> Panel: Time Management. <span><a href="https://www.cs.utexas.edu/~shuchi/"><b>Shuchi Chawla</b></a>,
-              <a href="https://www.cs.ox.ac.uk/people/varun.kanade/website/"><b>Varun Kanade</b></a>,
-              <a href="https://deviparikh.com/"><b>Devi Parikh</b></a></span></h4>
+            {{ speaker_photo("Shuchi Chawla") }}
+            {{ speaker_photo("Varun Kanade") }}
+            {{ speaker_photo("Devi Parikh") }}
+            <h4> Panel: Time Management. <span>{{ speaker_link("Shuchi Chawla") }},
+              {{ speaker_link("Varun Kanade") }},
+              {{ speaker_link("Devi Parikh") }}</span></h4>
             <p> Venue: Seminar room (gather.town) </p>
             <p> Example topics will include time management as a PhD student
               and time management when transitioning out of the PhD.</p>
@@ -139,10 +137,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 19:30 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po.jpg"/>
-            </div>
-            <h4>How-to Talk 1: Collaboration. <span><a href="https://www.dpmms.cam.ac.uk/~pll28/"><b>Po-Ling Loh</b></a></span></h4>
+            {{ speaker_photo("Po-Ling Loh") }}
+            <h4>How-to Talk 1: Collaboration. <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>Examples topics include what a healthy collaboration looks like and
               best practices for being a good collaborator.</p>
@@ -158,19 +154,13 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 20:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Zhiyi Huang" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/zhiyi.jpg"/>
-            </div>
-            <div class="speaker">
-              <img alt="Audra McMillan" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/audra.webp"/>
-            </div>
-            <div class="speaker">
-              <img alt="Aaditya Ramdas" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaditya2.webp"/>
-            </div>
+            {{ speaker_photo("Zhiyi Huang") }}
+            {{ speaker_photo("Audra McMillan") }}
+            {{ speaker_photo("Aaditya Ramdas") }}
             <h4> Panel: Time Management.
-              <span><a href="https://i.cs.hku.hk/~zhiyi/"><b>Zhiyi Huang</b></a>,
-              <a href="https://audramarymcmillan.wixsite.com/mysite"><b>Audra McMillan</b></a>,
-              <a href="https://web.stanford.edu/~aramdas/"><b>Aaditya Ramdas</b></a></span></h4>
+              <span>{{ speaker_link("Zhiyi Huang") }},
+              {{ speaker_link("Audra McMillan") }},
+              {{ speaker_link("Aaditya Ramdas") }}</span></h4>
             <p> Venue: Seminar room (gather.town) </p>
             <p> Example topics will include time management as a PhD student
               and time management when transitioning out of the PhD.</p>
@@ -186,11 +176,9 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>June 4, 2024, 22:00 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Adam Groce" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/adam.webp"/>
-            </div>
+            {{ speaker_photo("Adam Groce") }}
             <h4>How-to Talk 2: Solving Theoretical Research Problems.
-              <span><a href="https://people.reed.edu/~agroce/"><b>Adam Groce</b></a></span></h4>
+              <span>{{ speaker_link("Adam Groce") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>Example topics include formulating research questions and theory problems,
               breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
@@ -215,18 +203,10 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Ciara Pike-Burke", "https://www.ma.imperial.ac.uk/~cpikebur/", "Lecturer in Statistics, Imperial College London Department of Mathematics", "assets/img/trainers/ciara.webp") }}
-      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
-      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
-      {{ person("Lydia Zakynthinou", "https://lydiazakynthinou.com/", "FODSI Postdoctoral Researcher, UC Berkeley", "assets/img/speakers/lydia.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Ciara Pike-Burke": ("https://www.ma.imperial.ac.uk/~cpikebur/", "assets/img/trainers/ciara.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+}) }}
 {% endblock %}

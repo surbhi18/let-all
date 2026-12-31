@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "EurIPS 2025 Social" %}
 {% set description = "EurIPS 2025 Social event organized by Learning Theory Alliance providing networking opportunities for the learning theory community at EurIPS 2025." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -44,7 +44,7 @@
             <div class="speaker">
               <img alt="Fanny Yang" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/fanny.jpg"/>
             </div>
-            <p><strong>Panelists:</strong> <a href="https://q-berthet.github.io/">Quentin Berthet</a> (Google DeepMind, Paris), <a href="https://web.mit.edu/lrosasco/www/">Lorenzo Rosasco</a> (University of Genova), <a href="https://www.cvernade.com/">Claire Vernade</a> (University of Technology Nuremberg), <a href="https://sml.inf.ethz.ch/group/fannyy/">Fanny Yang</a> (ETH Zurich)</p>
+            <p><strong>Panelists:</strong> <a href="https://q-berthet.github.io/">Quentin Berthet</a>, <a href="https://web.mit.edu/lrosasco/www/">Lorenzo Rosasco</a>, <a href="https://www.cvernade.com/">Claire Vernade</a>, <a href="https://sml.inf.ethz.ch/group/fannyy/">Fanny Yang</a></p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -77,17 +77,9 @@
       </div>
     </div>
   </div></section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Carolin Heinzler", "https://caroheinz.github.io/", "PhD fellow, University of Copenhagen", "assets/img/speakers/carolin.webp") }}
-      {{ person("Gergely Neu", "https://www.icrea.cat/community/icreas/30132/gergely-neu/", "Research Assistant Professor, Universitat Pompeu Fabra", "assets/img/speakers/gergely.jpeg") }}
-      {{ person("Amartya Sanyal", "https://amartya18x.github.io/", "Assistant Professor, University of Copenhagen", "assets/img/speakers/amartya.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Carolin Heinzler": ("https://caroheinz.github.io/", "assets/img/speakers/carolin.webp"),
+  "Gergely Neu": ("https://www.icrea.cat/community/icreas/30132/gergely-neu/", "assets/img/speakers/gergely.jpeg"),
+  "Amartya Sanyal": ("https://amartya18x.github.io/", "assets/img/speakers/amartya.jpg")
+}) }}
 {% endblock %}

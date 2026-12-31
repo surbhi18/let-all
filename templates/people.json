@@ -1,0 +1,115 @@
+{
+  "Avrim Blum": {
+    "profile": "https://ttic.uchicago.edu/~avrim/",
+    "role": "Interim President and Chief Academic Officer, TTIC",
+    "photo": "assets/img/trainers/avrim.webp"
+  },
+  "Ayush Sekhari": {
+    "profile": "https://ayush.sekhari.com/",
+    "role": "Assistant Professor, Cornell Tech",
+    "photo": "assets/img/speakers/ayush.webp",
+    "booking": "https://calendar.app.google/j7WtPhjP4kcaDBbs7"
+  },
+  "Bingbin Liu": {
+    "profile": "https://clarabing.github.io/",
+    "role": "Postdoctoral Research Fellow, Kempner Institute, Harvard University",
+    "photo": "assets/img/speakers/bingbin.webp"
+  },
+  "Chara Podimata": {
+    "profile": "https://www.charapodimata.com/",
+    "role": "Assistant Professor, MIT Sloan",
+    "photo": "assets/img/speakers/chara.webp"
+  },
+  "Ellen Vitercik": {
+    "profile": "https://vitercik.github.io/",
+    "role": "Assistant Professor, Stanford University",
+    "photo": "assets/img/trainers/ellen.webp"
+  },
+  "Gautam Kamath": {
+    "profile": "https://www.gautamkamath.com/",
+    "role": "Assistant Professor, NYU Courant",
+    "photo": "assets/img/highlights/gautam.webp",
+    "booking": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ20CYBkbJLJdQSpnKyf7eiFV74ReUjmTswI-RhU5M9RCFWyUbNNcuJ3R1ULZd9Yq0gPUe7DgEjw"
+  },
+  "Jenn Wortman Vaughan": {
+    "profile": "https://www.jennwv.com/",
+    "role": "Senior Principal Research Manager, Microsoft Research NYC",
+    "photo": "assets/img/trainers/jenn.jpg"
+  },
+  "Jessica Sorrell": {
+    "profile": "https://jlsorrell.github.io/",
+    "role": "Assistant Professor, Johns Hopkins University",
+    "photo": "assets/img/speakers/jess.webp"
+  },
+  "Jonathan Ullman": {
+    "profile": "https://jonathan-ullman.github.io/",
+    "role": "Associate Professor, Northeastern University",
+    "photo": "assets/img/speakers/ullman.jpg",
+    "booking": "https://calendar.app.google/hDC895QiVCH2PP3p7"
+  },
+  "Kevin Tian": {
+    "profile": "https://kjtian.github.io/",
+    "role": "Assistant Professor, UT Austin",
+    "photo": "assets/img/speakers/kevintian.webp",
+    "booking": "https://calendar.app.google/Hh4UDzCrNaTVJzr68"
+  },
+  "Lydia Zakynthinou": {
+    "profile": "https://lydiazakynthinou.com/",
+    "role": "Assistant Professor, Johns Hopkins University",
+    "photo": "assets/img/speakers/lydia.jpg",
+    "booking": "https://calendar.app.google/HEzHeGrqhDMXMC7t9"
+  },
+  "Nika Haghtalab": {
+    "profile": "https://nika-haghtalab.com/",
+    "role": "Associate Professor, UC Berkeley",
+    "photo": "assets/img/trainers/nika.webp"
+  },
+  "Peter Bartlett": {
+    "profile": "https://www.stat.berkeley.edu/~bartlett/",
+    "role": "Professor of the Graduate School, UC Berkeley",
+    "photo": "assets/img/trainers/peter.webp"
+  },
+  "Po-Ling Loh": {
+    "profile": "https://www.dpmms.cam.ac.uk/~pll28/index.html",
+    "role": "Professor, University of Cambridge",
+    "photo": "assets/img/trainers/po.jpg"
+  },
+  "Sandeep Silwal": {
+    "profile": "https://sandeepsilwal.com/",
+    "role": "Assistant Professor, University of Wisconsin–Madison",
+    "photo": "assets/img/speakers/sandeep.webp",
+    "booking": "https://calendar.app.google/Ngsi11fPMoRmXVD36"
+  },
+  "Stefanie Jegelka": {
+    "profile": "https://people.csail.mit.edu/stefje/",
+    "role": "Humboldt Professor, Technical University of Munich",
+    "photo": "assets/img/trainers/stefanie.jpg"
+  },
+  "Surbhi Goel": {
+    "profile": "https://www.surbhigoel.com/",
+    "role": "Assistant Professor, University of Pennsylvania",
+    "photo": "assets/img/trainers/surbhi.webp",
+    "booking": "https://calendar.app.google/wf3GWeX7LUPogHYy7"
+  },
+  "Thodoris Lykouris": {
+    "profile": "https://mitmgmtfaculty.mit.edu/tlykouris/",
+    "role": "Assistant Professor, MIT Sloan",
+    "photo": "assets/img/alt22/thodoris.webp"
+  },
+  "Tijana Zrnic": {
+    "profile": "https://tijana-zrnic.github.io/",
+    "role": "Assistant Professor, Stanford University",
+    "photo": "assets/img/speakers/tijana.jpg",
+    "booking": "https://calendar.app.google/i7tf9Yvk1zTqy38o7"
+  },
+  "Vatsal Sharan": {
+    "profile": "https://vatsalsharan.github.io/",
+    "role": "Assistant Professor, University of Southern California",
+    "photo": "assets/img/speakers/vatsal.jpg"
+  },
+  "Vidya Muthukumar": {
+    "profile": "https://ece.gatech.edu/directory/vidya-k-muthukumar",
+    "role": "Assistant Professor, Georgia Tech",
+    "photo": "assets/img/alt22/vidya.jpeg"
+  }
+}

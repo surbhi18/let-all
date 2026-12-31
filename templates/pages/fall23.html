@@ -1,8 +1,16 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "Fall 2023 Mentorship Workshop" %}
 {% set description = "Fall 2023 Mentorship Workshop organized by Learning Theory Alliance offering mentorship opportunities and community engagement for researchers in learning theory." %}
 {% set math = true %}
+{% set speakers = {
+  "Sanjoy Dasgupta": ("https://cseweb.ucsd.edu/~dasgupta/", "assets/img/speakers/sanjoy.jpg"),
+  "Maryam Fazel": ("https://people.ece.uw.edu/fazel_maryam/", "assets/img/speakers/maryam.jpg"),
+  "Daniel Hsu": ("https://www.cs.columbia.edu/~djhsu/", "assets/img/speakers/daniel.jpg"),
+  "Ashwin Pananjady": ("https://www.isye.gatech.edu/users/ashwin-pananjady", "assets/img/speakers/ashwin.webp"),
+  "Madeleine Udell": ("https://web.stanford.edu/~udell/", "assets/img/speakers/madeleine.webp"),
+  "Claire Vernade": ("https://www.cvernade.com/", "assets/img/speakers/claire.webp")
+} %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -18,13 +26,10 @@
         <p>
           The event took place virtually (on gather.town) on October 26-27, 2023.
         </p>
-        <p><b>Speakers</b>: Sanjoy Dasgupta, Maryam Fazel, Daniel Hsu, Ashwin Pananjady, Madeleine Udell, and Claire Vernade
-        </p>
+        {{ event_people("Speakers", "speakers", speakers) }}
         <p><b>Mentors</b>: Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Goel, Gautam Kamath, Gergely Neu, Jason Gaitonde, Karthik Sridharan, Manolis Zampetakis, Margalit Glasgow, Max Simchowitz, Meena Jagadeesan, Neha Gupta, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Pritish Kamath, Raaz Dwivedi, Sarah Cen, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.
         </p>
         <p><b>Volunteers</b>: Vishwajeet Agrawal, Korinna Frangias, Tianyu Gao, Kimathi Kaai, Misha Khodak, Leqi Liu, Annie Marsden, Luís Espírito Santo, Shiwei Zeng
-        </p>
-        <p> See the schedule below.
         </p>
       </div>
     </div>
@@ -61,13 +66,9 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 09:30 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Daniel Hsu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/daniel.jpg"/>
-            </div>
-            <div class="speaker">
-              <img alt="Claire Vernade" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/claire.webp"/>
-            </div>
-            <h4>How-to Talk 1: Communicating your research effectively in conversations. <span><a href="https://www.cs.columbia.edu/~djhsu/"><b>Daniel Hsu</b></a>, <a href="https://www.cvernade.com/"><b>Claire Vernade</b></a></span></h4>
+            {{ speaker_photo("Daniel Hsu") }}
+            {{ speaker_photo("Claire Vernade") }}
+            <h4>How-to Talk 1: Communicating your research effectively in conversations. <span>{{ speaker_link("Daniel Hsu") }}, {{ speaker_link("Claire Vernade") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will be geared towards senior undergrads, grad students, and postdocs, and will ideally cover questions related to effectively communicating your research (to researchers you may not personally know well) via elevator pitches, posters, and interviews.</p>
           </div>
@@ -92,10 +93,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 11:15 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Ashwin Pananjady" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ashwin.webp"/>
-            </div>
-            <h4>How-to Talk 2: Communicating your research effectively through talks. <span><a href="https://www.isye.gatech.edu/users/ashwin-pananjady"><b>Ashwin Pananjady</b></a></span></h4>
+            {{ speaker_photo("Ashwin Pananjady") }}
+            <h4>How-to Talk 2: Communicating your research effectively through talks. <span>{{ speaker_link("Ashwin Pananjady") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will be geared towards senior undergrads, grad students, and postdocs, and will ideally cover the nuances of preparing an effective research talk to broad and/or specialized audiences, as well as strategies for delivering both short and long talks.</p>
           </div>
@@ -177,13 +176,9 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 20:00 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Maryam Fazel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/maryam.jpg"/>
-            </div>
-            <div class="speaker">
-              <img alt="Madeleine Udell" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/madeleine.webp"/>
-            </div>
-            <h4>How-to Talk 1: Communicating your research effectively in conversations. <span><a href="https://people.ece.uw.edu/fazel_maryam/"><b>Maryam Fazel</b></a>, <a href="https://web.stanford.edu/~udell/"><b>Madeleine Udell</b></a></span></h4>
+            {{ speaker_photo("Maryam Fazel") }}
+            {{ speaker_photo("Madeleine Udell") }}
+            <h4>How-to Talk 1: Communicating your research effectively in conversations. <span>{{ speaker_link("Maryam Fazel") }}, {{ speaker_link("Madeleine Udell") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will be geared towards senior undergrads, grad students, and postdocs, and will ideally cover questions related to effectively communicating your research (to researchers you may not personally know well) via elevator pitches, posters, and interviews.</p>
           </div>
@@ -208,10 +203,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 21:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Sanjoy Dasgupta" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/sanjoy.jpg"/>
-            </div>
-            <h4>How-to Talk 2: Communicating your research effectively through talks. <span><a href="https://cseweb.ucsd.edu/~dasgupta/"><b>Sanjoy Dasgupta</b></a></span></h4>
+            {{ speaker_photo("Sanjoy Dasgupta") }}
+            <h4>How-to Talk 2: Communicating your research effectively through talks. <span>{{ speaker_link("Sanjoy Dasgupta") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL23-Sanjoy.pdf">Slides</a>]</p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will be geared towards senior undergrads, grad students, and postdocs, and will ideally cover the nuances of preparing an effective research talk to broad and/or specialized audiences, as well as strategies for delivering both short and long talks.</p>
@@ -261,19 +254,11 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania CIS", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
-      {{ person("Vidya Muthukumar", "https://ece.gatech.edu/directory/vidya-k-muthukumar", "Assistant Professor, GaTech ECE and ISyE", "assets/img/alt22/vidya.jpeg") }}
-      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
-      {{ person("Lydia Zakynthinou", "https://lydiazakynthinou.com/", "FODSI Postdoctoral Researcher, UC Berkeley", "assets/img/speakers/lydia.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+}) }}
 {% endblock %}

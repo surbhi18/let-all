@@ -1,7 +1,17 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "Fall 2025 Mentorship Workshop" %}
 {% set description = "Fall 2025 Mentorship Workshop: Harnessing AI for Research, Learning, and Communicating. Virtual workshop on November 20, 2025 for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
+{% set speakers = {
+  "Andrea Lincoln": ("https://andrealincoln.github.io/", "assets/img/speakers/andrea_lincoln.webp"),
+  "Eric Wong": ("https://riceric22.github.io/", "assets/img/speakers/eric_wong.webp"),
+  "Andrej Risteski": ("https://www.andrejristeski.org/", "assets/img/speakers/andrej_risteski.webp"),
+  "Aaron Roth": ("https://www.cis.upenn.edu/~aaroth/", "assets/img/speakers/aaron_r.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Kunal Talwar": ("https://simons.berkeley.edu/people/kunal-talwar", "assets/img/speakers/kunal.webp"),
+  "Abhradeep Guha Thakurta": ("https://athakurta.squarespace.com/", "assets/img/speakers/abhradeep.jpg"),
+  "Nikita Zhivotovskiy": ("https://sites.google.com/view/nikitazhivotovskiy/", "assets/img/speakers/nikita_zhivotovskiy.webp")
+} %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -17,13 +27,12 @@
         <p>
           The event took place virtually on November 20 - 21, 2025.
         </p>
-        <p><b>Speakers</b>: <a href="https://andrealincoln.github.io/">Andrea Lincoln</a> (Boston U), <a href="https://riceric22.github.io/">Eric Wong</a> (UPenn), <a href="https://www.andrejristeski.org/">Andrej Risteski</a> (CMU), <a href="https://www.cis.upenn.edu/~aaroth/">Aaron Roth</a> (UPenn), <a href="https://vatsalsharan.github.io/">Vatsal Sharan</a> (USC), <a href="https://simons.berkeley.edu/people/kunal-talwar">Kunal Talwar</a> (Apple), <a href="https://athakurta.squarespace.com/">Abhradeep Guha Thakurta</a> (Google DeepMind), and <a href="https://sites.google.com/view/nikitazhivotovskiy/">Nikita Zhivotovskiy</a> (UC Berkeley).
-        </p>
+        {{ event_people("Speakers", "speakers", speakers) }}
         <p><b>Mentors</b>: Maryam Aliakbarpour, Misha Belkin, Kiante Brantley, Gavin Brown, Clément Canonne, Alex Damian, Margalit Glasgow, Mahdi Haghifam, Sham Kakade, Sai Praneeth Karimireddy, Weihao Kong, Jerry Li, Ankit Pensia, Nived Rajaraman, Andrej Risteski, Han Shao, Jingfeng Wu.
         </p>
         <p><b>Volunteers</b>: Vitoria Guardieiro, Berkan Ottlik.
         </p>
-        <p>Each of the workshop's two sessions included: "How-to" talk on using AI tools in research and learning; hands-on activity to practice effective prompting and tool use; panel discussion on tips, tricks, and broader impact of AI in research; and mentoring tables. Please find the full schedule below.
+        <p>Each of the workshop's two sessions included: "How-to" talk on using AI tools in research and learning; hands-on activity to practice effective prompting and tool use; panel discussion on tips, tricks, and broader impact of AI in research; and mentoring tables.
         </p>
         <p>We offered participants access to advanced ChatGPT capabilities (courtesy of OpenAI), including enhanced reasoning models and research features, available through a dedicated conference workspace. The primary purpose of this workspace was for the planned hands-on activity to practice effective prompting and tool use.</p>
       </div>
@@ -56,11 +65,9 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>November 20, 2025, 09:15-10:15 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Eric Wong" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/eric_wong.webp"/>
-            </div>
+            {{ speaker_photo("Eric Wong") }}
             <h4>How-to: Using AI tools in research and learning.
-              <span><a href="https://riceric22.github.io/"><b>Eric Wong</b></a> (UPenn)</span></h4>
+              <span>{{ speaker_link("Eric Wong") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
@@ -72,19 +79,13 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>November 20, 2025, 10:30-11:30 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Aaron Roth" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaron_r.webp"/>
-            </div>
-            <div class="speaker">
-              <img alt="Kunal Talwar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kunal.webp"/>
-            </div>
-            <div class="speaker">
-              <img alt="Abhradeep Guha Thakurta" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/abhradeep.jpg"/>
-            </div>
+            {{ speaker_photo("Aaron Roth") }}
+            {{ speaker_photo("Kunal Talwar") }}
+            {{ speaker_photo("Abhradeep Guha Thakurta") }}
             <h4>Panel: Tips, tricks, and broader impact of AI in research.
-              <span><a href="https://www.cis.upenn.edu/~aaroth/"><b>Aaron Roth</b></a> (UPenn),
-              <a href="https://simons.berkeley.edu/people/kunal-talwar"><b>Kunal Talwar</b></a> (Apple),
-              <a href="https://athakurta.squarespace.com/"><b>Abhradeep Guha Thakurta</b></a> (Google DeepMind)</span></h4>
+              <span>{{ speaker_link("Aaron Roth") }},
+              {{ speaker_link("Kunal Talwar") }},
+              {{ speaker_link("Abhradeep Guha Thakurta") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
@@ -125,11 +126,9 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>November 20, 2025, 20:30-21:30 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Andrea Lincoln" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/andrea_lincoln.webp"/>
-            </div>
+            {{ speaker_photo("Andrea Lincoln") }}
             <h4>How-to: Using AI tools in research and learning.
-              <span><a href="https://andrealincoln.github.io/"><b>Andrea Lincoln</b></a> (Boston U)</span></h4>
+              <span>{{ speaker_link("Andrea Lincoln") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
@@ -154,17 +153,11 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>November 20, 2025, 22:45-23:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Andrej Risteski" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/andrej_risteski.webp"/>
-            </div>
-            <div class="speaker">
-              <img alt="Vatsal Sharan" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vatsal.jpg"/>
-            </div>
-            <div class="speaker">
-              <img alt="Nikita Zhivotovskiy" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nikita_zhivotovskiy.webp"/>
-            </div>
+            {{ speaker_photo("Andrej Risteski") }}
+            {{ speaker_photo("Vatsal Sharan") }}
+            {{ speaker_photo("Nikita Zhivotovskiy") }}
             <h4>Panel: Tips, tricks, and broader impact of AI in research.
-              <span><a href="https://www.andrejristeski.org/"><b>Andrej Risteski</b></a> (CMU), <a href="https://vatsalsharan.github.io/"><b>Vatsal Sharan</b></a> (USC), <a href="https://sites.google.com/view/nikitazhivotovskiy/"><b>Nikita Zhivotovskiy</b></a> (UC Berkeley)</span></h4>
+              <span>{{ speaker_link("Andrej Risteski") }}, {{ speaker_link("Vatsal Sharan") }}, {{ speaker_link("Nikita Zhivotovskiy") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
@@ -184,19 +177,11 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania CIS", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Bingbin Liu", "https://clarabing.github.io/", "Postdoc Research Fellow, Kempner Institute, Harvard University", "assets/img/speakers/bingbin.webp") }}
-      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
-      {{ person("Jessica Sorrell", "https://jlsorrell.github.io/", "Assistant Professor, JHU", "assets/img/speakers/jess.webp") }}
-      {{ person("Lydia Zakynthinou", "https://lydiazakynthinou.com/", "Assistant Professor, Johns Hopkins University", "assets/img/speakers/lydia.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+}) }}
 {% endblock %}

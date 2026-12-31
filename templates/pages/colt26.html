@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "COLT 2026 Community Event" %}
 {% set description = "COLT 2026 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -57,18 +57,10 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row justify-content-center">
-      {{ person("Ira Globus-Harris", "https://globusharris.github.io/", "Assistant Research Professor, Cornell University", "assets/img/speakers/ira.webp") }}
-      {{ person("Gautam Kamath", "https://www.gautamkamath.com/", "Assistant Professor, University of Waterloo", "assets/img/speakers/gautam.webp") }}
-      {{ person("Bingbin Liu", "https://clarabing.github.io/", "Postdoctoral Fellow, Kempner Institute, Harvard", "assets/img/speakers/bingbin.webp") }}
-      {{ person("Jessica Sorrell", "https://jlsorrell.github.io/", "Assistant Professor, Johns Hopkins University", "assets/img/speakers/jess.webp") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
+  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),
+  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
+  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp")
+}) }}
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "ALT 2021 Highlights" %}
 {% set description = "Highlights from the ALT 2021 Mentorship Workshop showcasing success stories and testimonials from participants in the learning theory community." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -10,31 +10,15 @@
     <p>Read the <a href="{{ base }}{{ event.get('report', 'blog/index.html') }}">ALT Highlights series</a> for interviews, research summaries and a report from the first ALT Mentorship Workshop.</p>
   </div>
 </div>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Editor</p>
-    </div>
-    <div class="row">
-      {{ person("Gautam Kamath", "http://www.gautamkamath.com", "Assistant Professor, University of Waterloo CS", "assets/img/highlights/gautam.webp") }}
-    </div>
-  </div>
-</section>
-<section class="trainers" id="trainers-2">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Journalists</p>
-    </div>
-    <div class="row">
-      {{ person("Kush Bhatia", "https://simons.berkeley.edu/people/kush-bhatia", "PhD Student, UC Berkeley CS", "assets/img/highlights/kush.webp") }}
-      {{ person("Sutanu Gayen", "https://cse.iitk.ac.in/users/sutanu/", "Postdoctoral Fellow, NUS", "assets/img/highlights/sutanu.jpg") }}
-      {{ person("Margalit Glasgow", "https://margalitglasgow.github.io/", "PhD Student, Stanford CS", "assets/img/highlights/margalit.jpg") }}
-      {{ person("Michal Moshkovitz", "https://sites.google.com/view/michal-moshkovitz", "Postdoctoral Fellow, Qualcomm Institute at UCSD", "assets/img/highlights/michal.jpg") }}
-      {{ person("Keziah Naggita", "https://www.ttic.edu/student-alumni/", "PhD Student, TTIC", "assets/img/highlights/keziah.webp") }}
-      {{ person("Cyrus Rashtchian", "https://sites.google.com/site/cyrusrashtchian/", "Data Science Fellow, UCSD", "assets/img/highlights/cyrus.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Editor", "trainers", {
+  "Gautam Kamath": ("http://www.gautamkamath.com", "assets/img/highlights/gautam.webp")
+}) }}
+{{ event_people("Journalists", "trainers-2", {
+  "Kush Bhatia": ("https://simons.berkeley.edu/people/kush-bhatia", "assets/img/highlights/kush.webp"),
+  "Sutanu Gayen": ("https://cse.iitk.ac.in/users/sutanu/", "assets/img/highlights/sutanu.jpg"),
+  "Margalit Glasgow": ("https://margalitglasgow.github.io/", "assets/img/highlights/margalit.jpg"),
+  "Michal Moshkovitz": ("https://sites.google.com/view/michal-moshkovitz", "assets/img/highlights/michal.jpg"),
+  "Keziah Naggita": ("https://www.ttic.edu/student-alumni/", "assets/img/highlights/keziah.webp"),
+  "Cyrus Rashtchian": ("https://sites.google.com/site/cyrusrashtchian/", "assets/img/highlights/cyrus.jpg")
+}) }}
 {% endblock %}

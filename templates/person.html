@@ -1,12 +1,13 @@
-{% macro person(name, profile, role, photo, booking='') -%}
+{% macro person(name, book=false) -%}
+{% set entry = people[name] %}
 <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
   <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="{{ base }}{{ photo }}" alt="Portrait of {{ name }}">
+    <img class="img-fluid" loading="lazy" decoding="async" src="{{ base }}{{ entry.photo }}" alt="Portrait of {{ name }}">
     <div class="member-content">
-      <h4>{% if profile %}<a href="{{ profile }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</h4>
-      <span>{{ role }}</span>
-      {% if booking %}
-      <div class="mt-3"><a class="btn btn-primary" href="{{ booking }}" aria-label="Book a time with {{ name }}">Book a time</a></div>
+      <h4><a href="{{ entry.profile }}">{{ name }}</a></h4>
+      <span>{{ entry.role }}</span>
+      {% if book %}
+      <div class="mt-3"><a class="btn btn-primary" href="{{ entry.booking }}" aria-label="Book a time with {{ name }}">Book a time</a></div>
       {% endif %}
     </div>
   </div>

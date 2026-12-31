@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "COLT 2025 Community Event" %}
 {% set description = "COLT 2025 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -57,19 +57,11 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
-      {{ person("Jessica Sorrell", "https://jlsorrell.github.io/", "Assistant Professor, JHU", "assets/img/speakers/jess.webp") }}
-      {{ person("Lydia Zakynthinou", "https://lydiazakynthinou.com/", "Postdoc, UC Berkeley", "assets/img/speakers/lydia.jpg") }}
-      {{ person("Tijana Zrnic", "https://tijana-zrnic.github.io/", "Postdoctoral Researcher, Stanford", "assets/img/speakers/tijana.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg"),
+  "Tijana Zrnic": ("https://tijana-zrnic.github.io/", "assets/img/speakers/tijana.jpg")
+}) }}
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "NeurIPS 2025 Social" %}
 {% set description = "NeurIPS 2025 Social event organized by Learning Theory Alliance providing networking opportunities for the learning theory community at NeurIPS 2025." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -67,16 +67,8 @@
       </div>
     </div>
   </div></section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Gautam Kamath", "https://www.gautamkamath.com/", "Assistant Professor, University of Waterloo CS", "assets/img/highlights/gautam.webp") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/highlights/gautam.webp")
+}) }}
 {% endblock %}

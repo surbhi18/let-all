@@ -92,7 +92,8 @@ def build(require_complete=False, production=False):
     events = read_events()
     today = date.today().isoformat()
     events_by_url = {event["url"]: event for event in events}
-    env.globals.update(events=events, today=today, assets=asset_urls(SITE),
+    people = json.loads((TEMPLATES / "people.json").read_text())
+    env.globals.update(events=events, people=people, today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
                        upcoming=[event for event in reversed(events) if event["start"] >= today],
                        featured_post=posts[0] if posts else None,

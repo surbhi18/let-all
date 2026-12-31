@@ -144,6 +144,24 @@ class LinkTest(unittest.TestCase):
             self.assertNotEqual(original['style.css'], updated['style.css'])
             self.assertEqual(original['main.js'], updated['main.js'])
 
+    def test_current_profiles(self):
+        people = json.loads((build.TEMPLATES / "people.json").read_text())
+        seen = set()
+        for route in ("team.html", "officehours.html"):
+            page = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
+            for card in page.select(".member"):
+                name = card.h4.get_text(strip=True)
+                seen.add(name)
+                entry = people[name]
+                self.assertEqual(card.img["src"], entry["photo"])
+                self.assertEqual(card.h4.a["href"], entry["profile"])
+                self.assertEqual(card.span.get_text(strip=True), entry["role"])
+                if route == "officehours.html":
+                    self.assertEqual(card.select_one("a.btn")["href"], entry["booking"])
+                else:
+                    self.assertIsNone(card.select_one("a.btn"))
+        self.assertEqual(seen, set(people))
+
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
         signup = home.find("a", string="Join the mailing list")
@@ -198,6 +216,33 @@ class EventTest(unittest.TestCase):
                 for field, key in (("year", "year"), ("type", "category")):
                     options = html.select(f'select[name="{field}"] option')[1:]
                     self.assertEqual({o.get_text() for o in options}, {str(e[key]) for e in events})
+
+    def test_event_rosters(self):
+        for event in build.read_events():
+            with self.subTest(event=event["url"]):
+                page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
+                for group in page.select("section[id^=trainers], #speakers"):
+                    self.assertTrue(group.select(".roster .member"))
+                    for link in group.select(".roster .member"):
+                        self.assertTrue(link["href"] and link.img["src"])
+                        self.assertEqual(link.get_text(strip=True), link.span.get_text(strip=True))
+                        self.assertNotIn(",", link.get_text())
+                if event["category"] != "Workshops":
+                    continue
+                self.assertIsNotNone(page.select_one('#speakers a[href="#schedule"]'))
+                profiles = [(a.get_text(strip=True), a["href"], a.img["src"])
+                            for a in page.select("#speakers .member")]
+                self.assertTrue(profiles)
+                self.assertEqual(len(profiles), len(set(profiles)))
+                scheduled = set()
+                for item in page.select("#schedule .schedule-item"):
+                    if not item.h4 or "Welcome Remarks" in item.h4.get_text():
+                        continue
+                    for img in item.select(".speaker img"):
+                        name = img["alt"]
+                        link = next(a for a in item.select("h4 a") if a.get_text(strip=True) == name)
+                        scheduled.add((name, link["href"], img["src"]))
+                self.assertEqual(set(profiles), scheduled)
 
     def test_back_to_archive(self):
         for event in build.read_events():

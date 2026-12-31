@@ -1,7 +1,19 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "ALT 2022 Mentorship Workshop" %}
 {% set description = "ALT 2022 Mentorship Workshop organized by Learning Theory Alliance offering mentorship and community building for researchers in algorithmic learning theory." %}
+{% set speakers = {
+  "Shipra Agrawal": ("https://www.columbia.edu/~sa3305/", "assets/img/speakers/shipra.webp"),
+  "Clément Canonne": ("https://ccanonne.github.io/", "assets/img/speakers/clement.jpg"),
+  "Rachel Cummings": ("https://www.engineering.columbia.edu/faculty/rachel-cummings", "assets/img/speakers/rachel.jpg"),
+  "Constantinos Daskalakis": ("http://people.csail.mit.edu/costis/", "assets/img/speakers/costis.jpg"),
+  "Sam Hopkins": ("https://www.samuelbhopkins.com/", "assets/img/speakers/sam.webp"),
+  "Nicole Immorlica": ("https://immorlica.com/", "assets/img/speakers/nicole.jpg"),
+  "Akshay Krishnamurthy": ("https://people.cs.umass.edu/~akshay/", "assets/img/speakers/akshay.webp"),
+  "Jamie Morgenstern": ("https://jamiemorgenstern.com/", "assets/img/speakers/jamie.jpeg"),
+  "Aaditya Ramdas": ("https://web.stanford.edu/~aramdas/", "assets/img/speakers/aaditya2.webp"),
+  "Csaba Szepesvári": ("https://sites.ualberta.ca/~szepesva/", "assets/img/speakers/csaba.jpg")
+} %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -16,9 +28,8 @@
       <div class="col-lg-10">
         <p>
           The event took place virtually (on gather.town) on March 14-15 2022, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.
-          Our lineup included: Shipra Agrawal, Clément Canonne, Rachel Cummings, Costis Daskalakis, Sam Hopkins, Nicole Immorlica, Akshay Krishnamurthy, Jamie Morgenstern, Aaditya Ramdas, and Csaba Szepesvári.
-          See full schedule below.
         </p>
+        {{ event_people("Speakers", "speakers", speakers) }}
       </div>
     </div>
   </div>
@@ -54,10 +65,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 09:10 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Nicole Immorlica" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nicole.jpg"/>
-            </div>
-            <h4>How-to Talk 1: Peer-Review. <span><a href="https://immorlica.com/"><b>Nicole Immorlica</b></a></span></h4>
+            {{ speaker_photo("Nicole Immorlica") }}
+            <h4>How-to Talk 1: Peer-Review. <span>{{ speaker_link("Nicole Immorlica") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole.pdf">Slides</a>] [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole-Notes.pdf">Notes</a>]</p>
             <p> Venue: Lounge (gather.town) </p>
             <p>This session will cover the key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into your paper.</p>
@@ -72,10 +81,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 10:10 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Aaditya Ramdas" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/aaditya2.webp"/>
-            </div>
-            <h4>How-to Talk 2: Reading Papers. <span><a href="https://web.stanford.edu/~aramdas/"><b>Aaditya Ramdas</b></a></span></h4>
+            {{ speaker_photo("Aaditya Ramdas") }}
+            <h4>How-to Talk 2: Reading Papers. <span>{{ speaker_link("Aaditya Ramdas") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Aaditya.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will cover topics such as the key questions to keep in mind while reading a paper and how to get the most out of a paper (with a quick glance, with limited time, or with a deep dive).
@@ -93,10 +100,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 11:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Shipra Agrawal" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/shipra.webp"/>
-            </div>
-            <h4> Ask Me Anything. <span><a href="https://www.columbia.edu/~sa3305/"><b>Shipra Agrawal</b></a></span></h4>
+            {{ speaker_photo("Shipra Agrawal") }}
+            <h4> Ask Me Anything. <span>{{ speaker_link("Shipra Agrawal") }}</span></h4>
             <p> Moderator: <a href="https://mitmgmtfaculty.mit.edu/tlykouris/">Thodoris Lykouris</a></p>
             <p> Venue: Seminar room (gather.town) </p>
             <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
@@ -111,10 +116,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 12:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Akshay Krishnamurthy" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/akshay.webp"/>
-            </div>
-            <h4>Favorite Concept/Technique. <span><a href="https://people.cs.umass.edu/~akshay/"><b>Akshay Krishnamurthy</b></a></span></h4>
+            {{ speaker_photo("Akshay Krishnamurthy") }}
+            <h4>Favorite Concept/Technique. <span>{{ speaker_link("Akshay Krishnamurthy") }}</span></h4>
             <p> [<a href="https://youtu.be/J4rM88yhPr0">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Fundamentals of Tabular Reinforcement Learning</p>
@@ -129,10 +132,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 13:15 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Rachel Cummings" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/rachel.jpg"/>
-            </div>
-            <h4>Favorite Concept/Technique. <span><a href="https://www.engineering.columbia.edu/faculty/rachel-cummings"><b>Rachel Cummings</b></a></span></h4>
+            {{ speaker_photo("Rachel Cummings") }}
+            <h4>Favorite Concept/Technique. <span>{{ speaker_link("Rachel Cummings") }}</span></h4>
             <p> [<a href="https://youtu.be/ZYtxjRdOI5Y">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Differential Privacy - State of the Art and Challenges</p>
@@ -169,10 +170,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 20:10 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Sam Hopkins" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/sam.webp"/>
-            </div>
-            <h4>How-to Talk 1: Reading Papers. <span><a href="https://www.samuelbhopkins.com/"><b>Sam Hopkins</b></a></span></h4>
+            {{ speaker_photo("Sam Hopkins") }}
+            <h4>How-to Talk 1: Reading Papers. <span>{{ speaker_link("Sam Hopkins") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Sam.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will cover topics such as the key questions to keep in mind while reading a paper and how to get the most out of a paper (with a quick glance, with limited time, or with a deep dive).
@@ -188,10 +187,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 21:10 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Csaba Szepesvári" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/csaba.jpg"/>
-            </div>
-            <h4>How-to Talk 2: Peer-Review. <span><a href="https://sites.ualberta.ca/~szepesva/"><b>Csaba Szepesvári</b></a></span></h4>
+            {{ speaker_photo("Csaba Szepesvári") }}
+            <h4>How-to Talk 2: Peer-Review. <span>{{ speaker_link("Csaba Szepesvári") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Csaba.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session will cover the key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into your paper.</p>
@@ -208,10 +205,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 22:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Constantinos Daskalakis" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/costis.jpg"/>
-            </div>
-            <h4> Ask Me Anything. <span><a href="http://people.csail.mit.edu/costis/"><b>Constantinos Daskalakis</b></a></span></h4>
+            {{ speaker_photo("Constantinos Daskalakis") }}
+            <h4> Ask Me Anything. <span>{{ speaker_link("Constantinos Daskalakis") }}</span></h4>
             <p> Moderator: <a href="https://ece.gatech.edu/directory/vidya-k-muthukumar">Vidya Muthukumar</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
@@ -226,10 +221,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 14, 2022, 23:45 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Jamie Morgenstern" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/jamie.jpeg"/>
-            </div>
-            <h4>Favorite Concept/Technique. <span><a href="https://jamiemorgenstern.com/"><b>Jamie Morgenstern</b></a></span></h4>
+            {{ speaker_photo("Jamie Morgenstern") }}
+            <h4>Favorite Concept/Technique. <span>{{ speaker_link("Jamie Morgenstern") }}</span></h4>
             <p> [<a href="https://youtu.be/5HgEYyvv_tU">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: The i.i.d. Assumption</p>
@@ -241,10 +234,8 @@
         <div class="row schedule-item">
           <div class="col-md-2"><time>March 15, 2022, 00:15 ET</time></div>
           <div class="col-md-10">
-            <div class="speaker">
-              <img alt="Clément Canonne" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/clement.jpg"/>
-            </div>
-            <h4>Favorite Concept/Technique. <span><a href="https://ccanonne.github.io/"><b>Clément Canonne</b></a></span></h4>
+            {{ speaker_photo("Clément Canonne") }}
+            <h4>Favorite Concept/Technique. <span>{{ speaker_link("Clément Canonne") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/Favorite-concept-ALT22-Clement.pdf">Slides</a>] [<a href="https://youtu.be/RVcREuK-6lg">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Concentration Inequalities</p>
@@ -264,18 +255,10 @@
     </div>
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Postdoc Researcher, Microsoft Research NYC", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
-      {{ person("Vidya Muthukumar", "https://ece.gatech.edu/directory/vidya-k-muthukumar", "Assistant Professor, GaTech ECE and ISyE", "assets/img/alt22/vidya.jpeg") }}
-      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Postdoc, UC Berkeley", "assets/img/trainers/ellen.webp") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
+  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
+}) }}
 {% endblock %}

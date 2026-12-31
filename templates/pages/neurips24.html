@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
 {% set title = "NeurIPS 2024 Social" %}
 {% set description = "NeurIPS 2024 Social event organized by Learning Theory Alliance bringing together the learning theory community at NeurIPS 2024 for networking and community building." %}
+{% from "event-people.html" import event_people with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -54,21 +54,13 @@
       </div>
     </div>
   </div></section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Organizers</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com", "Assistant Professor, University of Pennsylvania", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
-      {{ person("Gautam Kamath", "https://www.gautamkamath.com/", "Assistant Professor, University of Waterloo CS", "assets/img/highlights/gautam.webp") }}
-      {{ person("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/", "Assistant Professor, MIT Sloan", "assets/img/alt22/thodoris.webp") }}
-      {{ person("Vatsal Sharan", "https://vatsalsharan.github.io/", "Assistant Professor, USC CS", "assets/img/speakers/vatsal.jpg") }}
-      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
-      {{ person("Lydia Zakynthinou", "https://lydiazakynthinou.com/", "Postdoc, Simons Institute", "assets/img/speakers/lydia.jpg") }}
-    </div>
-  </div>
-</section>
+{{ event_people("Organizers", "trainers", {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
+  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/highlights/gautam.webp"),
+  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+}) }}
 {% endblock %}
