@@ -17,7 +17,7 @@
   "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
   "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
 } %}
-{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link, mentors with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -33,17 +33,11 @@
         <p>
           The event took place virtually (on gather.town) on October 26-27, 2023.
         </p>
-        {{ workshop_people(speakers, organizers) }}
-        <div class="workshop-credits">
-          <h2>Mentors</h2>
-          <p>Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Goel, Gautam Kamath, Gergely Neu, Jason Gaitonde, Karthik Sridharan, Manolis Zampetakis, Margalit Glasgow, Max Simchowitz, Meena Jagadeesan, Neha Gupta, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Pritish Kamath, Raaz Dwivedi, Sarah Cen, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.</p>
-          <h2>Volunteers</h2>
-          <p>Vishwajeet Agrawal, Korinna Frangias, Tianyu Gao, Kimathi Kaai, Misha Khodak, Leqi Liu, Annie Marsden, Luís Espírito Santo, Shiwei Zeng</p>
-        </div>
       </div>
     </div>
   </div>
 </section>
+{{ event_people("Speakers", "speakers", speakers) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -158,12 +152,12 @@
             </details>
           </div>
         </div>
-        <div class="row schedule-item">
+        <div class="row schedule-item" id="mentors-1">
           <div class="col-md-2"><time>October 26, 2023, 12:50 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
             <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
-            <p> Mentors: Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Kamath, Gergely Neu, Jason Gaitonde, Manolis Zampetakis, Max Simchowitz, Neha Gupta, Pritish Kamath, Raaz Dwivedi, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri. </p>
+            {{ mentors("Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Kamath, Gergely Neu, Jason Gaitonde, Manolis Zampetakis, Max Simchowitz, Neha Gupta, Pritish Kamath, Raaz Dwivedi, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -249,12 +243,12 @@
             </details>
           </div>
         </div>
-        <div class="row schedule-item">
+        <div class="row schedule-item" id="mentors-2">
           <div class="col-md-2"><time>October 26, 2023, 23:20 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
             <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
-            <p> Mentors: Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Gautam Goel, Karthik Sridharan, Margalit Glasgow, Meena Jagadeesan, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Sarah Cen. </p>
+            {{ mentors("Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Gautam Goel, Karthik Sridharan, Margalit Glasgow, Meena Jagadeesan, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Sarah Cen.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -263,4 +257,6 @@
     </div>
   </div>
 </section>
+{{ event_people("Organizers", "trainers", organizers,
+    volunteers="Vishwajeet Agrawal, Korinna Frangias, Tianyu Gao, Kimathi Kaai, Misha Khodak, Leqi Liu, Annie Marsden, Luís Espírito Santo, Shiwei Zeng") }}
 {% endblock %}

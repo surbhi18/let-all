@@ -21,7 +21,7 @@
   "Tijana Zrnic": ("https://tijana-zrnic.github.io/", "assets/img/speakers/tijana.jpg"),
   "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg")
 } %}
-{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -39,11 +39,11 @@
         </p>
         <p> <b>There will be two sessions, Session 1 from 8.45-13.30 ET, and Session 2 from 20.15-01.00 ET.</b> Both sessions start on November 13 according to ET and will cover the same topics.
         </p>
-        {{ workshop_people(speakers, organizers) }}
       </div>
     </div>
   </div>
 </section>
+{{ event_people("Speakers", "speakers", speakers) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -212,4 +212,5 @@
     </div>
   </div>
 </section>
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

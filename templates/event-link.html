@@ -1,6 +1,11 @@
 <p class="event-return">
   <span><a href="{{ base }}events.html">← All events</a>{% if event.start < today %} · Past event{% endif %}</span>
   {% if event.category == "Workshops" and event.get("schedule") %}
-  <a class="schedule-link" href="#{{ event.schedule }}">View schedule <span aria-hidden="true">↓</span></a>
+  <span class="workshop-links">
+    <a href="#{{ event.schedule }}">View schedule <span aria-hidden="true">↓</span></a>
+    {% if organizers is defined and organizers %}
+    <a href="#trainers">Organizers <span aria-hidden="true">↓</span></a>
+    {% endif %}
+  </span>
   {% endif %}
 </p>

@@ -19,7 +19,7 @@
   "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
-{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -35,11 +35,11 @@
         <p>
           The event took place virtually (on gather.town) on March 14-15 2022, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.
         </p>
-        {{ workshop_people(speakers, organizers) }}
       </div>
     </div>
   </div>
 </section>
+{{ event_people("Speakers", "speakers", speakers) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -261,4 +261,5 @@
     </div>
   </div>
 </section>
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

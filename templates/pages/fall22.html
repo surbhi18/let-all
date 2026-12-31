@@ -20,7 +20,7 @@
   "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
-{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link, mentors with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -36,15 +36,11 @@
         <p>
           The event took place virtually (on gather.town) on October 26-27 2022.
         </p>
-        {{ workshop_people(speakers, organizers) }}
-        <div class="workshop-credits">
-          <h2>Mentors</h2>
-          <p>Boaz Barak, Hamsa Bastani, Clément Canonne, Sarah Cen, Vaggos Chatziafratis, Sitan Chen, Lee Cohen, Kate Donahue, Simon Du, Noah Golowich, Sam Hopkins, Kevin Jamieson, Gautam Kamath, Tengyu Ma, Eric Mazumdar, Vaishnavh Nagarajan, Sloan Nietert, Chara Podimata, Shibani Santurkar, Ayush Sekhari, Abhishek Shetty, Jess Sorrell, Dimitris Tsipras, Colin White, Manolis Zampetakis, Cyril Zhang, and Tijana Zrnic.</p>
-        </div>
       </div>
     </div>
   </div>
 </section>
+{{ event_people("Speakers", "speakers", speakers) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -123,11 +119,11 @@
             <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
           </div>
         </div>
-        <div class="row schedule-item">
+        <div class="row schedule-item" id="mentors-1">
           <div class="col-md-2"><time>October 26, 2022, 13:00 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            <p> Mentors: Boaz Barak, Hamsa Bastani, Sarah Cen, Lee Cohen, Kate Donahue, Noah Golowich, Sam Hopkins, Gautam Kamath, Vaishnavh Nagarajan, Sloan Nietert, Ayush Sekhari, Jess Sorrell, and Cyril Zhang</p>
+            {{ mentors("Boaz Barak, Hamsa Bastani, Sarah Cen, Lee Cohen, Kate Donahue, Noah Golowich, Sam Hopkins, Gautam Kamath, Vaishnavh Nagarajan, Sloan Nietert, Ayush Sekhari, Jess Sorrell, and Cyril Zhang") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -204,11 +200,11 @@
             <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
           </div>
         </div>
-        <div class="row schedule-item">
+        <div class="row schedule-item" id="mentors-2">
           <div class="col-md-2"><time>October 27, 2022, 23:30 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            <p>Mentors: Clément Cannone, Vaggos Chatziafratis, Sitan Chen, Simon Du, Kevin Jamieson, Tengyu Ma, Eric Mazumdar, Chara Podimata, Shibani Santurkar, Abhishek Shetty, Dimitris Tsipras, Colin White, Manolis Zampetakis, and Tijana Zrnic.</p>
+            {{ mentors("Clément Canonne, Vaggos Chatziafratis, Sitan Chen, Simon Du, Kevin Jamieson, Tengyu Ma, Eric Mazumdar, Chara Podimata, Shibani Santurkar, Abhishek Shetty, Dimitris Tsipras, Colin White, Manolis Zampetakis, and Tijana Zrnic.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -225,4 +221,5 @@
     </div>
   </div>
 </section>
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

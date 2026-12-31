@@ -230,11 +230,11 @@ class EventTest(unittest.TestCase):
                 if event["category"] != "Workshops":
                     continue
                 self.assertIsNotNone(page.select_one('.event-return a[href="#schedule"]'))
-                self.assertIsNotNone(page.select_one('.workshop-rosters > #speakers'))
-                self.assertIsNotNone(page.select_one('#course-details + #schedule'))
-                if page.select_one("#trainers"):
-                    self.assertIsNotNone(page.select_one('.workshop-rosters > #speakers + #trainers'))
-                self.assertIsNone(page.select_one('.workshop-rosters ~ p'))
+                self.assertIsNotNone(page.select_one('#course-details + #speakers + #schedule'))
+                jump = page.select_one('.event-return a[href="#trainers"]')
+                self.assertEqual(bool(jump), bool(page.select_one('#trainers')))
+                if jump:
+                    self.assertIsNotNone(page.select_one('#schedule + #trainers'))
                 profiles = [(a.get_text(strip=True), a["href"], a.img["src"])
                             for a in page.select("#speakers .member")]
                 self.assertTrue(profiles)
@@ -248,6 +248,30 @@ class EventTest(unittest.TestCase):
                         link = next(a for a in item.select("h4 a") if a.get_text(strip=True) == name)
                         scheduled.add((name, link["href"], img["src"]))
                 self.assertEqual(set(profiles), scheduled)
+
+    def test_workshop_mentors(self):
+        # Some archives identify the workshop mentors but do not split them by session.
+        for workshop, counts in (("fall22", (13, 14)), ("fall23", (18, 12)), ("fall26", (8, 8)),
+                                 ("spring24", (10, 10)), ("fall25", (17, 17))):
+            with self.subTest(workshop=workshop):
+                page = BeautifulSoup((build.SITE / (workshop + ".html")).read_text(), "html.parser")
+                combined = workshop in ("spring24", "fall25")
+                rosters = []
+                for i, count in enumerate(counts, 1):
+                    item = page.select_one(f"#schedule #day-{i} .schedule-item#mentors-{i}")
+                    self.assertIn("Mentor", item.h4.get_text())
+                    names = item.select_one(".session-mentors")
+                    self.assertEqual(names.strong.text, "Mentors across both sessions" if combined else "Mentors")
+                    names.strong.decompose()
+                    rosters.append(names.get_text(strip=True).split(", "))
+                    self.assertEqual(len(rosters[-1]), count)
+                self.assertEqual(rosters[0] == rosters[1], combined)
+                if workshop == "fall26":
+                    self.assertIn("Surbhi Goel", rosters[0])
+                    self.assertIn("Omer Reingold", rosters[1])
+                if workshop in ("fall23", "fall25"):
+                    self.assertEqual(page.select_one("#trainers h3").text, "Volunteers")
+                    self.assertTrue(page.select_one("#trainers h3 + p").get_text(strip=True))
 
     def test_back_to_archive(self):
         for event in build.read_events():
