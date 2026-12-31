@@ -24,7 +24,11 @@
   "Ellen Vitercik": ("https://vitercik.github.io/", "assets/img/trainers/ellen.webp"),
   "Yisong Yue": ("http://www.yisongyue.com/", "assets/img/speakers/yisong.jpg")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Ramya Korlakai Vinayak": ("https://ramyakv.github.io/", "assets/img/colt/ramya.webp"),
+  "John Wright": ("https://www.cs.utexas.edu/~wright/", "assets/img/colt/john.webp")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -52,7 +56,7 @@
         <p>
           <a href="https://www.wiml-t.org/">WiML-T</a> also organized a panel on career paths in industry and academia during the virtual part of COLT 2021.
         </p>
-        {{ event_people("Speakers", "speakers", speakers) }}
+        {{ workshop_people(speakers, organizers, "Academic Workshop Organizers") }}
       </div>
     </div>
   </div>
@@ -269,8 +273,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Academic Workshop Organizers", "trainers", {
-  "Ramya Korlakai Vinayak": ("https://ramyakv.github.io/", "assets/img/colt/ramya.webp"),
-  "John Wright": ("https://www.cs.utexas.edu/~wright/", "assets/img/colt/john.webp")
-}) }}
 {% endblock %}

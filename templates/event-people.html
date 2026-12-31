@@ -1,12 +1,7 @@
 {# Archive entries keep the name, website and portrait from the event. #}
-{% macro event_people(title, anchor, roster) -%}
-<section class="committee event-people{% if anchor != 'speakers' %} container{% endif %}" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
-  <div class="heading-row">
-    <h2 id="{{ anchor }}-heading">{{ title }}</h2>
-    {% if anchor == 'speakers' %}
-    <a href="#schedule">View schedule <span aria-hidden="true">↓</span></a>
-    {% endif %}
-  </div>
+{% macro event_people(title, anchor, roster, standalone=true) -%}
+<section class="committee event-people{% if standalone %} container{% endif %}" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
+  <h2 id="{{ anchor }}-heading">{{ title }}</h2>
   <ul class="roster">
     {% for name, (url, photo) in roster.items() %}
     <li>
@@ -18,6 +13,16 @@
     {% endfor %}
   </ul>
 </section>
+{%- endmacro %}
+
+{# Keep long lineups full-width instead of leaving a mostly empty organizer column. #}
+{% macro workshop_people(speakers, organizers=none, organizer_title="Organizers") -%}
+<div class="workshop-rosters{% if organizers and speakers|length <= 12 %} paired{% endif %}">
+  {{ event_people("Speakers", "speakers", speakers, standalone=false) }}
+  {% if organizers %}
+  {{ event_people(organizer_title, "trainers", organizers, standalone=false) }}
+  {% endif %}
+</div>
 {%- endmacro %}
 
 {# The schedule and the overview use the same names, links and image files. #}

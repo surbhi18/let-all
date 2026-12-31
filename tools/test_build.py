@@ -229,7 +229,12 @@ class EventTest(unittest.TestCase):
                         self.assertNotIn(",", link.get_text())
                 if event["category"] != "Workshops":
                     continue
-                self.assertIsNotNone(page.select_one('#speakers a[href="#schedule"]'))
+                self.assertIsNotNone(page.select_one('.event-return a[href="#schedule"]'))
+                self.assertIsNotNone(page.select_one('.workshop-rosters > #speakers'))
+                self.assertIsNotNone(page.select_one('#course-details + #schedule'))
+                if page.select_one("#trainers"):
+                    self.assertIsNotNone(page.select_one('.workshop-rosters > #speakers + #trainers'))
+                self.assertIsNone(page.select_one('.workshop-rosters ~ p'))
                 profiles = [(a.get_text(strip=True), a["href"], a.img["src"])
                             for a in page.select("#speakers .member")]
                 self.assertTrue(profiles)

@@ -11,7 +11,14 @@
   "Abhradeep Guha Thakurta": ("https://athakurta.squarespace.com/", "assets/img/speakers/abhradeep.jpg"),
   "Nikita Zhivotovskiy": ("https://sites.google.com/view/nikitazhivotovskiy/", "assets/img/speakers/nikita_zhivotovskiy.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -27,14 +34,16 @@
         <p>
           The event took place virtually on November 20 - 21, 2025.
         </p>
-        {{ event_people("Speakers", "speakers", speakers) }}
-        <p><b>Mentors</b>: Maryam Aliakbarpour, Misha Belkin, Kiante Brantley, Gavin Brown, Clément Canonne, Alex Damian, Margalit Glasgow, Mahdi Haghifam, Sham Kakade, Sai Praneeth Karimireddy, Weihao Kong, Jerry Li, Ankit Pensia, Nived Rajaraman, Andrej Risteski, Han Shao, Jingfeng Wu.
-        </p>
-        <p><b>Volunteers</b>: Vitoria Guardieiro, Berkan Ottlik.
-        </p>
         <p>Each of the workshop's two sessions included: "How-to" talk on using AI tools in research and learning; hands-on activity to practice effective prompting and tool use; panel discussion on tips, tricks, and broader impact of AI in research; and mentoring tables.
         </p>
         <p>We offered participants access to advanced ChatGPT capabilities (courtesy of OpenAI), including enhanced reasoning models and research features, available through a dedicated conference workspace. The primary purpose of this workspace was for the planned hands-on activity to practice effective prompting and tool use.</p>
+        {{ workshop_people(speakers, organizers) }}
+        <div class="workshop-credits">
+          <h2>Mentors</h2>
+          <p>Maryam Aliakbarpour, Misha Belkin, Kiante Brantley, Gavin Brown, Clément Canonne, Alex Damian, Margalit Glasgow, Mahdi Haghifam, Sham Kakade, Sai Praneeth Karimireddy, Weihao Kong, Jerry Li, Ankit Pensia, Nived Rajaraman, Andrej Risteski, Han Shao, Jingfeng Wu.</p>
+          <h2>Volunteers</h2>
+          <p>Vitoria Guardieiro, Berkan Ottlik.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -177,11 +186,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
-}) }}
 {% endblock %}

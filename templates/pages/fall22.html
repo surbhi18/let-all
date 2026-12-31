@@ -13,7 +13,14 @@
   "Jacob Steinhardt": ("https://jsteinhardt.stat.berkeley.edu/", "assets/img/speakers/jacob.jpg"),
   "Vasilis Syrgkanis": ("http://vsyrgkanis.com/", "assets/img/speakers/vasilis.jpg")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
+  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
+  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -29,9 +36,11 @@
         <p>
           The event took place virtually (on gather.town) on October 26-27 2022.
         </p>
-        {{ event_people("Speakers", "speakers", speakers) }}
-        <p><b>Mentors</b>: Boaz Barak, Hamsa Bastani, Clément Canonne, Sarah Cen, Vaggos Chatziafratis, Sitan Chen, Lee Cohen, Kate Donahue, Simon Du, Noah Golowich, Sam Hopkins, Kevin Jamieson, Gautam Kamath, Tengyu Ma, Eric Mazumdar, Vaishnavh Nagarajan, Sloan Nietert, Chara Podimata, Shibani Santurkar, Ayush Sekhari, Abhishek Shetty, Jess Sorrell, Dimitris Tsipras, Colin White, Manolis Zampetakis, Cyril Zhang, and Tijana Zrnic.
-        </p>
+        {{ workshop_people(speakers, organizers) }}
+        <div class="workshop-credits">
+          <h2>Mentors</h2>
+          <p>Boaz Barak, Hamsa Bastani, Clément Canonne, Sarah Cen, Vaggos Chatziafratis, Sitan Chen, Lee Cohen, Kate Donahue, Simon Du, Noah Golowich, Sam Hopkins, Kevin Jamieson, Gautam Kamath, Tengyu Ma, Eric Mazumdar, Vaishnavh Nagarajan, Sloan Nietert, Chara Podimata, Shibani Santurkar, Ayush Sekhari, Abhishek Shetty, Jess Sorrell, Dimitris Tsipras, Colin White, Manolis Zampetakis, Cyril Zhang, and Tijana Zrnic.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -216,11 +225,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
-}) }}
 {% endblock %}

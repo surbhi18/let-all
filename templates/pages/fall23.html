@@ -10,7 +10,14 @@
   "Madeleine Udell": ("https://web.stanford.edu/~udell/", "assets/img/speakers/madeleine.webp"),
   "Claire Vernade": ("https://www.cvernade.com/", "assets/img/speakers/claire.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
+  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -26,11 +33,13 @@
         <p>
           The event took place virtually (on gather.town) on October 26-27, 2023.
         </p>
-        {{ event_people("Speakers", "speakers", speakers) }}
-        <p><b>Mentors</b>: Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Goel, Gautam Kamath, Gergely Neu, Jason Gaitonde, Karthik Sridharan, Manolis Zampetakis, Margalit Glasgow, Max Simchowitz, Meena Jagadeesan, Neha Gupta, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Pritish Kamath, Raaz Dwivedi, Sarah Cen, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.
-        </p>
-        <p><b>Volunteers</b>: Vishwajeet Agrawal, Korinna Frangias, Tianyu Gao, Kimathi Kaai, Misha Khodak, Leqi Liu, Annie Marsden, Luís Espírito Santo, Shiwei Zeng
-        </p>
+        {{ workshop_people(speakers, organizers) }}
+        <div class="workshop-credits">
+          <h2>Mentors</h2>
+          <p>Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Goel, Gautam Kamath, Gergely Neu, Jason Gaitonde, Karthik Sridharan, Manolis Zampetakis, Margalit Glasgow, Max Simchowitz, Meena Jagadeesan, Neha Gupta, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Pritish Kamath, Raaz Dwivedi, Sarah Cen, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.</p>
+          <h2>Volunteers</h2>
+          <p>Vishwajeet Agrawal, Korinna Frangias, Tianyu Gao, Kimathi Kaai, Misha Khodak, Leqi Liu, Annie Marsden, Luís Espírito Santo, Shiwei Zeng</p>
+        </div>
       </div>
     </div>
   </div>
@@ -254,11 +263,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
-}) }}
 {% endblock %}

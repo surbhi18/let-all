@@ -13,7 +13,13 @@
   "Aaditya Ramdas": ("https://web.stanford.edu/~aramdas/", "assets/img/speakers/aaditya2.webp"),
   "Steven Wu": ("https://zstevenwu.com/", "assets/img/speakers/steven.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Ciara Pike-Burke": ("https://www.ma.imperial.ac.uk/~cpikebur/", "assets/img/trainers/ciara.webp"),
+  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -30,9 +36,11 @@
         <p>
           The event will take place virtually (on gather.town) on June 4-5, 2024.
         </p>
-        {{ event_people("Speakers", "speakers", speakers) }}
-        <p><b>Mentors</b>: Avrim Blum, Sitan Chen, Karolina Dziugaite, Simon Du, Nan Jiang, Akshay Krishnamurthy, Shay Moran, Praneeth Netrapalli, Aditi Raghunathan, and Fanny Yang.
-        </p>
+        {{ workshop_people(speakers, organizers) }}
+        <div class="workshop-credits">
+          <h2>Mentors</h2>
+          <p>Avrim Blum, Sitan Chen, Karolina Dziugaite, Simon Du, Nan Jiang, Akshay Krishnamurthy, Shay Moran, Praneeth Netrapalli, Aditi Raghunathan, and Fanny Yang.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -203,10 +211,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Ciara Pike-Burke": ("https://www.ma.imperial.ac.uk/~cpikebur/", "assets/img/trainers/ciara.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
-}) }}
 {% endblock %}

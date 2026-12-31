@@ -9,7 +9,13 @@
   "Kaifeng Lyu": ("https://kaifeng.ac/", "assets/img/speakers/kaifeng.webp"),
   "Omer Reingold": ("https://omereingold.wordpress.com/", "assets/img/speakers/omer.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set organizers = {
+  "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
+  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),
+  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
+  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp")
+} %}
+{% from "event-people.html" import workshop_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -23,12 +29,16 @@
       <div class="col-lg-10">
         <p>The workshop theme was <em>AI and the Future of Learning Theory</em>. Researchers, students, postdocs and faculty from theoretical computer science, machine learning and related fields were invited.</p>
         <p>The two online sessions ran on Monday, November 16, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
-        {{ event_people("Speakers", "speakers", speakers) }}
-        <p><b>Mentors</b></p>
-          <ul>
-            <li>Session 1: Surbhi Goel, Daniel Hsu, Gautam Kamath, Michael Kearns, Bobby Kleinberg, Jasper Lee, Eran Malach, Chara Podimata</li>
-            <li>Session 2: Misha Belkin, Clément Canonne, Shuangping Li, Kavya Ravichandran, Omer Reingold, Andrej Risteski, Jon Schneider, Grigoris Velegkas</li>
-          </ul>
+        {{ workshop_people(speakers, organizers) }}
+        <div class="workshop-credits">
+          <h2>Mentors</h2>
+          <dl>
+            <dt>Session 1</dt>
+            <dd>Surbhi Goel, Daniel Hsu, Gautam Kamath, Michael Kearns, Bobby Kleinberg, Jasper Lee, Eran Malach, Chara Podimata</dd>
+            <dt>Session 2</dt>
+            <dd>Misha Belkin, Clément Canonne, Shuangping Li, Kavya Ravichandran, Omer Reingold, Andrej Risteski, Jon Schneider, Grigoris Velegkas</dd>
+          </dl>
+        </div>
       </div>
     </div>
   </div>
@@ -123,10 +133,4 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
-  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),
-  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp")
-}) }}
 {% endblock %}
