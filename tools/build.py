@@ -78,10 +78,16 @@ def build(require_complete=False, production=False):
     missing = [p for p in posts if p["body"] is None]
     if (require_complete or production) and missing:
         raise SystemExit("Missing post bodies:\n" + "\n".join(p["path"] for p in missing))
-    env.globals.update(events=read_events(),
+    events = read_events()
+    today = date.today().isoformat()
+    events_by_url = {event["url"]: event for event in events}
+    env.globals.update(events=events, today=today,
+                       recent=[event for event in events if event["start"] < today],
+                       upcoming=[event for event in reversed(events) if event["start"] >= today],
+                       featured_post=posts[0] if posts else None,
                        math=False, preview=not production, section="", description="")
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
-        render(source.name, "pages/" + source.name)
+        render(source.name, "pages/" + source.name, event=events_by_url.get(source.name))
     render("podcast/index.html", "pages/podcast.html")
     for destination in ("events.html", "events/index.html"):
         render(destination, "events.html", title="Events", section="Events")

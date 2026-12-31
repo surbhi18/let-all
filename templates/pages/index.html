@@ -1,74 +1,72 @@
 {% extends "base.html" %}
-{% from "mission.html" import statement, goals %}
-{% from "person.html" import person with context %}
+{% from "mission.html" import statement %}
 {% set title = "" %}
-{% set description = "Learning Theory Alliance - Fostering a strong, supportive learning theory community through mentorship workshops, events, and resources for researchers at all career stages." %}
+{% set description = "Meet other learning theorists through LeT-All’s mentorship workshops, office hours, and conference meetups." %}
 {% block main %}
-<section class="container" id="hero">
+<section id="hero" aria-labelledby="welcome">
   <div class="hero-copy">
-    <h1>“Alone, we can do so little; together, we can do so much.”</h1>
-    <p class="attribution">Helen Keller</p>
+    <h1 id="welcome">Learning Theory Alliance</h1>
     <p>{{ statement }}</p>
+    <div class="home-actions">
+      <a href="https://groups.google.com/g/let-all">Join the mailing list</a>
+      <a href="{{ base }}events.html">Explore events <span aria-hidden="true">→</span></a>
+    </div>
   </div>
-  <img fetchpriority="high" width="1200" height="800" src="{{ base }}assets/img/whiteboard.webp"
-       alt="Three researchers studying a line separating two classes of points on a whiteboard">
+  <img fetchpriority="high" width="3840" height="2160" src="{{ base }}assets/img/staircase.png"
+       alt="A chain of researchers helping each other climb the steps">
 </section>
-{{ goals(base) }}
-<section class="latest-events container" id="popular-courses" aria-labelledby="latest-title">
-  <div class="latest-heading">
-    <h2 id="latest-title">Latest events</h2>
-    <a href="{{ base }}events.html">View all events <span aria-hidden="true">→</span></a>
+
+{% if upcoming %}
+<section class="up-next container" aria-labelledby="next-title">
+  <h2 id="next-title">Upcoming events</h2>
+  {% for event in upcoming[:3] %}
+  <a class="home-event" href="{{ base }}{{ event.url }}">
+    <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>
+    <span>{{ event.title }}</span>
+    <span>{{ event.get('location','') }}</span>
+    <span aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section id="about" class="container ways" aria-labelledby="ways-heading">
+  <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="2400" height="1800" loading="lazy" decoding="async" src="{{ base }}assets/img/roundtable.png">
+  <div>
+    <h2 id="ways-heading">Get involved</h2>
+    <a href="{{ base }}officehours.html"><h3>Talk with a mentor</h3>
+      <p>Ask about research, graduate school, or career choices at office hours.</p></a>
+    <a href="{{ base }}resources.html"><h3>Explore workshop resources</h3>
+      <p>Learn how to apply to PhD programs or give a research talk.</p></a>
+    <a href="{{ base }}contact.html"><h3>Help organize an event</h3>
+      <p>Volunteer to plan a workshop or a meetup with other researchers.</p></a>
   </div>
-  {% include "featured.html" %}
 </section>
-<section class="resources section-bg podcast-highlight" id="podcast">
+
+<section class="latest-events" id="popular-courses" aria-labelledby="latest-title">
   <div class="container">
-    <div class="section-title">
-      <h2>Podcast</h2>
-      <p>Probably Approximately Correct Learners</p>
+    <div class="latest-heading">
+      <h2 id="latest-title">Recent events</h2>
+      <a href="{{ base }}events.html">View all events <span aria-hidden="true">→</span></a>
     </div>
-    <div class="resource-group podcast-resource">
-      <h3>Hosted by Chara Podimata</h3>
-      <p>
-        As part of the LeT-All initiative, this monthly podcast features interviews
-        with researchers from the learning theory and AI community, covering research,
-        mentorship, career growth, and work-life balance.
-      </p>
-      <div class="podcast-links">
-        <a href="https://open.spotify.com/show/6RIJdEndnwwrWZkjotvtir" rel="noopener" target="_blank">Listen on Spotify</a>
-        <a href="https://podcasts.apple.com/us/podcast/probably-approximately-correct-learners/id1762713328" rel="noopener" target="_blank">Apple Podcasts</a>
-        <a href="https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA" rel="noopener" target="_blank">YouTube</a>
-        <a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">Host page</a>
-      </div>
-    </div>
+    {% include "featured.html" %}
   </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Founding Committee</p>
-    </div>
-    <div class="row">
-      {{ person("Surbhi Goel", "https://www.surbhigoel.com/", "Assistant Professor, UPenn CIS", "assets/img/trainers/surbhi.webp") }}
-      {{ person("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/", "Assistant Professor, UC Berkeley EECS", "assets/img/trainers/nika.webp") }}
-      {{ person("Ellen Vitercik", "https://vitercik.github.io", "Assistant Professor, Stanford MS&E and CS", "assets/img/trainers/ellen.webp") }}
-    </div>
-  </div>
-</section>
-<section class="trainers" id="trainers-2">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Advisory Committee</p>
-    </div>
-    <div class="row">
-      {{ person("Peter Bartlett", "https://www.stat.berkeley.edu/~bartlett/", "Professor, UC Berkeley CS and Statistics", "assets/img/trainers/peter.webp") }}
-      {{ person("Avrim Blum", "https://ttic.uchicago.edu/~avrim/", "Professor and Chief Academic Officer, TTIC", "assets/img/trainers/avrim.webp") }}
-      {{ person("Stefanie Jegelka", "https://people.csail.mit.edu/stefje/", "Associate Professor, MIT EECS", "assets/img/trainers/stefanie.jpg") }}
-      {{ person("Po-Ling Loh", "https://www.dpmms.cam.ac.uk/~pll28/", "Lecturer, Department of Pure Mathematics and Mathematical Statistics, University of Cambridge", "assets/img/trainers/po.jpg") }}
-      {{ person("Jenn Wortman Vaughan", "http://www.jennwv.com", "Senior Principal Researcher, Microsoft Research NYC", "assets/img/trainers/jenn.jpg") }}
-    </div>
+<section class="voices container" aria-labelledby="stories">
+  <h2 id="stories">From the community</h2>
+  <div>
+    <article>
+      <h3><a href="{{ base }}blog/index.html">Research blog <span aria-hidden="true">→</span></a></h3>
+      {% if featured_post %}
+      <a class="feature-title" href="{{ base }}{{ featured_post.href }}">{{ featured_post.title }}</a>
+      <p>By {{ featured_post.author }}</p>
+      {% endif %}
+    </article>
+    <article id="podcast">
+      <h3><a href="{{ base }}podcast.html">Podcast <span aria-hidden="true">→</span></a></h3>
+      <a class="feature-title" href="{{ base }}podcast.html">Probably Approximately Correct Learners</a>
+      <p>Chara Podimata talks with researchers about their work and careers.</p>
+    </article>
   </div>
 </section>
 {% endblock %}

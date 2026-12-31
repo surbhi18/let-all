@@ -3,10 +3,10 @@
   <div class="member">
     <img class="img-fluid" loading="lazy" decoding="async" src="{{ base }}{{ photo }}" alt="Portrait of {{ name }}">
     <div class="member-content">
-      <h4><a href="{{ profile }}">{{ name }}</a></h4>
+      <h4>{% if profile %}<a href="{{ profile }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</h4>
       <span>{{ role }}</span>
       {% if booking %}
-      <div class="mt-3"><a class="btn btn-primary" href="{{ booking }}">Book a time</a></div>
+      <div class="mt-3"><a class="btn btn-primary" href="{{ booking }}" aria-label="Book a time with {{ name }}">Book a time</a></div>
       {% endif %}
     </div>
   </div>

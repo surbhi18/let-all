@@ -4,20 +4,10 @@
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center">
     <div class="logo mr-auto">
-      <img src="{{ base }}assets/img/logo.png" width="56" height="56" alt="">
-      <a href="{{ base }}index.html">Learning Theory Alliance</a>
+      <a href="{{ base }}index.html" aria-label="Learning Theory Alliance home"><img src="{{ base }}assets/img/logo.png" width="44" height="44" alt="">LeT-All</a>
     </div>
     <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main">
-      {{ link('index.html', 'Home') }}
-      <details>
-        <summary>About</summary>
-        <div>
-          {{ link('mission.html', 'Mission') }}
-          {{ link('team.html', 'Team') }}
-          {{ link('code.html', 'Code of conduct') }}
-        </div>
-      </details>
       <div class="events-nav">
         {{ link('events.html', 'Events') }}
         <details>
@@ -33,16 +23,19 @@
           </div>
         </details>
       </div>
+      {{ link('officehours.html', 'Office Hours') }}
+      {{ link('resources.html', 'Resources') }}
+      {{ link('blog/index.html', 'Blog') }}
+      {{ link('podcast.html', 'Podcast') }}
       <details>
-        <summary>Community</summary>
+        <summary>About</summary>
         <div>
-          {{ link('blog/index.html', 'Blog') }}
-          {{ link('podcast.html', 'Podcast') }}
-          {{ link('officehours.html', 'Office Hours') }}
+          {{ link('mission.html', 'Mission') }}
+          {{ link('team.html', 'Team') }}
+          {{ link('code.html', 'Code of conduct') }}
+          {{ link('contact.html', 'Contact') }}
         </div>
       </details>
-      {{ link('resources.html', 'Resources') }}
-      {{ link('contact.html', 'Contact') }}
     </nav>
   </div>
 </header>

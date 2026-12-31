@@ -6,7 +6,8 @@
 <div class="breadcrumbs">
   <div class="container">
     <h1>ALT 2021 Highlights</h1>
-    <p>We organized a written account of ALT along with the ALT Mentorship Workshop titled “ALT Highlights” which summarizes the research presented at ALT, interviews with the keynote speaker and much more. Please check out the <a href="blog/index.html">blog</a> for the posts!</p>
+    {% include "event-link.html" %}
+    <p>Read the <a href="{{ base }}{{ event.get('report', 'blog/index.html') }}">ALT Highlights series</a> for interviews, research summaries and a report from the first ALT Mentorship Workshop.</p>
   </div>
 </div>
 <section class="trainers" id="trainers">
@@ -27,11 +28,11 @@
       <p>Journalists</p>
     </div>
     <div class="row">
-      {{ person("Kush Bhatia", "https://people.eecs.berkeley.edu/~kush/", "PhD Student, UC Berkeley CS", "assets/img/highlights/kush.webp") }}
-      {{ person("Sutanu Gayen", "https://www.comp.nus.edu.sg/~sutanu/", "Postdoctoral Fellow, NUS", "assets/img/highlights/sutanu.jpg") }}
-      {{ person("Margalit Glasgow", "https://web.stanford.edu/~mglasgow/", "PhD Student, Stanford CS", "assets/img/highlights/margalit.jpg") }}
+      {{ person("Kush Bhatia", "https://simons.berkeley.edu/people/kush-bhatia", "PhD Student, UC Berkeley CS", "assets/img/highlights/kush.webp") }}
+      {{ person("Sutanu Gayen", "https://cse.iitk.ac.in/users/sutanu/", "Postdoctoral Fellow, NUS", "assets/img/highlights/sutanu.jpg") }}
+      {{ person("Margalit Glasgow", "https://margalitglasgow.github.io/", "PhD Student, Stanford CS", "assets/img/highlights/margalit.jpg") }}
       {{ person("Michal Moshkovitz", "https://sites.google.com/view/michal-moshkovitz", "Postdoctoral Fellow, Qualcomm Institute at UCSD", "assets/img/highlights/michal.jpg") }}
-      {{ person("Keziah Naggita", "", "PhD Student, TTIC", "assets/img/highlights/keziah.webp") }}
+      {{ person("Keziah Naggita", "https://www.ttic.edu/student-alumni/", "PhD Student, TTIC", "assets/img/highlights/keziah.webp") }}
       {{ person("Cyrus Rashtchian", "https://sites.google.com/site/cyrusrashtchian/", "Data Science Fellow, UCSD", "assets/img/highlights/cyrus.jpg") }}
     </div>
   </div>

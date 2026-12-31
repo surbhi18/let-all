@@ -1,9 +1,10 @@
 <div class="latest-list">
-  {% for event in events[:3] %}
-  <a href="{{ base }}{{ event.url }}">
+  {% for event in recent[:3] %}
+  <a class="home-event" href="{{ base }}{{ event.url }}">
     <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>
     <h3>{{ event.title }}</h3>
-    <p>{{ event.description }}</p>
+    <span>{{ event.get('location','') }}</span>
+    <span aria-hidden="true">→</span>
   </a>
   {% endfor %}
 </div>

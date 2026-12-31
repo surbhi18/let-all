@@ -64,6 +64,28 @@ class BlogTest(unittest.TestCase):
                 self.assertEqual(check(site), [])
 
 
+class LinkTest(unittest.TestCase):
+    def test_unusable_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            page = site / "index.html"
+            html = ('<title>Home</title><nav id="navigation"><a href="#main">Home</a></nav>'
+                    '<h1 id="main">Home</h1><footer></footer>')
+            page.write_text(html + '<a href="index.html" aria-label="Top"></a>')
+            self.assertEqual(check(site), [])
+            for link, problem in [
+                ('<a href="">Host</a>', 'empty href'),
+                ('<a href="#">Sign up</a>', 'empty href'),
+                ('<a href="#main"></a>', 'unnamed link'),
+                ('<a href="#gone">Schedule</a>', 'missing target'),
+                ('<button aria-controls="gone">Menu</button>', 'missing ID'),
+                ('<a href="mailto:">Contact</a>', 'invalid email'),
+            ]:
+                with self.subTest(link=link):
+                    page.write_text(html + link)
+                    self.assertIn(problem, " ".join(check(site)))
+
+
 class EventTest(unittest.TestCase):
     def test_archive(self):
         events = build.read_events()
@@ -89,10 +111,17 @@ class EventTest(unittest.TestCase):
                     options = html.select(f'select[name="{field}"] option')[1:]
                     self.assertEqual({o.get_text() for o in options}, {str(e[key]) for e in events})
 
+    def test_back_to_archive(self):
+        for event in build.read_events():
+            page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
+            self.assertIsNotNone(page.select_one('main a[href="events.html"]'), event["url"])
+            self.assertEqual("Past event" in page.main.get_text(),
+                             event["start"] < build.date.today().isoformat())
+
     def test_event_navigation(self):
         home = BeautifulSoup((build.SITE / "index.html").read_text(), "html.parser")
         self.assertEqual([a['href'] for a in home.select(".latest-list a")],
-                         [e["url"] for e in build.read_events()[:3]])
+                         [e["url"] for e in build.read_events() if e["start"] < build.date.today().isoformat()][:3])
         self.assertIsNotNone(home.select_one('.latest-events a[href="events.html"]'))
         for path in build.SITE.rglob("*.html"):
             page = BeautifulSoup(path.read_text(), "html.parser")

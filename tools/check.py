@@ -42,6 +42,16 @@ def check(site=SITE, cutover=False):
             errors.append(f"{path}: duplicate element ID")
         if not page.select_one('nav#navigation a') or not page.select_one('footer'):
             errors.append(f"{path}: missing shared navigation or footer")
+        for element in page.select("[aria-controls], [aria-labelledby], [aria-describedby]"):
+            for attr in ("aria-controls", "aria-labelledby", "aria-describedby"):
+                for target in element.get(attr, "").split():
+                    if target not in ids:
+                        errors.append(f"{path}: {attr} points to missing ID {target}")
+        for anchor in page.select("a[href]"):
+            if not (anchor.get_text(strip=True) or anchor.get("aria-label", "").strip()
+                    or anchor.has_attr("aria-labelledby")
+                    or any(img.get("alt", "").strip() for img in anchor.select("img"))):
+                errors.append(f"{path}: unnamed link {anchor['href']}")
         for tabs in page.select('[role="tablist"]'):
             if len(tabs.select('[role="tab"].active')) != 1:
                 errors.append(f"{path}: exactly one tab should be selected")
@@ -58,7 +68,17 @@ def check(site=SITE, cutover=False):
                 if key not in tag.attrs:
                     continue
                 link = tag[key]
+                if not link.strip() or link.strip() == "#":
+                    errors.append(f"{path}: empty {key} destination")
+                    continue
+                if link != link.strip():
+                    errors.append(f"{path}: stray whitespace in {key} {link!r}")
                 url = urlsplit(urljoin(ORIGIN + path.as_posix(), link))
+                if url.scheme not in {"http", "https", "mailto"}:
+                    errors.append(f"{path}: unsupported URL scheme in {link}")
+                    continue
+                if url.scheme == "mailto" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", url.path):
+                    errors.append(f"{path}: invalid email link {link}")
                 if url.hostname in {"www.let-all.com", "let-all.com"} and cutover:
                     errors.append(f"{path}: still points to the legacy site: {link}")
                 if url.hostname != "example.org" or url.scheme == "mailto":
