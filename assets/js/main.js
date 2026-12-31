@@ -13,8 +13,14 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
   }
   function selectFromURL() {
     const target = document.getElementById(location.hash.slice(1));
-    select(tabs.find(item => target && panel(item).contains(target)) || tabs[0]);
-    if (target && tabs.some(tab => panel(tab).contains(target))) target.scrollIntoView();
+    const tab = tabs.find(item => target && panel(item).contains(target));
+    if (tab) {
+      select(tab);
+      // Keep the tab controls in view for links to a whole panel.
+      (target === panel(tab) ? list : target).scrollIntoView();
+    } else {
+      select(tabs.find(item => item.classList.contains('active')) || tabs[0]);
+    }
   }
   for (const [index, tab] of tabs.entries()) {
     panel(tab).tabIndex = 0;

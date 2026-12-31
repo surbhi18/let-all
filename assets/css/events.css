@@ -1,13 +1,10 @@
 /* Standalone event archive */
-.events-page { padding-block: 4rem }
-.events-page h1, .events-page h2, .events-page h3 {
+.events-page h2, .events-page h3 {
   color: var(--color-primary);
   font-family: var(--font-display);
   letter-spacing: -.025em;
   font-weight: 600;
 }
-.events-page h1 { font-size: clamp(2.2rem, 4vw, 3.2rem) }
-.events-intro { font-size: 1.1rem; margin: 0 0 .8rem }
 .event-links { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem }
 .event-links a, .event-filters button {
   font-weight: 600;
@@ -20,7 +17,7 @@
   grid-template-columns: minmax(15rem, 2fr) minmax(8rem, 1fr) minmax(13rem, 1.2fr) auto;
   gap: .9rem 1rem;
   align-items: end;
-  margin-block: 2.5rem .85rem;
+  margin-bottom: .85rem;
 }
 .event-filters label { font-weight: 600; font-size: .9rem }
 .event-filters :is(input, select) {
@@ -62,7 +59,6 @@
 .event-meta { color: #665a60 }
 .event-meta time { display: block; font-weight: 600; color: var(--color-primary) }
 @media (max-width: 991px) {
-  .events-page { padding-top: 2.5rem }
   .event-filters:not([hidden]) { grid-template-columns: 1fr 1.6fr }
   .event-filters label:first-child { grid-column: 1/-1 }
   .event-filters button { grid-area: 3 / 2; justify-self: end; padding-inline: 0 }
