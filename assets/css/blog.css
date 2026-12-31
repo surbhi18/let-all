@@ -1,4 +1,4 @@
-.wrap { width: min(940px, 88%); margin: auto; padding: 140px 0 60px }
+.wrap { width: min(940px, 88%); margin: auto; padding: 68px 0 60px }
 .wrap h1,.year h2 { letter-spacing: -.03em; color: var(--color-primary); font-weight: 700 }
 .wrap h1 { font-size: clamp(2.2rem,4.3vw,3.45rem); line-height: 1.18; text-wrap: balance }
 .wrap a { text-underline-offset: .2rem }
@@ -27,7 +27,7 @@
 .body :is(pre,table,mjx-container[display=true]) { display: block; overflow-x: auto; max-width: 100% }
 .body .wp-block-footnotes { font-size: 1.02rem }
 @media (max-width: 760px) {
-  .wrap { padding-top: 120px; width: 90% }
+  .wrap { padding-top: 56px; width: 90% }
   .year { grid-template-columns: 1fr; margin-bottom: 1rem }
   .year h2 { font-size: 1.4rem; padding-top: 1rem; margin: 0 }
   .year .row { padding-block: 1.3rem; flex-direction: column-reverse; gap: .4rem }

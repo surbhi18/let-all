@@ -48,7 +48,6 @@ button { font: inherit; color: inherit; cursor: pointer }
 .justify-content-center { justify-content: center }
 .justify-content-between { justify-content: space-between }
 .position-relative { position: relative }
-.fixed-top { position: fixed; inset: 0 0 auto; z-index: 1030 }
 .mr-auto { margin-right: auto }
 .mt-3 { margin-top: 1rem }
 .mt-4 { margin-top: 1.5rem }
