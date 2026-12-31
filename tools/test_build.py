@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 import build
@@ -68,6 +69,7 @@ class LinkTest(unittest.TestCase):
     def test_community_menu(self):
         destinations = [
             ("Blog", "blog/index.html"), ("Podcast", "podcast.html"),
+            ("YouTube ↗", "https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA"),
             ("Resources", "resources.html"), ("Office Hours", "officehours.html")
         ]
         for path in build.SITE.rglob("*.html"):
@@ -75,9 +77,9 @@ class LinkTest(unittest.TestCase):
                 html = BeautifulSoup(path.read_text(), "html.parser")
                 menu = html.nav.find("summary", string="Community").parent
                 self.assertEqual(menu.name, "details")
-                self.assertEqual([(a.get_text(strip=True), (path.parent / a["href"]).resolve())
+                self.assertEqual([(a.get_text(" ", strip=True), urljoin(path.as_uri(), a["href"]))
                                   for a in menu.select("a[href]")],
-                                 [(name, build.SITE / url) for name, url in destinations])
+                                 [(name, urljoin(build.SITE.as_uri() + "/", url)) for name, url in destinations])
                 if "blog" in path.relative_to(build.SITE).parts:
                     self.assertEqual(menu.select_one("a[aria-current]").get_text(), "Blog")
                 if html.select_one(".archive"):
