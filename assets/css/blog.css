@@ -25,7 +25,6 @@
 .body :is(figure,img,video) { display: block; max-width: 100%; height: auto; margin: 1.4rem auto }
 .body figcaption { text-align: center; font-size: .93rem; color: #635664 }
 .body :is(pre,table,mjx-container[display=true]) { display: block; overflow-x: auto; max-width: 100% }
-.body [id], .year { scroll-margin-top: 100px }
 .body .wp-block-footnotes { font-size: 1.02rem }
 @media (max-width: 760px) {
   .wrap { padding-top: 120px; width: 90% }

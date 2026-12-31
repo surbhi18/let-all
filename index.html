@@ -6,11 +6,10 @@
   <!-- Website styles adapted from Mentor by BootstrapMade.com, https://bootstrapmade.com/license/ -->
   <meta name="robots" content="noindex">
   <title>Learning Theory Alliance</title>
-  <meta name="description" content="Learning Theory Alliance - Fostering a strong, supportive learning theory community through mentorship workshops, events, and resources for researchers at all career stages.">
+  <meta name="description" content="Meet other learning theorists through LeT-All’s mentorship workshops, office hours, and conference meetups.">
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
   <script defer src="assets/js/main.js"></script>
 </head>
 <body id="top">
@@ -18,20 +17,10 @@
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center">
     <div class="logo mr-auto">
-      <img src="assets/img/logo.png" width="56" height="56" alt="">
-      <a href="index.html">Learning Theory Alliance</a>
+      <a href="index.html" aria-label="Learning Theory Alliance home"><img src="assets/img/logo.png" width="44" height="44" alt="">LeT-All</a>
     </div>
     <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <details>
-        <summary>About</summary>
-        <div>
-          <a href="mission.html">Mission</a>
-          <a href="team.html">Team</a>
-          <a href="code.html">Code of conduct</a>
-        </div>
-      </details>
       <div class="events-nav">
         <a href="events.html">Events</a>
         <details>
@@ -65,188 +54,98 @@
           </div>
         </details>
       </div>
+      <a href="officehours.html">Office Hours</a>
+      <a href="resources.html">Resources</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="podcast.html">Podcast</a>
       <details>
-        <summary>Community</summary>
+        <summary>About</summary>
         <div>
-          <a href="blog/index.html">Blog</a>
-          <a href="podcast.html">Podcast</a>
-          <a href="officehours.html">Office Hours</a>
+          <a href="mission.html">Mission</a>
+          <a href="team.html">Team</a>
+          <a href="code.html">Code of conduct</a>
+          <a href="contact.html">Contact</a>
         </div>
       </details>
-      <a href="resources.html">Resources</a>
-      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>  <main id="main">
-<section class="container" id="hero">
+<section id="hero" aria-labelledby="welcome">
   <div class="hero-copy">
-    <h1>“Alone, we can do so little; together, we can do so much.”</h1>
-    <p class="attribution">Helen Keller</p>
+    <h1 id="welcome">Learning Theory Alliance</h1>
     <p>Our mission is to develop a strong, supportive learning theory community and ensure its healthy growth by fostering inclusive community engagement and encouraging active contributions from researchers at all stages of their careers.</p>
-  </div>
-  <img fetchpriority="high" width="1200" height="800" src="assets/img/whiteboard.webp"
-       alt="Three researchers studying a line separating two classes of points on a whiteboard">
-</section>
-<section class="about" id="about">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-4 order-2 order-lg-1">
-        <img alt="Two researchers comparing a decision tree with a step-shaped classification boundary" width="900" height="900"
-             decoding="async" loading="lazy" src="assets/img/decision-tree.webp">
-      </div>
-      <div class="col-lg-8 order-1 order-lg-2 content">
-        <h2>Towards this goal, we aim to</h2>
-        <ul>
-          <li><i aria-hidden="true">✓</i> broaden the participation of a wider range of researchers from diverse backgrounds,</li>
-          <li><i aria-hidden="true">✓</i> provide mentorship to new and existing members to excel in their careers,</li>
-          <li><i aria-hidden="true">✓</i> create avenues for junior members to lead research- and community-oriented activities,</li>
-          <li><i aria-hidden="true">✓</i> promote the achievements of the learning theory community, and</li>
-          <li><i aria-hidden="true">✓</i> cultivate strong social and research connections.</li>
-        </ul>
-      </div>
+    <div class="home-actions">
+      <a href="https://groups.google.com/g/let-all">Join the mailing list</a>
+      <a href="events.html">Explore events <span aria-hidden="true">→</span></a>
     </div>
   </div>
+  <img fetchpriority="high" width="3840" height="2160" src="assets/img/staircase.png"
+       alt="A chain of researchers helping each other climb the steps">
 </section>
-<section class="latest-events container" id="popular-courses" aria-labelledby="latest-title">
-  <div class="latest-heading">
-    <h2 id="latest-title">Latest events</h2>
-    <a href="events.html">View all events <span aria-hidden="true">→</span></a>
+
+
+<section id="about" class="container ways" aria-labelledby="ways-heading">
+  <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="2400" height="1800" loading="lazy" decoding="async" src="assets/img/roundtable.png">
+  <div>
+    <h2 id="ways-heading">Get involved</h2>
+    <a href="officehours.html"><h3>Talk with a mentor</h3>
+      <p>Ask about research, graduate school, or career choices at office hours.</p></a>
+    <a href="resources.html"><h3>Explore workshop resources</h3>
+      <p>Learn how to apply to PhD programs or give a research talk.</p></a>
+    <a href="contact.html"><h3>Help organize an event</h3>
+      <p>Volunteer to plan a workshop or a meetup with other researchers.</p></a>
   </div>
+</section>
+
+<section class="latest-events" id="popular-courses" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="latest-heading">
+      <h2 id="latest-title">Recent events</h2>
+      <a href="events.html">View all events <span aria-hidden="true">→</span></a>
+    </div>
 <div class="latest-list">
-  <a href="fall26.html">
+  <a class="home-event" href="fall26.html">
     <time datetime="2026-11-16">November 16, 2026</time>
     <h3>Fall 2026 Mentorship Workshop</h3>
-    <p>Two sessions paired talks on “AI and the Future of Learning Theory” with mentoring roundtables.</p>
+    <span>Online</span>
+    <span aria-hidden="true">→</span>
   </a>
-  <a href="colt26.html">
+  <a class="home-event" href="colt26.html">
     <time datetime="2026-06-29">June 29, 2026</time>
     <h3>COLT 2026 Mentoring Event</h3>
-    <p>Sanjoy Dasgupta and Nika Haghtalab discussed mentorship and how learning theory has changed over their careers.</p>
+    <span>San Diego</span>
+    <span aria-hidden="true">→</span>
   </a>
-  <a href="eurips25.html">
+  <a class="home-event" href="eurips25.html">
     <time datetime="2025-12-04">December 4, 2025</time>
     <h3>EurIPS 2025 Social</h3>
-    <p>A panel on research careers in Europe and the US opened the social, followed by mentoring tables and lunch.</p>
+    <span>Copenhagen</span>
+    <span aria-hidden="true">→</span>
   </a>
-</div></section>
-<section class="resources section-bg podcast-highlight" id="podcast">
-  <div class="container">
-    <div class="section-title">
-      <h2>Podcast</h2>
-      <p>Probably Approximately Correct Learners</p>
-    </div>
-    <div class="resource-group podcast-resource">
-      <h3>Hosted by Chara Podimata</h3>
-      <p>
-        As part of the LeT-All initiative, this monthly podcast features interviews
-        with researchers from the learning theory and AI community, covering research,
-        mentorship, career growth, and work-life balance.
-      </p>
-      <div class="podcast-links">
-        <a href="https://open.spotify.com/show/6RIJdEndnwwrWZkjotvtir" rel="noopener" target="_blank">Listen on Spotify</a>
-        <a href="https://podcasts.apple.com/us/podcast/probably-approximately-correct-learners/id1762713328" rel="noopener" target="_blank">Apple Podcasts</a>
-        <a href="https://www.youtube.com/channel/UCmnK1ldb-bPklZtswxMbiQA" rel="noopener" target="_blank">YouTube</a>
-        <a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">Host page</a>
-      </div>
-    </div>
-  </div>
+</div>  </div>
 </section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Founding Committee</p>
-    </div>
-    <div class="row">
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/surbhi.webp" alt="Portrait of Surbhi Goel">
-    <div class="member-content">
-      <h4><a href="https://www.surbhigoel.com/">Surbhi Goel</a></h4>
-      <span>Assistant Professor, UPenn CIS</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/nika.webp" alt="Portrait of Nika Haghtalab">
-    <div class="member-content">
-      <h4><a href="https://people.eecs.berkeley.edu/~nika/">Nika Haghtalab</a></h4>
-      <span>Assistant Professor, UC Berkeley EECS</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/ellen.webp" alt="Portrait of Ellen Vitercik">
-    <div class="member-content">
-      <h4><a href="https://vitercik.github.io">Ellen Vitercik</a></h4>
-      <span>Assistant Professor, Stanford MS&amp;E and CS</span>
-    </div>
-  </div>
-</div>
-    </div>
-  </div>
-</section>
-<section class="trainers" id="trainers-2">
-  <div class="container">
-    <div class="section-title">
-      <h2>Team</h2>
-      <p>Advisory Committee</p>
-    </div>
-    <div class="row">
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/peter.webp" alt="Portrait of Peter Bartlett">
-    <div class="member-content">
-      <h4><a href="https://www.stat.berkeley.edu/~bartlett/">Peter Bartlett</a></h4>
-      <span>Professor, UC Berkeley CS and Statistics</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/avrim.webp" alt="Portrait of Avrim Blum">
-    <div class="member-content">
-      <h4><a href="https://ttic.uchicago.edu/~avrim/">Avrim Blum</a></h4>
-      <span>Professor and Chief Academic Officer, TTIC</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/stefanie.jpg" alt="Portrait of Stefanie Jegelka">
-    <div class="member-content">
-      <h4><a href="https://people.csail.mit.edu/stefje/">Stefanie Jegelka</a></h4>
-      <span>Associate Professor, MIT EECS</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/po.jpg" alt="Portrait of Po-Ling Loh">
-    <div class="member-content">
-      <h4><a href="https://www.dpmms.cam.ac.uk/~pll28/">Po-Ling Loh</a></h4>
-      <span>Lecturer, Department of Pure Mathematics and Mathematical Statistics, University of Cambridge</span>
-    </div>
-  </div>
-</div>
-      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-  <div class="member">
-    <img class="img-fluid" loading="lazy" decoding="async" src="assets/img/trainers/jenn.jpg" alt="Portrait of Jenn Wortman Vaughan">
-    <div class="member-content">
-      <h4><a href="http://www.jennwv.com">Jenn Wortman Vaughan</a></h4>
-      <span>Senior Principal Researcher, Microsoft Research NYC</span>
-    </div>
-  </div>
-</div>
-    </div>
+<section class="voices container" aria-labelledby="stories">
+  <h2 id="stories">From the community</h2>
+  <div>
+    <article>
+      <h3><a href="blog/index.html">Research blog <span aria-hidden="true">→</span></a></h3>
+      <a class="feature-title" href="blog/2025/11/26/watermarking-language-models/index.html">Watermarking language models</a>
+      <p>By Rohith Kuditipudi</p>
+    </article>
+    <article id="podcast">
+      <h3><a href="podcast.html">Podcast <span aria-hidden="true">→</span></a></h3>
+      <a class="feature-title" href="podcast.html">Probably Approximately Correct Learners</a>
+      <p>Chara Podimata talks with researchers about their work and careers.</p>
+    </article>
   </div>
 </section>
   </main>
   <footer id="footer">
     <div class="container">
-      <a href="https://groups.google.com/g/let-all">Join our mailing list</a>
+      <a href="mission.html">Our mission</a>
+      <a href="team.html">Meet the team</a>
+      <a href="code.html">Code of conduct</a>
+      <a href="https://groups.google.com/g/let-all">Join the mailing list</a>
       <a href="contact.html">Contact</a>
     </div>
   </footer>

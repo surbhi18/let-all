@@ -10,7 +10,6 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Raleway:wght@500;600;700&amp;display=swap">
   <script defer src="assets/js/main.js"></script>
 </head>
 <body id="top">
@@ -18,20 +17,10 @@
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center">
     <div class="logo mr-auto">
-      <img src="assets/img/logo.png" width="56" height="56" alt="">
-      <a href="index.html">Learning Theory Alliance</a>
+      <a href="index.html" aria-label="Learning Theory Alliance home"><img src="assets/img/logo.png" width="44" height="44" alt="">LeT-All</a>
     </div>
     <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main">
-      <a href="index.html">Home</a>
-      <details>
-        <summary>About</summary>
-        <div>
-          <a href="mission.html">Mission</a>
-          <a href="team.html">Team</a>
-          <a href="code.html">Code of conduct</a>
-        </div>
-      </details>
       <div class="events-nav">
         <a href="events.html">Events</a>
         <details>
@@ -65,16 +54,19 @@
           </div>
         </details>
       </div>
+      <a href="officehours.html">Office Hours</a>
+      <a href="resources.html" aria-current="page">Resources</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="podcast.html">Podcast</a>
       <details>
-        <summary>Community</summary>
+        <summary>About</summary>
         <div>
-          <a href="blog/index.html">Blog</a>
-          <a href="podcast.html">Podcast</a>
-          <a href="officehours.html">Office Hours</a>
+          <a href="mission.html">Mission</a>
+          <a href="team.html">Team</a>
+          <a href="code.html">Code of conduct</a>
+          <a href="contact.html">Contact</a>
         </div>
       </details>
-      <a href="resources.html" aria-current="page">Resources</a>
-      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>  <main id="main">
@@ -94,12 +86,12 @@
       <ul class="resource-list">
         <li>Interacting with your research community by Pravesh Kothari [<a href="assets/slides/How-to-ALT-Pravesh.pdf" rel="noopener" target="_blank">slides</a>]</li>
         <li>Guiding principles for communicating/participating in science by Rafael Frongillo [<a href="assets/slides/How-to-ALT-Raf.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Networking in academia by Jake Abernathy [<a href="assets/slides/How-to-ALT-Jake.pdf" rel="noopener" target="_blank">slides</a>]</li>
+        <li>Networking in academia by Jake Abernethy [<a href="assets/slides/How-to-ALT-Jake.pdf" rel="noopener" target="_blank">slides</a>]</li>
         <li>Networking in academia by Jamie Morgenstern [<a href="assets/slides/How-to-ALT-Jamie.pdf" rel="noopener" target="_blank">slides</a>]</li>
       </ul>
     </div>
     <div class="resource-group">
-      <h3>COLT 2021 Mentorship Workshop</h3>
+      <h3 id="graduate-applications">COLT 2021 Mentorship Workshop</h3>
       <ul class="resource-list">
         <li>Thoughts on PhD applications by Pravesh Kothari [<a href="assets/slides/How-to-COLT-Pravesh.pdf" rel="noopener" target="_blank">slides</a>]</li>
         <li>Applying for grad schools and fellowships by Kevin Jamieson [<a href="assets/slides/How-to-COLT-Kevin.pdf" rel="noopener" target="_blank">slides</a>]</li>
@@ -128,7 +120,7 @@
         <li>How to start your research journey by Stefanie Jegelka [<a href="assets/slides/How-to-FALL-Stefanie.pdf" rel="noopener" target="_blank">slides</a>]</li>
         <li>Starting your research journey by Behnam Neyshabur [<a href="assets/slides/How-to-FALL-Behnam.pdf" rel="noopener" target="_blank">slides</a>]</li>
         <li>How to expand your research profile by Emma Pierson [<a href="assets/slides/How-to-FALL-Emma.pdf" rel="noopener" target="_blank">slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0" rel="noopener" target="_blank">video</a>]</li>
-        <li>How to expand Your research profile by Jacob Steinhardt [<a href="assets/slides/How-to-FALL-Jacob.pdf" rel="noopener" target="_blank">slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A" rel="noopener" target="_blank">video</a>]</li>
+        <li>How to expand your research profile by Jacob Steinhardt [<a href="assets/slides/How-to-FALL-Jacob.pdf" rel="noopener" target="_blank">slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A" rel="noopener" target="_blank">video</a>]</li>
       </ul>
     </div>
     <div class="resource-group">
@@ -145,10 +137,10 @@
       <p>Resources from the Community</p>
     </div>
     <div class="resource-group podcast-resource">
-      <h3>Podcast: Probably Approximately Correct Learners</h3>
+      <h3><a href="podcast.html">Probably Approximately Correct Learners</a></h3>
       <ul class="resource-list">
         <li>
-          Hosted by Chara Podimata as part of LeT-All, with monthly interviews
+          Hosted by Chara Podimata as part of LeT-All, with interviews
           featuring members of the learning theory and AI community.
           [<a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">host page</a>]
         </li>
@@ -162,10 +154,11 @@
       </ul>
     </div>
     <div class="resource-group">
+      <h3>Graduate study and mentoring</h3>
       <ul class="resource-list">
-        <li>Checklist for PhD students by Aaditya Ramdas [<a href="https://www.stat.cmu.edu/~aramdas/checklists.html" rel="noopener" target="_blank">link</a>]</li>
-        <li>Women in Machine Learning Theory (WiML-T) Mentoring Program [<a href="https://www.wiml-t.org/mentoring-program/" rel="noopener" target="_blank">link</a>]</li>
-        <li>List of Master's Programs with TCS Research Opportunities by Aviad Rubinstein and Matt Weinberg [<a href="https://www.cs.princeton.edu/~smattw/masters/masters.html" rel="noopener" target="_blank">link</a>]</li>
+        <li><a href="https://web.stanford.edu/~aramdas/checklists.html" rel="noopener" target="_blank">Checklist for PhD students by Aaditya Ramdas</a></li>
+        <li><a href="https://www.wiml-t.org/mentoring-program/" rel="noopener" target="_blank">Women in Machine Learning Theory (WiML-T) Mentoring Program</a></li>
+        <li><a href="https://www.cs.princeton.edu/~smattw/masters/masters.html" rel="noopener" target="_blank">List of Master's Programs with TCS Research Opportunities by Aviad Rubinstein and Matt Weinberg</a></li>
       </ul>
     </div>
   </div>
@@ -173,7 +166,10 @@
   </main>
   <footer id="footer">
     <div class="container">
-      <a href="https://groups.google.com/g/let-all">Join our mailing list</a>
+      <a href="mission.html">Our mission</a>
+      <a href="team.html">Meet the team</a>
+      <a href="code.html">Code of conduct</a>
+      <a href="https://groups.google.com/g/let-all">Join the mailing list</a>
       <a href="contact.html">Contact</a>
     </div>
   </footer>

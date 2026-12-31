@@ -2,7 +2,7 @@
 .events-page { padding-block: 8.5rem 4rem }
 .events-page h1, .events-page h2, .events-page h3 {
   color: var(--color-primary);
-  font-family: Poppins, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -.025em;
   font-weight: 600;
 }
