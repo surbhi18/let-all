@@ -1,5 +1,10 @@
+{% set active_page = {
+  'events/index.html': 'events.html',
+  'blog/page/2/index.html': 'blog/index.html',
+  'podcast/index.html': 'podcast.html'
+}.get(current, current) %}
 {% macro link(url, label) -%}
-  <a href="{{ base }}{{ url }}"{% if url == current or (url == 'events.html' and current == 'events/index.html') %} aria-current="page"{% endif %}>{{ label }}</a>
+  <a href="{{ base }}{{ url }}"{% if url == active_page %} aria-current="page"{% elif url == 'blog/index.html' and section == 'Blog' %} aria-current="true"{% endif %}>{{ label }}</a>
 {%- endmacro %}
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center">
@@ -23,10 +28,15 @@
           </div>
         </details>
       </div>
-      {{ link('officehours.html', 'Office Hours') }}
-      {{ link('resources.html', 'Resources') }}
-      {{ link('blog/index.html', 'Blog') }}
-      {{ link('podcast.html', 'Podcast') }}
+      <details>
+        <summary>Community</summary>
+        <div>
+          {{ link('blog/index.html', 'Blog') }}
+          {{ link('podcast.html', 'Podcast') }}
+          {{ link('resources.html', 'Resources') }}
+          {{ link('officehours.html', 'Office Hours') }}
+        </div>
+      </details>
       <details>
         <summary>About</summary>
         <div>

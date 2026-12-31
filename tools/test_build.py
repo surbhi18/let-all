@@ -65,6 +65,24 @@ class BlogTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
+    def test_community_menu(self):
+        destinations = [
+            ("Blog", "blog/index.html"), ("Podcast", "podcast.html"),
+            ("Resources", "resources.html"), ("Office Hours", "officehours.html")
+        ]
+        for path in build.SITE.rglob("*.html"):
+            with self.subTest(page=path.relative_to(build.SITE)):
+                html = BeautifulSoup(path.read_text(), "html.parser")
+                menu = html.nav.find("summary", string="Community").parent
+                self.assertEqual(menu.name, "details")
+                self.assertEqual([(a.get_text(strip=True), (path.parent / a["href"]).resolve())
+                                  for a in menu.select("a[href]")],
+                                 [(name, build.SITE / url) for name, url in destinations])
+                if "blog" in path.relative_to(build.SITE).parts:
+                    self.assertEqual(menu.select_one("a[aria-current]").get_text(), "Blog")
+                if html.select_one(".archive"):
+                    self.assertIsNotNone(html.select_one(".archive > h1 + section.year"))
+
     def test_asset_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

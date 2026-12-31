@@ -5,7 +5,7 @@
 .wrap a:hover,.body a { text-decoration: underline }
 .wrap a:hover { color: var(--color-secondary) }
 .date { font-size: .85rem; font-weight: 600; color: #635664 }
-.intro { max-width: 62ch; font-size: 1.14rem; margin: 1rem 0 3rem }
+.archive h1 { margin-bottom: clamp(1.4rem, 3vw, 2.2rem) }
 .year { display: grid; grid-template-columns: 16% 1fr; border-top: 1px solid #c1b1b4; margin: 0 0 2.2rem; padding: 0; overflow: visible }
 .year h2 { padding-top: 1.7rem; font-size: 1.7rem }
 .year .row { padding: 1.65rem 0; margin: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 1.4rem; align-items: baseline }
@@ -33,7 +33,6 @@
   .year .row { padding-block: 1.3rem; flex-direction: column-reverse; gap: .4rem }
   .row .date { text-align: left; font-size: .78rem }
   .entry { font-size: 1.18rem }
-  .intro { margin-bottom: 2rem }
   .body { font-size: 1.1rem }
 }
 .body .has-text-align-center { text-align: center; padding: .4rem 0; overflow-x: auto }
