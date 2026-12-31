@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "mission.html" import statement, goals %}
+{% set title = "Mission" if current == "mission.html" else "About" %}
+{% set description = "Learn about the Learning Theory Alliance’s mission, team and code of conduct. Get in touch with the organizers or join the mailing list." %}
+{% from "page-heading.html" import heading %}
+{% block main %}
+<div id="mission">
+  {{ heading("Our Mission" if title == "Mission" else "About LeT-All", [
+    ('Meet the team', base ~ 'team.html'),
+    ('Code of conduct', base ~ 'code.html'),
+    ('Contact us', '#contact')
+  ], statement) }}
+</div>
+{{ goals(base) }}
+<figure class="mission-quote container">
+  <blockquote>“Alone, we can do so little; together, we can do so much.”</blockquote>
+  <figcaption>Helen Keller</figcaption>
+</figure>
+<div class="about-contact">
+  {% include "about/contact.html" %}
+</div>
+{% endblock %}

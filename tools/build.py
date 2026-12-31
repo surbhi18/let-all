@@ -100,8 +100,7 @@ def build(require_complete=False, production=False):
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
         render(source.name, "pages/" + source.name, event=events_by_url.get(source.name))
     # Keep legacy mission links and support both forms of top-level URLs.
-    render("about.html", "pages/mission.html")
-    render("about/index.html", "pages/mission.html")
+    render("about/index.html", "pages/about.html")
     render("community/index.html", "pages/community.html")
     render("podcast/index.html", "pages/podcast.html")
     for destination in ("events.html", "events/index.html"):

@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 {% set description = "Explore Learning Theory Alliance mentorship workshops, conference panels, socials and programs. Find schedules, talks and workshop materials." %}
+{% from "page-heading.html" import heading %}
 {% block main %}
+{{ heading(title, [
+    ('Get event announcements', base ~ 'about.html#mailing-list'),
+    ('Slides and recordings', base ~ 'resources.html#resources')
+]) }}
 <div class="container events-page">
-  <h1>Events</h1>
-  <p class="events-intro">Meet other learning theorists at mentorship workshops, conference panels and socials.</p>
-  <div class="event-links">
-    <a href="{{ base }}contact.html#mailing-list">Get event announcements <span aria-hidden="true">→</span></a>
-    <a href="{{ base }}resources.html#resources">Slides and recordings <span aria-hidden="true">→</span></a>
-  </div>
   <form class="event-filters" role="search" aria-label="Filter events" hidden>
     <label>Search events
       <input type="search" name="q" placeholder="Topic, conference or city">

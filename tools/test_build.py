@@ -104,13 +104,29 @@ class LinkTest(unittest.TestCase):
                              [(name, urljoin(build.SITE.as_uri() + "/", url))
                               for name, url in destinations])
 
+    def test_section_headings(self):
+        for route in ("events.html", "community.html", "about.html",
+                      "events/index.html", "community/index.html", "about/index.html"):
+            with self.subTest(route=route):
+                page = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
+                self.assertIsNotNone(page.select_one("main .breadcrumbs .container h1"))
+                self.assertIsNotNone(page.select_one(".breadcrumbs .page-links a"))
+                self.assertEqual(len(page.select("h1")), 1)
+
     def test_about_destinations(self):
+        contact = BeautifulSoup((build.SITE / "contact.html").read_text(), "html.parser")
         for route in ("about.html", "about/index.html", "mission.html"):
-            path = build.SITE / route
-            page = BeautifulSoup(path.read_text(), "html.parser")
-            self.assertIn("Our mission is to develop", page.main.get_text())
-            self.assertEqual([(path.parent / a["href"]).resolve() for a in page.main.select("a")],
-                             [build.SITE / target for target in ("team.html", "code.html", "contact.html")])
+            with self.subTest(route=route):
+                path = build.SITE / route
+                page = BeautifulSoup(path.read_text(), "html.parser")
+                self.assertIn("Our mission is to develop", page.main.get_text())
+                self.assertEqual([urljoin(path.as_uri(), a["href"]) for a in page.select(".page-links a")],
+                                 [(build.SITE / "team.html").as_uri(), (build.SITE / "code.html").as_uri(),
+                                  path.as_uri() + "#contact"])
+                self.assertEqual(page.find(id="contact"), contact.find(id="contact"))
+        policy = BeautifulSoup((build.SITE / "code.html").read_text(), "html.parser")
+        self.assertIsNotNone(policy.select_one('.page-links a[href="#tab-4"]'))
+        self.assertIsNotNone(policy.select_one('#tab-4 a[href^="mailto:"]'))
 
     def test_asset_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -131,8 +147,8 @@ class LinkTest(unittest.TestCase):
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
         signup = home.find("a", string="Join the mailing list")
-        self.assertEqual(signup["href"], "contact.html#mailing-list")
-        page = BeautifulSoup((build.SITE / "contact.html").read_text(), "html.parser")
+        self.assertEqual(signup["href"], "about.html#mailing-list")
+        page = BeautifulSoup((build.SITE / "about.html").read_text(), "html.parser")
         instructions = page.find(id="mailing-list").find_parent("section")
         self.assertIsNotNone(instructions.find("a", href="mailto:let-all+subscribe@googlegroups.com"))
         self.assertIsNotNone(instructions.find("a", href="https://groups.google.com/g/let-all/about"))

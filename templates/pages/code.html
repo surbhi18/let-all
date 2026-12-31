@@ -1,64 +1,31 @@
 {% extends "base.html" %}
 {% set title = "Code of Conduct" %}
 {% set description = "The Learning Theory Alliance Code of Conduct ensures a welcoming, inclusive, and respectful environment for all community members." %}
+{% from "page-heading.html" import heading %}
 {% block main %}
-<div class="breadcrumbs">
+{{ heading(title, [('How to report a concern', '#tab-4')]) }}
+<section class="conduct" id="code-of-conduct">
   <div class="container">
-    <h1>Code of Conduct</h1>
     <p>The open exchange of ideas, the freedom of thought and expression, and respectful scientific debate are central to the goals of the Learning Theory Alliance. This requires a community and an environment that recognizes and respects the inherent worth of every person.</p>
-  </div>
-</div>
-<p></p>
-<section class="cource-details-tabs" id="cource-details-tabs">
-  <div class="container">
     <p>We have adapted the following code of conduct largely from the <a href="http://algorithmiclearningtheory.org/code-of-conduct/">AALT</a>, <a href="https://neurips.cc/">NeurIPS</a> and <a href="http://learningtheory.org/">COLT</a> codes of conduct.</p>
-    <div class="row">
-      <div class="col-lg-2">
-        <ul class="nav nav-tabs flex-column" role="tablist">
-          <li class="nav-item">
-            <a aria-controls="tab-1" aria-selected="true" class="nav-link active show" href="#tab-1" id="link-tab-1" role="tab">WHO</a>
-          </li>
-          <li class="nav-item">
-            <a aria-controls="tab-2" aria-selected="false" class="nav-link" href="#tab-2" id="link-tab-2" role="tab">POLICY</a>
-          </li>
-          <li class="nav-item">
-            <a aria-controls="tab-3" aria-selected="false" class="nav-link" href="#tab-3" id="link-tab-3" role="tab">OUTCOMES</a>
-          </li>
-          <li class="nav-item">
-            <a aria-controls="tab-4" aria-selected="false" class="nav-link" href="#tab-4" id="link-tab-4" role="tab">REPORTING</a>
-          </li>
-        </ul>
+    <div id="cource-details-tabs">
+      <div class="conduct-tabs" role="tablist" aria-label="Code of conduct">
+        {% for name in ['Who', 'Policy', 'Outcomes', 'Reporting'] %}
+        <a id="link-tab-{{ loop.index }}" href="#tab-{{ loop.index }}" role="tab" aria-controls="tab-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" class="nav-link{% if loop.first %} active{% endif %}">{{ name }}</a>
+        {% endfor %}
       </div>
-      <div class="col-lg-10 mt-4 mt-lg-0">
-        <div class="tab-content">
-          <div aria-labelledby="link-tab-1" class="tab-pane active show" id="tab-1" role="tabpanel">
-            <div class="row">
-              <div class="col-lg-9 details order-2 order-lg-1">
-                <p>All participants—attendees, organizers, speakers, and volunteers at our workshop—are required to act in accordance with this code of conduct during the event, on recordings made to be presented as part of the event, and on official communication channels, including social media. Organisers will enforce this code, and we expect cooperation from all participants to help ensure a safe, productive, and welcoming environment for everybody.</p>
-              </div>
-            </div>
-          </div>
-          <div aria-labelledby="link-tab-2" class="tab-pane" id="tab-2" role="tabpanel">
-            <div class="row">
-              <div class="col-lg-9 details order-2 order-lg-1">
-                <p>The workshop commits itself to providing a workshop experience for all participants that is free from harassment, bullying, discrimination, intimidation, personal attacks, unnecessary disruption of talks or other events, retaliation, and behavior that interferes with another’s full participation or may create an inappropriate or toxic environment. This includes offensive comments related to gender, gender identity and expression, age, sexual orientation, medical condition, disability, physical appearance, race, ethnicity, religion (or lack thereof), or any other personal characteristics.</p>
-              </div>
-            </div>
-          </div>
-          <div aria-labelledby="link-tab-3" class="tab-pane" id="tab-3" role="tabpanel">
-            <div class="row">
-              <div class="col-lg-9 details order-2 order-lg-1">
-                <p>Participants asked by any member of the community to stop any such behavior are expected to comply immediately. If a participant engages in such behavior, the organizers, after careful review where all parties involved will have an opportunity to present their side, may take any action they deem appropriate, including: a formal or informal warning to the offender, expulsion from the workshop, barring from participation in future workshops, or reporting the incident to the offender’s local institution. A response of “just joking” will not be accepted; behavior can be harassing without an intent to offend. If action is taken, an appeals process will be made available.</p>
-              </div>
-            </div>
-          </div>
-          <div aria-labelledby="link-tab-4" class="tab-pane" id="tab-4" role="tabpanel">
-            <div class="row">
-              <div class="col-lg-9 details order-2 order-lg-1">
-                <p>If you have concerns related to your inclusion at the workshop, or observe someone else’s difficulties, or have any other concerns related to inclusion, please contact the workshop organizers by email at <a href="mailto:learning.theory.alliance@gmail.com">learning.theory.alliance@gmail.com</a>. Reports made during the workshop will be responded to in less than 24 hours; those at other times, in less than two weeks. We are prepared and eager to help participants feel safe for the duration of the workshop. Threats or acts of retaliation against individuals who report inappropriate conduct pursuant to this Policy or provide information in connection with a report by another individual will not be tolerated. If you believe that you have been retaliated against for such action, you may use the above procedures to report the pertinent facts. We gratefully accept feedback from the community on policy and actions; please contact us at <a href="mailto:learning.theory.alliance@gmail.com">learning.theory.alliance@gmail.com</a>.</p>
-              </div>
-            </div>
-          </div>
+      <div class="tab-content">
+        <div id="tab-1" role="tabpanel" aria-labelledby="link-tab-1" class="tab-pane active">
+          <p>All participants—attendees, organizers, speakers, and volunteers at our workshop—are required to act in accordance with this code of conduct during the event, on recordings made to be presented as part of the event, and on official communication channels, including social media. Organisers will enforce this code, and we expect cooperation from all participants to help ensure a safe, productive, and welcoming environment for everybody.</p>
+        </div>
+        <div id="tab-2" role="tabpanel" aria-labelledby="link-tab-2" class="tab-pane">
+          <p>The workshop commits itself to providing a workshop experience for all participants that is free from harassment, bullying, discrimination, intimidation, personal attacks, unnecessary disruption of talks or other events, retaliation, and behavior that interferes with another’s full participation or may create an inappropriate or toxic environment. This includes offensive comments related to gender, gender identity and expression, age, sexual orientation, medical condition, disability, physical appearance, race, ethnicity, religion (or lack thereof), or any other personal characteristics.</p>
+        </div>
+        <div id="tab-3" role="tabpanel" aria-labelledby="link-tab-3" class="tab-pane">
+          <p>Participants asked by any member of the community to stop any such behavior are expected to comply immediately. If a participant engages in such behavior, the organizers, after careful review where all parties involved will have an opportunity to present their side, may take any action they deem appropriate, including: a formal or informal warning to the offender, expulsion from the workshop, barring from participation in future workshops, or reporting the incident to the offender’s local institution. A response of “just joking” will not be accepted; behavior can be harassing without an intent to offend. If action is taken, an appeals process will be made available.</p>
+        </div>
+        <div id="tab-4" role="tabpanel" aria-labelledby="link-tab-4" class="tab-pane">
+          <p>If you have concerns related to your inclusion at the workshop, or observe someone else’s difficulties, or have any other concerns related to inclusion, please contact the workshop organizers by email at <a href="mailto:learning.theory.alliance@gmail.com">learning.theory.alliance@gmail.com</a>. Reports made during the workshop will be responded to in less than 24 hours; those at other times, in less than two weeks. We are prepared and eager to help participants feel safe for the duration of the workshop. Threats or acts of retaliation against individuals who report inappropriate conduct pursuant to this Policy or provide information in connection with a report by another individual will not be tolerated. If you believe that you have been retaliated against for such action, you may use the above procedures to report the pertinent facts. We gratefully accept feedback from the community on policy and actions; please contact us at <a href="mailto:learning.theory.alliance@gmail.com">learning.theory.alliance@gmail.com</a>.</p>
         </div>
       </div>
     </div>

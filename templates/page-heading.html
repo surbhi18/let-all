@@ -1,0 +1,15 @@
+{% macro heading(title, links=(), intro='') -%}
+<div class="breadcrumbs">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+    {% if links %}
+    <div class="page-links">
+      {% for label, url in links %}
+      <a href="{{ url }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{%- endmacro %}
