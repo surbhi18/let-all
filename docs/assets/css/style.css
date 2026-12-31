@@ -679,7 +679,10 @@ section {
 /* Workshops open with the speakers and close with organizer credits. */
 #speakers { padding-block: 0 }
 #speakers h2 { border-top: 1px solid var(--color-border); padding-top: 1.6rem }
-#speakers .roster { gap: 1rem 1.5rem; padding-bottom: 1.65rem; border-bottom: 1px solid var(--color-border) }
+#speakers .roster { gap: 1rem 1.5rem }
+#speakers > :last-child { padding-bottom: 1.65rem; border-bottom: 1px solid var(--color-border) }
+#speakers .mentor-list { margin-top: 1.4rem; text-wrap: pretty }
+.mentor-list strong { color: var(--color-primary); margin-right: .45rem; font-weight: 650 }
 #speakers .member { gap: .8rem; font-size: 1rem }
 #speakers img { width: 56px; height: 56px }
 .event-people h3 {
@@ -699,7 +702,7 @@ section {
   .event-people .member, #speakers .member { flex-direction: column; gap: .45rem; font-size: .96rem; text-align: center }
   .event-people h2 { margin-bottom: .95rem }
   #speakers h2 { padding-top: 1.35rem }
-  #speakers .roster { padding-bottom: 1.35rem }
+  #speakers > :last-child { padding-bottom: 1.35rem }
   .breadcrumbs .event-return { font-size: .9rem; column-gap: .7rem }
 }
 
@@ -807,7 +810,6 @@ section {
   text-decoration: underline;
 }
 
-#schedule .session-mentors strong { display: block; color: var(--color-heading); font-weight: 650 }
 #schedule .schedule-item p {
   font-style: normal;
   color: var(--color-text);

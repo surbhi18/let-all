@@ -18,8 +18,14 @@
   "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
   "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
 } %}
-{% set workshop_mentors = "Maryam Aliakbarpour, Misha Belkin, Kiante Brantley, Gavin Brown, Clément Canonne, Alex Damian, Margalit Glasgow, Mahdi Haghifam, Sham Kakade, Sai Praneeth Karimireddy, Weihao Kong, Jerry Li, Ankit Pensia, Nived Rajaraman, Andrej Risteski, Han Shao, Jingfeng Wu." %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link, mentors with context %}
+{% set workshop_mentors = [
+  "Maryam Aliakbarpour", "Misha Belkin", "Kiante Brantley", "Gavin Brown",
+  "Clément Canonne", "Alex Damian", "Margalit Glasgow", "Mahdi Haghifam",
+  "Sham Kakade", "Sai Praneeth Karimireddy", "Weihao Kong", "Jerry Li",
+  "Ankit Pensia", "Nived Rajaraman", "Andrej Risteski", "Han Shao",
+  "Jingfeng Wu"
+] %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -42,7 +48,7 @@
     </div>
   </div>
 </section>
-{{ event_people("Speakers", "speakers", speakers) }}
+{{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -111,11 +117,10 @@
             <h4>Break. </h4>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-1">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>November 20, 2025, 12:45-13:45 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            {{ mentors(workshop_mentors, combined=true) }}
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
         </div>
@@ -171,11 +176,10 @@
             <h4>Break. </h4>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-2">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>November 21, 2025, 00:00-01:00 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            {{ mentors(workshop_mentors, combined=true) }}
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
         </div>

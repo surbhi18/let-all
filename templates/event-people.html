@@ -1,5 +1,5 @@
 {# Archive entries keep the name, website and portrait from the event. #}
-{% macro event_people(title, anchor, roster, volunteers=none) -%}
+{% macro event_people(title, anchor, roster, mentors=none, volunteers=none) -%}
 <section class="committee event-people container" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
   <h2 id="{{ anchor }}-heading">{{ title }}</h2>
   <ul class="roster">
@@ -12,16 +12,14 @@
     </li>
     {% endfor %}
   </ul>
+  {% if mentors %}
+  <p class="mentor-list"><strong>Mentors</strong> {{ mentors|unique|sort|join(", ") }}</p>
+  {% endif %}
   {% if volunteers %}
   <h3>Volunteers</h3>
   <p>{{ volunteers }}</p>
   {% endif %}
 </section>
-{%- endmacro %}
-
-{# A combined list credits the whole workshop without implying a session assignment. #}
-{% macro mentors(names, combined=false) -%}
-<p class="session-mentors"><strong>{{ "Mentors across both sessions" if combined else "Mentors" }}</strong>{{ names }}</p>
 {%- endmacro %}
 
 {# The schedule and the overview use the same names, links and image files. #}

@@ -17,7 +17,19 @@
   "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
   "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link, mentors with context %}
+{% set session_1_mentors = [
+  "Chara Podimata", "Chen-Yu Wei", "Ciara Pike-Burke", "Dylan Foster",
+  "Elisabetta Cornacchia", "Gaurav Mahajan", "Gautam Kamath", "Gergely Neu",
+  "Jason Gaitonde", "Manolis Zampetakis", "Max Simchowitz", "Neha Gupta",
+  "Pritish Kamath", "Raaz Dwivedi", "Tijana Zrnic", "Vaishnavh Nagarajan",
+  "Xinyi Chen", "Yeshwanth Cherapanamjeri"
+] %}
+{% set session_2_mentors = [
+  "Adam Block", "Ajil Jalal", "Alankrita Bhatt", "Audra McMillan",
+  "Gautam Goel", "Karthik Sridharan", "Margalit Glasgow", "Meena Jagadeesan",
+  "Nikita Zhivotovsky", "Omar Montasser", "Princewill Okoroafor", "Sarah Cen"
+] %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -37,7 +49,7 @@
     </div>
   </div>
 </section>
-{{ event_people("Speakers", "speakers", speakers) }}
+{{ event_people("Speakers", "speakers", speakers, mentors=session_1_mentors + session_2_mentors) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -152,12 +164,11 @@
             </details>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-1">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 12:50 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
             <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
-            {{ mentors("Chara Podimata, Chen-Yu Wei, Ciara Pike-Burke, Dylan Foster, Elisabetta Cornacchia, Gaurav Mahajan, Gautam Kamath, Gergely Neu, Jason Gaitonde, Manolis Zampetakis, Max Simchowitz, Neha Gupta, Pritish Kamath, Raaz Dwivedi, Tijana Zrnic, Vaishnavh Nagarajan, Xinyi Chen, Yeshwanth Cherapanamjeri.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -243,12 +254,11 @@
             </details>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-2">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2023, 23:20 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
             <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
-            {{ mentors("Adam Block, Ajil Jalal, Alankrita Bhatt, Audra McMillan, Gautam Goel, Karthik Sridharan, Margalit Glasgow, Meena Jagadeesan, Nikita Zhivotovsky, Omar Montasser, Princewill Okoroafor, Sarah Cen.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>

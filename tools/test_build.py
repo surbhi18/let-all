@@ -250,25 +250,20 @@ class EventTest(unittest.TestCase):
                 self.assertEqual(set(profiles), scheduled)
 
     def test_workshop_mentors(self):
-        # Some archives identify the workshop mentors but do not split them by session.
-        for workshop, counts in (("fall22", (13, 14)), ("fall23", (18, 12)), ("fall26", (8, 8)),
-                                 ("spring24", (10, 10)), ("fall25", (17, 17))):
+        for workshop, count in (("fall22", 27), ("fall23", 30), ("fall26", 16),
+                                ("spring24", 10), ("fall25", 17)):
             with self.subTest(workshop=workshop):
                 page = BeautifulSoup((build.SITE / (workshop + ".html")).read_text(), "html.parser")
-                combined = workshop in ("spring24", "fall25")
-                rosters = []
-                for i, count in enumerate(counts, 1):
-                    item = page.select_one(f"#schedule #day-{i} .schedule-item#mentors-{i}")
-                    self.assertIn("Mentor", item.h4.get_text())
-                    names = item.select_one(".session-mentors")
-                    self.assertEqual(names.strong.text, "Mentors across both sessions" if combined else "Mentors")
-                    names.strong.decompose()
-                    rosters.append(names.get_text(strip=True).split(", "))
-                    self.assertEqual(len(rosters[-1]), count)
-                self.assertEqual(rosters[0] == rosters[1], combined)
+                self.assertEqual(len(page.select(".mentor-list")), 1)
+                line = page.select_one("#speakers .roster + p.mentor-list")
+                self.assertEqual(line.strong.text, "Mentors")
+                names = line.get_text(strip=True).removeprefix("Mentors").strip().split(", ")
+                self.assertEqual(len(names), count)
+                self.assertEqual(len(set(names)), count)
+                self.assertNotIn("Mentors:", page.select_one("#schedule").get_text())
                 if workshop == "fall26":
-                    self.assertIn("Surbhi Goel", rosters[0])
-                    self.assertIn("Omer Reingold", rosters[1])
+                    self.assertIn("Surbhi Goel", names)
+                    self.assertIn("Omer Reingold", names)
                 if workshop in ("fall23", "fall25"):
                     self.assertEqual(page.select_one("#trainers h3").text, "Volunteers")
                     self.assertTrue(page.select_one("#trainers h3 + p").get_text(strip=True))

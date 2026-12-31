@@ -20,7 +20,19 @@
   "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link, mentors with context %}
+{% set session_1_mentors = [
+  "Boaz Barak", "Hamsa Bastani", "Sarah Cen", "Lee Cohen",
+  "Kate Donahue", "Noah Golowich", "Sam Hopkins", "Gautam Kamath",
+  "Vaishnavh Nagarajan", "Sloan Nietert", "Ayush Sekhari", "Jess Sorrell",
+  "Cyril Zhang"
+] %}
+{% set session_2_mentors = [
+  "Clément Canonne", "Vaggos Chatziafratis", "Sitan Chen", "Simon Du",
+  "Kevin Jamieson", "Tengyu Ma", "Eric Mazumdar", "Chara Podimata",
+  "Shibani Santurkar", "Abhishek Shetty", "Dimitris Tsipras", "Colin White",
+  "Manolis Zampetakis", "Tijana Zrnic"
+] %}
+{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -40,7 +52,7 @@
     </div>
   </div>
 </section>
-{{ event_people("Speakers", "speakers", speakers) }}
+{{ event_people("Speakers", "speakers", speakers, mentors=session_1_mentors + session_2_mentors) }}
 <section class="section-with-bg" id="schedule">
   <div class="container">
     <div class="section-title">
@@ -119,11 +131,10 @@
             <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-1">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>October 26, 2022, 13:00 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            {{ mentors("Boaz Barak, Hamsa Bastani, Sarah Cen, Lee Cohen, Kate Donahue, Noah Golowich, Sam Hopkins, Gautam Kamath, Vaishnavh Nagarajan, Sloan Nietert, Ayush Sekhari, Jess Sorrell, and Cyril Zhang") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
@@ -200,11 +211,10 @@
             <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
           </div>
         </div>
-        <div class="row schedule-item" id="mentors-2">
+        <div class="row schedule-item">
           <div class="col-md-2"><time>October 27, 2022, 23:30 ET</time></div>
           <div class="col-md-10">
             <h4>Mentoring Tables. </h4>
-            {{ mentors("Clément Canonne, Vaggos Chatziafratis, Sitan Chen, Simon Du, Kevin Jamieson, Tengyu Ma, Eric Mazumdar, Chara Podimata, Shibani Santurkar, Abhishek Shetty, Dimitris Tsipras, Colin White, Manolis Zampetakis, and Tijana Zrnic.") }}
             <p> Venue: Lounge (gather.town) </p>
             <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
           </div>
