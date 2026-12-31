@@ -12,15 +12,15 @@
   <meta name="description" content="{{ description }}">
   {% endif %}
   <link rel="icon" href="{{ base }}assets/img/logo.png">
-  <link rel="stylesheet" href="{{ base }}assets/css/layout.css">
-  <link rel="stylesheet" href="{{ base }}assets/css/style.css">
+  <link rel="stylesheet" href="{{ base }}{{ assets['layout.css'] }}">
+  <link rel="stylesheet" href="{{ base }}{{ assets['style.css'] }}">
   {% if section == 'Blog' %}
-  <link rel="stylesheet" href="{{ base }}assets/css/blog.css">
+  <link rel="stylesheet" href="{{ base }}{{ assets['blog.css'] }}">
   {% elif section == 'Events' %}
-  <link rel="stylesheet" href="{{ base }}assets/css/events.css">
-  <script defer src="{{ base }}assets/js/events.js"></script>
+  <link rel="stylesheet" href="{{ base }}{{ assets['events.css'] }}">
+  <script defer src="{{ base }}{{ assets['events.js'] }}"></script>
   {% endif %}
-  <script defer src="{{ base }}assets/js/main.js"></script>
+  <script defer src="{{ base }}{{ assets['main.js'] }}"></script>
   {% if math %}
   {% include 'math.html' %}
   {% endif %}

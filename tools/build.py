@@ -1,5 +1,6 @@
 """Render a static preview or the full archive. No server is needed to view docs/."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -73,6 +74,16 @@ def read_events():
     return sorted(events, key=lambda item: item["start"], reverse=True)
 
 
+def asset_urls(site):
+    """Give returning visitors a new URL only when a stylesheet or script changes."""
+    urls = {}
+    for pattern in ("assets/css/*.css", "assets/js/*.js"):
+        for path in site.glob(pattern):
+            version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+            urls[path.name] = f"{path.relative_to(site).as_posix()}?v={version}"
+    return urls
+
+
 def build(require_complete=False, production=False):
     posts = list(read_posts())
     missing = [p for p in posts if p["body"] is None]
@@ -81,7 +92,7 @@ def build(require_complete=False, production=False):
     events = read_events()
     today = date.today().isoformat()
     events_by_url = {event["url"]: event for event in events}
-    env.globals.update(events=events, today=today,
+    env.globals.update(events=events, today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
                        upcoming=[event for event in reversed(events) if event["start"] >= today],
                        featured_post=posts[0] if posts else None,

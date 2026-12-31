@@ -65,6 +65,22 @@ class BlogTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
+    def test_asset_urls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            css = site / 'assets/css/style.css'
+            js = site / 'assets/js/main.js'
+            for path in (css, js):
+                path.parent.mkdir(parents=True)
+                path.touch()
+            original = build.asset_urls(site)
+            self.assertEqual(original, build.asset_urls(site))
+            css.write_text('body { color: black }')
+            updated = build.asset_urls(site)
+            self.assertTrue(updated['style.css'].startswith('assets/css/style.css?v='))
+            self.assertNotEqual(original['style.css'], updated['style.css'])
+            self.assertEqual(original['main.js'], updated['main.js'])
+
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
         signup = home.find("a", string="Join the mailing list")
