@@ -196,7 +196,7 @@ html { scroll-padding-top: 92px }
   #hero img { margin-top:.6rem; margin-bottom:-6.5vw }
   .home-events { font-size:clamp(.875rem,3.7vw,1rem); padding-inline:1em }
   .ways { grid-template-columns:1fr; gap:1.8rem }
-  .ways img { max-width:420px; justify-self:center }
+  .ways img { order:1; max-width:420px; justify-self:center }
   .home-event { grid-template-columns:1fr auto; gap:.4rem .55rem }
   .home-event h3, .home-event time + span { grid-area:2 / 1 }
   .home-event span:nth-child(3) { grid-area:1 / 2; text-align:right }
