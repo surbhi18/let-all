@@ -4,7 +4,8 @@ import hashlib
 import json
 import re
 import subprocess
-from datetime import date
+import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -15,6 +16,27 @@ TEMPLATES = ROOT / "templates"
 BLOG = "https://www.let-all.com/blog/"
 env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True,
                   undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+
+
+SURNAME_OVERRIDES = {"Luís Espírito Santo": "Espírito Santo"}
+
+
+def surname_key(name):
+    """Sort without changing the spelling or accents of the displayed name."""
+    surname = SURNAME_OVERRIDES.get(name, name.rsplit(" ", 1)[-1])
+    return "".join(c for c in unicodedata.normalize("NFD", (surname + " " + name).casefold())
+                   if not unicodedata.combining(c))
+
+
+env.filters["by_surname"] = lambda names: sorted(names, key=surname_key)
+
+
+def schedule_date(start, day):
+    """Session numbers and calendar days differ for workshops running past midnight."""
+    return date.fromisoformat(start) + timedelta(days=day - 1)
+
+
+env.filters["schedule_date"] = schedule_date
 
 
 def read_posts():
@@ -93,16 +115,19 @@ def build(require_complete=False, production=False):
     today = date.today().isoformat()
     events_by_url = {event["url"]: event for event in events}
     people = json.loads((TEMPLATES / "people.json").read_text())
+    affiliations = json.loads((TEMPLATES / "event-affiliations.json").read_text())
     mentor_links = json.loads((TEMPLATES / "mentor-links.json").read_text())
     mentor_links.update({name: entry["profile"] for name, entry in people.items()})
     env.globals.update(events=events, people=people, mentor_links=mentor_links,
+                       events_by_url=events_by_url, event_affiliations=affiliations,
                        today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
                        upcoming=[event for event in reversed(events) if event["start"] >= today],
                        featured_post=posts[0] if posts else None,
                        math=False, preview=not production, section="", description="")
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
-        render(source.name, "pages/" + source.name, event=events_by_url.get(source.name))
+        render(source.name, "pages/" + source.name, event=events_by_url.get(source.name),
+               affiliations=affiliations.get(source.name, {}))
     # Keep legacy mission links and support both forms of top-level URLs.
     render("about/index.html", "pages/about.html")
     render("community/index.html", "pages/community.html")

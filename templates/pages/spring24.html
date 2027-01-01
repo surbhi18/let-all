@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set title = "Spring 2024 Mentorship Workshop" %}
+{% set title = event.title %}
 {% set description = "Spring 2024 Mentorship Workshop organized by Learning Theory Alliance offering mentorship and community building opportunities for learning theory researchers." %}
 {% set speakers = {
   "Shuchi Chawla": ("https://www.cs.utexas.edu/~shuchi/", "assets/img/speakers/shuchi.webp"),
@@ -25,13 +25,14 @@
   "Aditi Raghunathan", "Fanny Yang"
 ] %}
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>Spring 2024 Mentorship Workshop</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>In Spring 2024, we will organize a mentorship workshop centered on the
-      day-to-day life of an ML/theory researcher for Undergraduate, Masters, PhD students, and Postdocs interested in Learning Theory and adjacent fields. </p>
+    <p>Our spring 2024 mentorship workshop focused on the day-to-day life of a machine learning theory researcher.
+      The workshop was open to undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
@@ -39,19 +40,16 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>
-          The event will take place virtually (on gather.town) on June 4-5, 2024.
+          The event took place virtually on gather.town on June 4–5, 2024.
         </p>
       </div>
     </div>
   </div>
 </section>
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Mentorship Workshop</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
@@ -63,50 +61,49 @@
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 09:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Welcome Remarks.
-            </h4>
+          {{ slot("09:15") }}
+          <div class="schedule-body">
+            <h4>Welcome Remarks</h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 09:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Steven Wu") }}
             <h4>How-to Talk 1: Collaboration. <span>{{ speaker_link("Steven Wu") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>Examples topics include what a healthy collaboration looks like and
+            <p>Topics included what a healthy collaboration looks like and
               best practices for being a good collaborator.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 10:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("10:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 10:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("10:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Ankur Moitra") }}
             <h4>How-to Talk 2: Solving Theoretical Research Problems. <span>{{ speaker_link("Ankur Moitra") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>Example topics include formulating research questions and theory problems,
+            <p>Topics included formulating research questions and theory problems,
               breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 11:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("11:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 12:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("12:00") }}
+          <div class="schedule-body">
             {{ speaker_photo("Shuchi Chawla") }}
             {{ speaker_photo("Varun Kanade") }}
             {{ speaker_photo("Devi Parikh") }}
@@ -114,21 +111,21 @@
               {{ speaker_link("Varun Kanade") }},
               {{ speaker_link("Devi Parikh") }}</span></h4>
             <p> Venue: Seminar room (gather.town) </p>
-            <p> Example topics will include time management as a PhD student
+            <p>Topics included time management as a PhD student
               and time management when transitioning out of the PhD.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 13:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("13:00") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 14:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("14:00") }}
+          <div class="schedule-body">
             <h4>Social Hour. </h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
@@ -136,33 +133,32 @@
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 19:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Welcome Remarks.
-            </h4>
+          {{ slot("19:15") }}
+          <div class="schedule-body">
+            <h4>Welcome Remarks</h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 19:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("19:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Po-Ling Loh") }}
             <h4>How-to Talk 1: Collaboration. <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>Examples topics include what a healthy collaboration looks like and
+            <p>Topics included what a healthy collaboration looks like and
               best practices for being a good collaborator.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 20:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("20:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 20:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Zhiyi Huang") }}
             {{ speaker_photo("Audra McMillan") }}
             {{ speaker_photo("Aaditya Ramdas") }}
@@ -171,39 +167,39 @@
               {{ speaker_link("Audra McMillan") }},
               {{ speaker_link("Aaditya Ramdas") }}</span></h4>
             <p> Venue: Seminar room (gather.town) </p>
-            <p> Example topics will include time management as a PhD student
+            <p>Topics included time management as a PhD student
               and time management when transitioning out of the PhD.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 21:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("21:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 22:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("22:00") }}
+          <div class="schedule-body">
             {{ speaker_photo("Adam Groce") }}
             <h4>How-to Talk 2: Solving Theoretical Research Problems.
               <span>{{ speaker_link("Adam Groce") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>Example topics include formulating research questions and theory problems,
+            <p>Topics included formulating research questions and theory problems,
               breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 4, 2024, 23:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("23:00") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>June 5, 2024, 00:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("00:00", day=2) }}
+          <div class="schedule-body">
             <h4>Social Hour. </h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>

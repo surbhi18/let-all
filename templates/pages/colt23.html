@@ -1,59 +1,56 @@
 {% extends "base.html" %}
-{% set title = "COLT 2023 Mentorship Panel" %}
+{% set title = event.title %}
 {% set description = "COLT 2023 Mentorship Panel organized by Learning Theory Alliance providing mentorship opportunities for the computational learning theory community." %}
-{% from "event-people.html" import event_people with context %}
+{% from "event-people.html" import event_people, event_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>COLT 2023 Mentorship Panel</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>In partnership with COLT 2023, we are organizing an in-person panel for senior Undergraduate students, PhD students, Postdocs, and Junior Faculty on July 12, 2023. </p>
+    <p>In partnership with COLT 2023, we organized an in-person panel for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <p> The event will take place <b>in-person</b> between 12:45-2:00pm IST (Indian standard time) on Wednesday, July 12, 2023, the first-day of the <a href="http://learningtheory.org/colt2023/">COLT 2023</a> conference. </p>
-        <p>The topic of the panel is "Growing your Research Sphere" and the focus will be on finding new research connections across disciplines and geographical borders.</p>
+        <p>The panel ran from 12:45 to 2 pm IST (India Standard Time) on Wednesday, July 12, 2023, the first day of <a href="http://learningtheory.org/colt2023/">COLT 2023</a>.</p>
+        <p>The panel, “Growing your Research Sphere,” focused on building research connections across disciplines and borders.</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Panel</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
-        <div class="col-lg-12 tab-pane fade show active">
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>July 12, 2023, 12:45 IST</time></div>
-            <div class="col-md-10">
-              <div class="speaker">
-                <img alt="Nicolò Cesa-Bianchi " decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nicolo.jpg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Vidya Muthukumar" decoding="async" loading="lazy" src="{{ base }}assets/img/alt22/vidya.jpeg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Asu Ozdaglar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/asu.jpg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Kunal Talwar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kunal.webp"/>
-              </div>
-              <br/>
-              <h4>Panel: Growing your Research Sphere. <span> <a href="https://cesa-bianchi.di.unimi.it/">Nicolò Cesa-Bianchi</a>, <a href="https://ece.gatech.edu/directory/vidya-k-muthukumar">Vidya Muthukumar</a>, <a href="https://www.eecs.mit.edu/people/asu-ozdaglar/">Asu Ozdaglar</a>, <a href="https://simons.berkeley.edu/people/kunal-talwar">Kunal Talwar</a></span></h4>
-              <p> Moderator: <a href="https://lydiazakynthinou.com/">Lydia Zakynthinou</a></p>
-              <p> Venue: Lalit Bangalore, India </p>
+        <div class="row schedule-item">
+          {{ slot("12:45", zone="IST") }}
+          <div class="schedule-body">
+            <div class="speaker">
+              <img alt="Nicolò Cesa-Bianchi" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nicolo.jpg"/>
             </div>
+            <div class="speaker">
+              <img alt="Vidya Muthukumar" decoding="async" loading="lazy" src="{{ base }}assets/img/alt22/vidya.jpeg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Asu Ozdaglar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/asu.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Kunal Talwar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kunal.webp"/>
+            </div>
+            <br/>
+            <h4>Panel: Growing your Research Sphere. <span> {{ event_link("Nicolò Cesa-Bianchi", "https://cesa-bianchi.di.unimi.it/") }}, {{ event_link("Vidya Muthukumar", "https://ece.gatech.edu/directory/vidya-k-muthukumar") }}, {{ event_link("Asu Ozdaglar", "https://www.eecs.mit.edu/people/asu-ozdaglar/") }}, {{ event_link("Kunal Talwar", "https://simons.berkeley.edu/people/kunal-talwar") }}</span></h4>
+            <p> Moderator: {{ event_link("Lydia Zakynthinou", "https://lydiazakynthinou.com/") }}</p>
+            <p> Venue: Lalit Bangalore, India </p>
           </div>
         </div>
       </div>
     </div>
-  </div></section>
+  </div>
+</section>
 {{ event_people("Organizers", "trainers", {
   "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
   "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set title = "ALT 2021 Mentorship Workshop" %}
+{% set title = event.title %}
 {% set description = "ALT 2021 Mentorship Workshop organized in partnership with ALT 2021. One-day virtual mentorship workshop with events for undergraduate, masters, PhD students and postdocs." %}
 {% set speakers = {
   "Jacob Abernethy": ("https://www.cc.gatech.edu/~jabernethy9/", "assets/img/speakers/jake.webp"),
@@ -21,13 +21,14 @@
   "Vatsal Sharan": ("https://web.stanford.edu/~vsharan/", "assets/img/speakers/vatsal.jpg"),
   "Mary Wootters": ("https://sites.google.com/site/marywootters/", "assets/img/speakers/mary.jpg")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>ALT 2021 Mentorship Workshop</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>In partnership with ALT 2021, we are organizing a 1-day mentorship workshop with events for Undergraduate, Masters and PhD students as well as Postdocs. </p>
+    <p>In partnership with ALT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
@@ -35,19 +36,16 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>
-          The event took place virtually (on gather.town) on March 4-5 2021, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2021/">ALT 2021</a> conference.
+          The event took place virtually (on gather.town) on March 4–5, 2021, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2021/">ALT 2021</a> conference.
         </p>
       </div>
     </div>
   </div>
 </section>
 {{ event_people("Speakers", "speakers", speakers) }}
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Mentorship Workshop</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
@@ -59,91 +57,91 @@
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 09:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:15") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/surbhi.webp"/>
             </div>
-            <h4>Welcome Remarks. <span><a href="https://www.surbhigoel.com/"><b>Surbhi Goel</b></a></span></h4>
+            <h4>Welcome Remarks. <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 09:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Jacob Abernethy") }}
             {{ speaker_photo("Pravesh Kothari") }}
             <h4>How-to Talks. <span>{{ speaker_link("Jacob Abernethy") }}, {{ speaker_link("Pravesh Kothari") }}</span></h4>
             <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Pravesh.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jake.pdf">Part2</a>]</p>
             <p> Session chair: <a href="https://cyrilzhang.com/">Cyril Zhang</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>The talk will have two parts. The first part will cover general advice about giving talks, structuring papers, and writing reviews. The second part will discuss how to get the most out of a conference---and ALT in particular---covering topics such as networking and attending poster sessions.</p>
+            <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 11:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("11:15") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 11:45 ET</time> (Parallel Session)</div>
-          <div class="col-md-10">
+          {{ slot("11:45", parallel=true) }}
+          <div class="schedule-body">
             {{ speaker_photo("Kamalika Chaudhuri") }}
             {{ speaker_photo("Marco Carmosino") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Kamalika Chaudhuri") }}, Presenter: {{ speaker_link("Marco Carmosino") }}</span></h4>
             <p> Session chair: <a href="https://cecilialeiqi.github.io/">Qi Lei</a></p>
             <p> Venue: Room A (gather.town) </p>
             <p> Title: Efficient, Noise-Tolerant, and Private Learning via Boosting</p>
-            <br/><p>This session will begin with a 15-20 minutes talk by the presenter. The presenter and the discussant will then “dissect” the talk: the presenter will describe their process when making the talk and the discussant will identify aspects of the talk that went well and those that could be improved. This session should be as instructive and beneficial for the participants in the audience as it is for the presenter since the audience will learn about what goes into making a great talk.</p>
+            <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 11:45 ET</time> (Parallel Session)</div>
-          <div class="col-md-10">
+          {{ slot("11:45", parallel=true) }}
+          <div class="schedule-body">
             {{ speaker_photo("Robert Kleinberg") }}
             {{ speaker_photo("Emily Diana") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Robert Kleinberg") }}, Presenter: {{ speaker_link("Emily Diana") }}</span></h4>
             <p> Session chair: <a href="https://ericbalkanski.com/">Eric Balkanski</a></p>
             <p> Venue: Room B (gather.town) </p>
             <p> Title: Minimax and Lexicographically Fair Learning: Algorithms, Experiments, and Generalization</p>
-            <br/><p>This session will begin with a 15-20 minutes talk by the presenter. The presenter and the discussant will then “dissect” the talk: the presenter will describe their process when making the talk and the discussant will identify aspects of the talk that went well and those that could be improved. This session should be as instructive and beneficial for the participants in the audience as it is for the presenter since the audience will learn about what goes into making a great talk.</p>
+            <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 12:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("12:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 13:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("13:00") }}
+          <div class="schedule-body">
             {{ speaker_photo("Lester Mackey") }}
             <h4> Ask Me Anything. <span>{{ speaker_link("Lester Mackey") }}</span></h4>
-            <p> Moderator: <a href="https://web.stanford.edu/~aramdas/">Aaditya Ramdas</a></p>
+            <p> Moderator: {{ event_link("Aaditya Ramdas", "https://web.stanford.edu/~aramdas/") }}</p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
+            <p>Participants were invited to “ask anything” of a senior member of the learning theory community. Suggested topics included choosing research directions, working across disciplines, experiencing success and failure in research, and fostering inclusion and diversity.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 13:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("13:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 14:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("14:15") }}
+          <div class="schedule-body">
             {{ speaker_photo("Po-Ling Loh") }}
             <h4>General Research Talk. <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
             <p> Session chair: <a href="http://people.csail.mit.edu/nishanthd/">Nishanth Dikkala</a></p>
@@ -153,8 +151,8 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 15:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("15:00") }}
+          <div class="schedule-body">
             {{ speaker_photo("Vatsal Sharan") }}
             <h4>General Research Talk. <span>{{ speaker_link("Vatsal Sharan") }}</span></h4>
             <p> Session chair: <a href="http://people.csail.mit.edu/nishanthd/">Nishanth Dikkala</a></p>
@@ -164,101 +162,101 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 15:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("15:45") }}
+          <div class="schedule-body">
             <h4>Social Event </h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 20:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:15") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
             </div>
-            <h4>Welcome Remarks. <span><a href="https://people.eecs.berkeley.edu/~nika/"><b>Nika Haghtalab</b></a></span></h4>
+            <h4>Welcome Remarks. <span>{{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 20:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Rafael Frongillo") }}
             {{ speaker_photo("Jamie Morgenstern") }}
             <h4>How-to Talks. <span>{{ speaker_link("Rafael Frongillo") }}, {{ speaker_link("Jamie Morgenstern") }}</span></h4>
             <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Raf.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jamie.pdf">Part2</a>]</p>
             <p> Session chair: <a href="https://www.bowaggoner.com/">Bo Waggoner</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>The talk will have two parts. The first part will cover general advice about giving talks, structuring papers, and writing reviews. The second part will discuss how to get the most out of a conference---and ALT in particular---covering topics such as networking and attending poster sessions.</p>
+            <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 22:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("22:15") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 22:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("22:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Shafi Goldwasser") }}
             <h4> Ask Me Anything. <span>{{ speaker_link("Shafi Goldwasser") }}</span></h4>
-            <p> Moderator: <a href="https://people.eecs.berkeley.edu/~nika/">Nika Haghtalab</a></p>
+            <p> Moderator: {{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
+            <p>Participants were invited to “ask anything” of a senior member of the learning theory community. Suggested topics included choosing research directions, working across disciplines, experiencing success and failure in research, and fostering inclusion and diversity.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 4, 2021, 23:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("23:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 00:00 ET</time> (Parallel session)</div>
-          <div class="col-md-10">
+          {{ slot("00:00", day=2, parallel=true) }}
+          <div class="schedule-body">
             {{ speaker_photo("Praneeth Netrapalli") }}
             {{ speaker_photo("Mingda Qiao") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Praneeth Netrapalli") }}, Presenter: {{ speaker_link("Mingda Qiao") }}</span></h4>
             <p> Session chair: <a href="https://pasin30055.github.io/">Pasin Manurangsi</a></p>
             <p> Venue: Room A (gather.town) </p>
             <p> Title: Stronger Calibration Lower Bounds via Sidestepping</p>
-            <p>This session will begin with a 15-20 minutes talk by the presenter. The presenter and the discussant will then “dissect” the talk: the presenter will describe their process when making the talk and the discussant will identify aspects of the talk that went well and those that could be improved. This session should be as instructive and beneficial for the participants in the audience as it is for the presenter since the audience will learn about what goes into making a great talk.</p>
+            <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 00:00 ET</time> (Parallel session)</div>
-          <div class="col-md-10">
+          {{ slot("00:00", day=2, parallel=true) }}
+          <div class="schedule-body">
             {{ speaker_photo("Mary Wootters") }}
             {{ speaker_photo("Ainesh Bakshi") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Mary Wootters") }}, Presenter: {{ speaker_link("Ainesh Bakshi") }}</span></h4>
             <p> Session chair: <a href="https://www.samuelbhopkins.com/">Sam Hopkins</a></p>
             <p> Venue: Room B (gather.town) </p>
             <p> Title: List-Decodable Subspace Recovery: Dimension Independent Error in Polynomial Time</p>
-            <p>This session will begin with a 15-20 minutes talk by the presenter. The presenter and the discussant will then “dissect” the talk: the presenter will describe their process when making the talk and the discussant will identify aspects of the talk that went well and those that could be improved. This session should be as instructive and beneficial for the participants in the audience as it is for the presenter since the audience will learn about what goes into making a great talk.</p>
+            <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 00:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("00:45", day=2) }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 01:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("01:15", day=2) }}
+          <div class="schedule-body">
             {{ speaker_photo("Nadav Cohen") }}
             <h4>General Research Talk. <span>{{ speaker_link("Nadav Cohen") }}</span></h4>
             <p> Session chair: <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
@@ -269,8 +267,8 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 02:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("02:00", day=2) }}
+          <div class="schedule-body">
             {{ speaker_photo("Zhiyi Huang") }}
             <h4>General Research Talk. <span>{{ speaker_link("Zhiyi Huang") }}</span></h4>
             <p> Session chair: <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
@@ -280,11 +278,11 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 5, 2021, 02:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("02:45", day=2) }}
+          <div class="schedule-body">
             <h4>Social Event </h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>

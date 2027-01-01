@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set title = "Fall 2025 Mentorship Workshop" %}
+{% set title = event.title %}
 {% set description = "Fall 2025 Mentorship Workshop: Harnessing AI for Research, Learning, and Communicating. Virtual workshop on November 20, 2025 for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
 {% set speakers = {
   "Andrea Lincoln": ("https://andrealincoln.github.io/", "assets/img/speakers/andrea_lincoln.webp"),
@@ -19,17 +19,18 @@
   "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
 } %}
 {% set workshop_mentors = [
-  "Maryam Aliakbarpour", "Misha Belkin", "Kiante Brantley", "Gavin Brown",
+  "Maryam Aliakbarpour", "Misha Belkin", "Kianté Brantley", "Gavin Brown",
   "Clément Canonne", "Alex Damian", "Margalit Glasgow", "Mahdi Haghifam",
   "Sham Kakade", "Sai Praneeth Karimireddy", "Weihao Kong", "Jerry Li",
   "Ankit Pensia", "Nived Rajaraman", "Andrej Risteski", "Han Shao",
   "Jingfeng Wu"
 ] %}
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>Fall 2025 Mentorship Workshop</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
     <p>The workshop's theme was "Harnessing AI for Research, Learning, and Communicating". The workshop welcomed researchers, students, postdocs, and faculty of all levels, across theoretical computer science, machine learning, and adjacent fields.</p>
   </div>
@@ -39,22 +40,19 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>
-          The event took place virtually on November 20 - 21, 2025.
+          The event took place virtually on November 20–21, 2025.
         </p>
-        <p>Each of the workshop's two sessions included: "How-to" talk on using AI tools in research and learning; hands-on activity to practice effective prompting and tool use; panel discussion on tips, tricks, and broader impact of AI in research; and mentoring tables.
+        <p>Both sessions included a talk on using AI tools in research and learning, a hands-on prompting exercise, a panel on the uses and broader impact of AI in research, and mentoring tables.
         </p>
-        <p>We offered participants access to advanced ChatGPT capabilities (courtesy of OpenAI), including enhanced reasoning models and research features, available through a dedicated conference workspace. The primary purpose of this workspace was for the planned hands-on activity to practice effective prompting and tool use.</p>
+        <p>OpenAI provided a conference workspace where participants could try ChatGPT’s reasoning models and research tools during the hands-on exercise.</p>
       </div>
     </div>
   </div>
 </section>
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Mentorship Workshop</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
@@ -66,29 +64,28 @@
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 09:00-09:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Welcome Remarks.
-            </h4>
+          {{ slot("09:00", "09:15") }}
+          <div class="schedule-body">
+            <h4>Welcome Remarks</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 09:15-10:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:15", "10:15") }}
+          <div class="schedule-body">
             {{ speaker_photo("Eric Wong") }}
             <h4>How-to: Using AI tools in research and learning.
               <span>{{ speaker_link("Eric Wong") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 10:15-10:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("10:15", "10:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 10:30-11:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("10:30", "11:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Aaron Roth") }}
             {{ speaker_photo("Kunal Talwar") }}
             {{ speaker_photo("Abhradeep Guha Thakurta") }}
@@ -99,70 +96,69 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 11:30-11:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("11:30", "11:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 11:45-12:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("11:45", "12:30") }}
+          <div class="schedule-body">
             <h4>Activity: Hands-on practice with effective prompting and tool use.
             </h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 12:30-12:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("12:30", "12:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 12:45-13:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          {{ slot("12:45", "13:45") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 20:15-20:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Welcome Remarks.
-            </h4>
+          {{ slot("20:15", "20:30") }}
+          <div class="schedule-body">
+            <h4>Welcome Remarks</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 20:30-21:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:30", "21:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Andrea Lincoln") }}
             <h4>How-to: Using AI tools in research and learning.
               <span>{{ speaker_link("Andrea Lincoln") }}</span></h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 21:30-21:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("21:30", "21:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 21:45-22:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("21:45", "22:30") }}
+          <div class="schedule-body">
             <h4>Activity: Hands-on practice with effective prompting and tool use.
             </h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 22:30-22:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("22:30", "22:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20, 2025, 22:45-23:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("22:45", "23:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Andrej Risteski") }}
             {{ speaker_photo("Vatsal Sharan") }}
             {{ speaker_photo("Nikita Zhivotovskiy") }}
@@ -171,16 +167,16 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 20-21, 2025, 23:45-00:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("23:45", "00:00") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>November 21, 2025, 00:00-01:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+          {{ slot("00:00", "01:00", day=2) }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
       </div>
@@ -188,5 +184,5 @@
   </div>
 </section>
 {{ event_people("Organizers", "trainers", organizers,
-    volunteers="Vitoria Guardieiro, Berkan Ottlik.") }}
+    volunteers=["Vitoria Guardieiro", "Berkan Ottlik"]) }}
 {% endblock %}

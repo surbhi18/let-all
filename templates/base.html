@@ -38,7 +38,9 @@
       <a href="{{ about_url }}#mission">Our mission</a>
       <a href="{{ base }}team.html">Meet the team</a>
       <a href="{{ base }}code.html">Code of conduct</a>
+      {% if current != "index.html" %}
       <a href="{{ about_url }}#mailing-list">Join the mailing list</a>
+      {% endif %}
       <a href="{{ about_url }}#contact">Contact</a>
     </div>
   </footer>

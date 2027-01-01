@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% set title = "COLT 2026 Community Event" %}
+{% set title = event.title %}
 {% set description = "COLT 2026 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
 {% set workshop_mentors = [
   "Shaddin Dughmi", "Nika Haghtalab", "Arya Mazumdar", "Ayush Sekhari",
   "Barna Saha", "Christophe Giraud", "Maryam Aliakbarpour", "Nikita Zhivotovskiy",
   "Vidya Muthukumar", "Emmanuel Esposito", "Jason Lee", "Jessica Sorrell"
 ] %}
-{% from "event-people.html" import event_people, mentor_names with context %}
+{% from "event-people.html" import event_people, event_link, mentor_section with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>COLT 2026 Community Event</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>We are organizing an in-person community event at COLT 2026 for senior Undergraduate students, PhD students, Postdocs, and Junior Faculty on Mon. June 29, 2026. </p>
+    <p>We organized an in-person mentoring event at COLT 2026 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
@@ -20,48 +21,44 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>We met in person from 14:30 to 17:00 PDT on Monday, June 29, 2026, the first day of <a href="https://learningtheory.org/colt2026/">COLT 2026</a>.</p>
-        <p>The event will begin with a fireside chat with Sanjoy Dasgupta and Nika Haghtalab about their thoughts on research, mentorship, and how the discipline of machine learning theory has evolved during their careers. Following the fireside chat, we will have a mentorship roundtable event in which mentors can share their advice with attendees in small discussion groups. </p>
+        <p>The event began with a fireside chat with Sanjoy Dasgupta and Nika Haghtalab about research, mentorship, and how machine learning theory had evolved over their careers. Mentors then shared advice with attendees in small discussion groups.</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Community Event</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
-        <div class="col-lg-12 tab-pane fade show active">
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>June 29, 2026, 14:30 PDT</time></div>
-            <div class="col-md-10">
-              <div class="speaker">
-                <img alt="Sanjoy Dasgupta" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/sanjoy.jpg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
-              </div>
-              <br/>
-              <h4>Fireside Chat. <span> <a href="https://cseweb.ucsd.edu/~dasgupta/">Sanjoy Dasgupta</a>, <a href="https://people.eecs.berkeley.edu/~nika/">Nika Haghtalab</a></span></h4>
-              <p> Moderator: <a href="https://jlsorrell.github.io/">Jessica Sorrell</a></p>
-              <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
+        <div class="row schedule-item">
+          {{ slot("14:30", zone="PDT") }}
+          <div class="schedule-body">
+            <div class="speaker">
+              <img alt="Sanjoy Dasgupta" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/sanjoy.jpg"/>
             </div>
+            <div class="speaker">
+              <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
+            </div>
+            <br/>
+            <h4>Fireside Chat <span>{{ event_link("Sanjoy Dasgupta", "https://cseweb.ucsd.edu/~dasgupta/") }}, {{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span></h4>
+            <p> Moderator: {{ event_link("Jessica Sorrell", "https://jlsorrell.github.io/") }}</p>
+            <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
           </div>
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>June 29, 2026, 16:00 PDT</time></div>
-            <div class="col-md-10">
-              <h4>Mentoring Roundtable.</h4>
-              <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
-              <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
-            </div>
+        </div>
+        <div class="row schedule-item">
+          {{ slot("16:00", zone="PDT") }}
+          <div class="schedule-body">
+            <h4>Mentoring Roundtable</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↓</span></a></p>
+            <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+{{ mentor_section(workshop_mentors) }}
 {{ event_people("Organizers", "trainers", {
   "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
   "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),

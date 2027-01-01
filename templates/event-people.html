@@ -1,31 +1,52 @@
-{% macro mentor_names(names) -%}
-  {% for name in names -%}
-    <a href="{{ mentor_links[name] }}">{{ name }}</a>{{ ", " if not loop.last else "" }}
-  {%- endfor %}
+{# A person's institution belongs to the dated event, independently of the profile URL. #}
+{% macro affiliation(name) -%}
+<small class="affiliation">({{ affiliations[name] }})</small>
 {%- endmacro %}
 
-{# Archive entries keep the name, website and portrait from the event. #}
-{% macro event_people(title, anchor, roster, mentors=none, volunteers=none) -%}
+{% macro event_link(name, url) -%}
+<a href="{{ url }}">{{ name }}</a> {{ affiliation(name) }}
+{%- endmacro %}
+
+{% macro portrait(name, url, photo, show_affiliations=true) -%}
+<a class="member" href="{{ url }}">
+  <img src="{{ base }}{{ photo }}" width="64" height="64" loading="lazy" decoding="async" alt="">
+  <span><span class="person-name">{{ name }}</span>{% if show_affiliations %} {{ affiliation(name) }}{% endif %}</span>
+</a>
+{%- endmacro %}
+
+{# Mentors can be a list of names or a mapping from each name to a photo. #}
+{% macro mentor_section(mentors) -%}
+<section class="committee event-people container" id="mentors" aria-labelledby="mentors-heading">
+  <h2 id="mentors-heading">Mentors</h2>
+  <ul class="mentor-list{% if mentors is mapping %} roster{% else %} name-list{% endif %}">
+    {% for name in mentors|unique|by_surname %}
+    {% if mentors is mapping %}
+    <li>{{ portrait(name, mentor_links[name], mentors[name]) }}</li>
+    {% else %}
+    <li>{{ event_link(name, mentor_links[name]) }}</li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{%- endmacro %}
+
+{% macro event_people(title, anchor, roster, mentors=none, volunteers=none, show_affiliations=true) -%}
 <section class="committee event-people container" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
   <h2 id="{{ anchor }}-heading">{{ title }}</h2>
   <ul class="roster">
-    {% for name, (url, photo) in roster.items() %}
-    <li>
-      <a class="member" href="{{ url }}">
-        <img src="{{ base }}{{ photo }}" width="64" height="64" loading="lazy" decoding="async" alt="">
-        <span>{{ name }}</span>
-      </a>
-    </li>
+    {% for name in roster|by_surname %}
+    {% set url, photo = roster[name] %}
+    <li>{{ portrait(name, url, photo, show_affiliations) }}</li>
     {% endfor %}
   </ul>
-  {% if mentors %}
-  <p class="mentor-list"><strong>Mentors</strong> {{ mentor_names(mentors|unique|sort) }}</p>
-  {% endif %}
   {% if volunteers %}
   <h3>Volunteers</h3>
-  <p>{{ volunteers }}</p>
+  <p>{{ volunteers|by_surname|join(", ") }}</p>
   {% endif %}
 </section>
+{% if mentors %}
+{{ mentor_section(mentors) }}
+{% endif %}
 {%- endmacro %}
 
 {# The schedule and the overview use the same names, links and image files. #}
@@ -36,5 +57,5 @@
 {%- endmacro %}
 
 {% macro speaker_link(name) -%}
-<a href="{{ speakers[name][0] }}">{{ name }}</a>
+{{ event_link(name, speakers[name][0]) }}
 {%- endmacro %}

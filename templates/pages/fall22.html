@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set title = "Fall 2022 Mentorship Workshop" %}
+{% set title = event.title %}
 {% set description = "Fall 2022 Mentorship Workshop organized by Learning Theory Alliance providing mentorship, community building, and career guidance for learning theory researchers." %}
 {% set speakers = {
   "Hamsa Bastani": ("https://hamsabastani.github.io/", "assets/img/speakers/hamsa.webp"),
@@ -23,7 +23,7 @@
 {% set session_1_mentors = [
   "Boaz Barak", "Hamsa Bastani", "Sarah Cen", "Lee Cohen",
   "Kate Donahue", "Noah Golowich", "Sam Hopkins", "Gautam Kamath",
-  "Vaishnavh Nagarajan", "Sloan Nietert", "Ayush Sekhari", "Jess Sorrell",
+  "Vaishnavh Nagarajan", "Sloan Nietert", "Ayush Sekhari", "Jessica Sorrell",
   "Cyril Zhang"
 ] %}
 {% set session_2_mentors = [
@@ -32,13 +32,15 @@
   "Shibani Santurkar", "Abhishek Shetty", "Dimitris Tsipras", "Colin White",
   "Manolis Zampetakis", "Tijana Zrnic"
 ] %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% set workshop_mentors = session_1_mentors + session_2_mentors %}
+{% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>Fall 2022 Mentorship Workshop</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>This Fall, we organized a mentorship workshop, in collaboration with FODSI, for Undergraduate, Masters, PhD students, and Postdocs interested in Learning Theory and adjacent fields. </p>
+    <p>In fall 2022, we organized a mentorship workshop with FODSI for undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
@@ -46,19 +48,16 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>
-          The event took place virtually (on gather.town) on October 26-27 2022.
+          The event took place online on gather.town on October 26–27, 2022.
         </p>
       </div>
     </div>
   </div>
 </section>
-{{ event_people("Speakers", "speakers", speakers, mentors=session_1_mentors + session_2_mentors) }}
-<section class="section-with-bg" id="schedule">
+{{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Mentorship Workshop</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
@@ -70,161 +69,161 @@
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 09:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:15") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/surbhi.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span><a href="https://www.surbhigoel.com/"><b>Surbhi Goel</b></a></span>
+              <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 09:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Stefanie Jegelka") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Stefanie Jegelka") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Stefanie.pdf">Slides</a>]</p>
             <p> Session chair: <a href="https://www.cs.cornell.edu/~nietert/">Sloan Nietert</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>This session will be geared towards senior undergrads and junior grad students and will mostly cover the following topics: how to find your first research opportunity and advisor, prepare for research meetings, foster a good relationship with your research advisor, and more generally navigate your first few research projects.</p>
+            <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 10:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("10:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 10:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("10:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Emma Pierson") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Emma Pierson") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Emma.pdf">Slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0">Video</a>]</p>
             <p> Session chair: <a href="https://www.cs.cmu.edu/~sprasad2/">Siddharth Prasad</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
-              This session will be geared towards grad students and postdocs, and will mostly cover the following topics: how to decide what to work on, define new research projects, find collaborators, and develop a research vision.
+              This session for graduate students and postdocs covered how to choose what to work on, define new research projects, find collaborators, and develop a research vision.
             </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 11:45 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("11:45") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 12:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("12:00") }}
+          <div class="schedule-body">
             {{ speaker_photo("Hamsa Bastani") }}
             {{ speaker_photo("Sébastien Bubeck") }}
             {{ speaker_photo("Vasilis Syrgkanis") }}
             <h4> Panel: Evolution of a project / thesis / career. <span>{{ speaker_link("Hamsa Bastani") }}, {{ speaker_link("Sébastien Bubeck") }}, {{ speaker_link("Vasilis Syrgkanis") }}</span></h4>
-            <p> Moderator: <a href="https://mitmgmtfaculty.mit.edu/tlykouris/">Thodoris Lykouris</a></p>
+            <p> Moderator: {{ event_link("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/") }}</p>
             <p> Venue: Seminar room (gather.town) </p>
-            <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
+            <p>The panel explored how research evolves over the course of a project, a PhD thesis, and a career.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 13:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("13:00") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 14:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("14:00") }}
+          <div class="schedule-body">
             <h4>Social Hour </h4>
             <p> Venue: Lounge/Beach (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 20:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:00") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/nika.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span><a href="https://people.eecs.berkeley.edu/~nika/"><b>Nika Haghtalab</b></a></span>
+              <span>{{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 20:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:15") }}
+          <div class="schedule-body">
             {{ speaker_photo("Behnam Neyshabur") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Behnam Neyshabur") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Behnam.pdf">Slides</a>]</p>
             <p> Session chair: <a href="https://mjagadeesan.github.io/">Meena Jagadeesan</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>This session will be geared towards senior undergrads and junior grad students and will mostly cover the following topics: how to find your first research opportunity and advisor, prepare for research meetings, foster a good relationship with your research advisor, and more generally navigate your first few research projects.</p>
+            <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 21:15 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("21:15") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 21:20 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("21:20") }}
+          <div class="schedule-body">
             {{ speaker_photo("Jacob Steinhardt") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Jacob Steinhardt") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Jacob.pdf">Slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A">Video</a>]</p>
             <p> Session chair: <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
-              This session will be geared towards grad students and postdocs, and will mostly cover the following topics: how to decide what to work on, define new research projects, find collaborators, and develop a research vision.
+              This session for graduate students and postdocs covered how to choose what to work on, define new research projects, find collaborators, and develop a research vision.
             </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 22:20 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("22:20") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 26, 2022, 22:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("22:30") }}
+          <div class="schedule-body">
             {{ speaker_photo("Clément Canonne") }}
             {{ speaker_photo("Jelani Nelson") }}
             {{ speaker_photo("Chara Podimata") }}
             <h4> Panel: Evolution of a project / thesis / career. <span>{{ speaker_link("Clément Canonne") }}, {{ speaker_link("Jelani Nelson") }},  {{ speaker_link("Chara Podimata") }}</span></h4>
-            <p> Moderator: <a href="https://vitercik.github.io/">Ellen Vitercik</a></p>
+            <p> Moderator: {{ event_link("Ellen Vitercik", "https://vitercik.github.io/") }}</p>
             <p> Venue: Seminar room (gather.town) </p>
-            <p>The panel will focus on the evolution of research at the scale of a project, PhD thesis, and overall career. </p>
+            <p>The panel explored how research evolves over the course of a project, a PhD thesis, and a career.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 27, 2022, 23:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("23:30") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions! </p>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>October 27, 2022, 00:30 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("00:30", day=2) }}
+          <div class="schedule-body">
             <h4>Social Hour </h4>
             <p> Venue: Lounge/Beach (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>

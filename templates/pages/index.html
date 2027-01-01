@@ -7,12 +7,9 @@
   <div class="hero-copy">
     <h1 id="welcome">Learning Theory Alliance</h1>
     <p>{{ statement }}</p>
-    <div class="home-actions">
-      <a href="{{ base }}about.html#mailing-list">Join the mailing list</a>
-      <a href="{{ base }}events.html">Explore events <span aria-hidden="true">→</span></a>
-    </div>
+    <a class="home-events" href="{{ base }}events.html">See events <span aria-hidden="true">→</span></a>
   </div>
-  <img fetchpriority="high" width="3840" height="2160" src="{{ base }}assets/img/staircase.png"
+  <img fetchpriority="high" width="1672" height="941" src="{{ base }}assets/img/staircase-balanced.webp"
        alt="A chain of researchers helping each other climb the steps">
 </section>
 
@@ -31,7 +28,7 @@
 {% endif %}
 
 <section id="about" class="container ways" aria-labelledby="ways-heading">
-  <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="2400" height="1800" loading="lazy" decoding="async" src="{{ base }}assets/img/roundtable.png">
+  <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="1448" height="1086" loading="lazy" decoding="async" src="{{ base }}assets/img/roundtable-balanced.webp">
   <div>
     <h2 id="ways-heading">Get involved</h2>
     <a href="{{ base }}officehours.html"><h3>Talk with a mentor</h3>
@@ -66,8 +63,10 @@
       {% endif %}
     </article>
     <article id="podcast">
-      <h3><a href="{{ base }}podcast.html">Podcast <span aria-hidden="true">→</span></a></h3>
-      <a class="feature-title" href="{{ base }}podcast.html">Probably Approximately Correct Learners</a>
+      <a href="{{ base }}podcast.html">
+        <h3>Podcast <span aria-hidden="true">→</span></h3>
+        <span class="feature-title">Probably Approximately Correct Learners</span>
+      </a>
       <p>Chara Podimata talks with researchers about their work and careers.</p>
     </article>
   </div>

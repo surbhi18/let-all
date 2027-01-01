@@ -1,6 +1,21 @@
 {% extends "base.html" %}
 {% set title = "Resources" %}
 {% set description = "Resources for the learning theory community including mentorship guides, research opportunities, and academic support materials." %}
+{% macro workshop_resources(route, talks, anchor=none) %}
+    <div class="resource-group">
+      <h3{% if anchor %} id="{{ anchor }}"{% endif %}>{{ events_by_url[route].title }}</h3>
+      <ul class="resource-list">
+        {% for name in talks|by_surname %}
+        {% set title, links = talks[name] %}
+        <li>{{ title }} by <span class="person-name">{{ name }}</span> <small class="affiliation">({{ event_affiliations[route][name] }})</small>
+          {% for label, url in links.items() %}
+          [<a href="{{ url }}" rel="noopener" target="_blank">{{ label }}</a>]
+          {% endfor %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+{% endmacro %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -13,54 +28,39 @@
     <div class="section-title">
       <p>Resources from our Workshops</p>
     </div>
-    <div class="resource-group">
-      <h3>ALT 2021 Mentorship Workshop</h3>
-      <ul class="resource-list">
-        <li>Interacting with your research community by Pravesh Kothari [<a href="{{ base }}assets/slides/How-to-ALT-Pravesh.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Guiding principles for communicating/participating in science by Rafael Frongillo [<a href="{{ base }}assets/slides/How-to-ALT-Raf.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Networking in academia by Jake Abernethy [<a href="{{ base }}assets/slides/How-to-ALT-Jake.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Networking in academia by Jamie Morgenstern [<a href="{{ base }}assets/slides/How-to-ALT-Jamie.pdf" rel="noopener" target="_blank">slides</a>]</li>
-      </ul>
-    </div>
-    <div class="resource-group">
-      <h3 id="graduate-applications">COLT 2021 Mentorship Workshop</h3>
-      <ul class="resource-list">
-        <li>Thoughts on PhD applications by Pravesh Kothari [<a href="{{ base }}assets/slides/How-to-COLT-Pravesh.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Applying for grad schools and fellowships by Kevin Jamieson [<a href="{{ base }}assets/slides/How-to-COLT-Kevin.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to apply for academic jobs by Cynthia Rush [<a href="{{ base }}assets/slides/How-to-COLT-Cynthia.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to write statements of purpose by Boaz Barak [<a href="{{ base }}assets/slides/How-to-COLT-Boaz.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to write statements of purpose for PhD &amp; Fellowship Applications by Yisong Yue [<a href="{{ base }}assets/slides/How-to-COLT-Yisong.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Writing a research statement for the academic job market by Rocco Servedio [<a href="{{ base }}assets/slides/How-to-COLT-Rocco.pdf" rel="noopener" target="_blank">slides</a>]</li>
-      </ul>
-    </div>
-    <div class="resource-group">
-      <h3>ALT 2022 Mentorship Workshop</h3>
-      <ul class="resource-list">
-        <li>Reviewing principles by Nicole Immorlica [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole.pdf" rel="noopener" target="_blank">slides</a>] [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole-Notes.pdf" rel="noopener" target="_blank">notes</a>]</li>
-        <li>How I read research papers by Aaditya Ramdas [<a href="{{ base }}assets/slides/How-to-ALT22-Aaditya.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to read a paper by Sam Hopkins [<a href="{{ base }}assets/slides/How-to-ALT22-Sam.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to review by Csaba Szepesvári [<a href="{{ base }}assets/slides/How-to-ALT22-Csaba.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Foundations and applications of differential privacy by Rachel Cummings [<a href="https://youtu.be/ZYtxjRdOI5Y" rel="noopener" target="_blank">video</a>]</li>
-        <li>Exploration in Markov decision processes by Akshay Krishnamurthy [<a href="https://youtu.be/J4rM88yhPr0" rel="noopener" target="_blank">video</a>]</li>
-        <li>How to deal with changing data distributions by Jamie Morgenstern [<a href="https://youtu.be/5HgEYyvv_tU" rel="noopener" target="_blank">video</a>]</li>
-        <li>Concentration inequalities by Clément Canonne [<a href="https://youtu.be/RVcREuK-6lg" rel="noopener" target="_blank">video</a>] [<a href="{{ base }}assets/slides/Favorite-concept-ALT22-Clement.pdf" rel="noopener" target="_blank">slides</a>]</li>
-      </ul>
-    </div>
-    <div class="resource-group">
-      <h3>Fall 2022 Mentorship Workshop</h3>
-      <ul class="resource-list">
-        <li>How to start your research journey by Stefanie Jegelka [<a href="{{ base }}assets/slides/How-to-FALL-Stefanie.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>Starting your research journey by Behnam Neyshabur [<a href="{{ base }}assets/slides/How-to-FALL-Behnam.pdf" rel="noopener" target="_blank">slides</a>]</li>
-        <li>How to expand your research profile by Emma Pierson [<a href="{{ base }}assets/slides/How-to-FALL-Emma.pdf" rel="noopener" target="_blank">slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0" rel="noopener" target="_blank">video</a>]</li>
-        <li>How to expand your research profile by Jacob Steinhardt [<a href="{{ base }}assets/slides/How-to-FALL-Jacob.pdf" rel="noopener" target="_blank">slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A" rel="noopener" target="_blank">video</a>]</li>
-      </ul>
-    </div>
-    <div class="resource-group">
-      <h3>Fall 2023 Mentorship Workshop</h3>
-      <ul class="resource-list">
-        <li>How to give a research talk by Sanjoy Dasgupta [<a href="{{ base }}assets/slides/How-to-FALL23-Sanjoy.pdf" rel="noopener" target="_blank">slides</a>]</li>
-      </ul>
-    </div>
+    {{ workshop_resources("alt.html", {
+      "Pravesh Kothari": ("Interacting with your research community", {"slides": base ~ "assets/slides/How-to-ALT-Pravesh.pdf"}),
+      "Rafael Frongillo": ("Guiding principles for communicating/participating in science", {"slides": base ~ "assets/slides/How-to-ALT-Raf.pdf"}),
+      "Jacob Abernethy": ("Networking in academia", {"slides": base ~ "assets/slides/How-to-ALT-Jake.pdf"}),
+      "Jamie Morgenstern": ("Networking in academia", {"slides": base ~ "assets/slides/How-to-ALT-Jamie.pdf"})
+    }) }}
+    {{ workshop_resources("colt.html", {
+      "Pravesh Kothari": ("Thoughts on PhD applications", {"slides": base ~ "assets/slides/How-to-COLT-Pravesh.pdf"}),
+      "Kevin Jamieson": ("Applying for grad schools and fellowships", {"slides": base ~ "assets/slides/How-to-COLT-Kevin.pdf"}),
+      "Cynthia Rush": ("How to apply for academic jobs", {"slides": base ~ "assets/slides/How-to-COLT-Cynthia.pdf"}),
+      "Boaz Barak": ("How to write statements of purpose", {"slides": base ~ "assets/slides/How-to-COLT-Boaz.pdf"}),
+      "Yisong Yue": ("How to write statements of purpose for PhD & Fellowship Applications", {"slides": base ~ "assets/slides/How-to-COLT-Yisong.pdf"}),
+      "Rocco Servedio": ("Writing a research statement for the academic job market", {"slides": base ~ "assets/slides/How-to-COLT-Rocco.pdf"})
+    }, anchor="graduate-applications") }}
+    {{ workshop_resources("alt22.html", {
+      "Nicole Immorlica": ("Reviewing principles", {"slides": base ~ "assets/slides/How-to-ALT22-Nicole.pdf", "notes": base ~ "assets/slides/How-to-ALT22-Nicole-Notes.pdf"}),
+      "Aaditya Ramdas": ("How I read research papers", {"slides": base ~ "assets/slides/How-to-ALT22-Aaditya.pdf"}),
+      "Sam Hopkins": ("How to read a paper", {"slides": base ~ "assets/slides/How-to-ALT22-Sam.pdf"}),
+      "Csaba Szepesvári": ("How to review", {"slides": base ~ "assets/slides/How-to-ALT22-Csaba.pdf"}),
+      "Rachel Cummings": ("Foundations and applications of differential privacy", {"video": "https://youtu.be/ZYtxjRdOI5Y"}),
+      "Akshay Krishnamurthy": ("Exploration in Markov decision processes", {"video": "https://youtu.be/J4rM88yhPr0"}),
+      "Jamie Morgenstern": ("How to deal with changing data distributions", {"video": "https://youtu.be/5HgEYyvv_tU"}),
+      "Clément Canonne": ("Concentration inequalities", {"video": "https://youtu.be/RVcREuK-6lg", "slides": base ~ "assets/slides/Favorite-concept-ALT22-Clement.pdf"})
+    }) }}
+    {{ workshop_resources("fall22.html", {
+      "Stefanie Jegelka": ("How to start your research journey", {"slides": base ~ "assets/slides/How-to-FALL-Stefanie.pdf"}),
+      "Behnam Neyshabur": ("Starting your research journey", {"slides": base ~ "assets/slides/How-to-FALL-Behnam.pdf"}),
+      "Emma Pierson": ("How to expand your research profile", {"slides": base ~ "assets/slides/How-to-FALL-Emma.pdf", "video": "https://youtu.be/ytDa6-nVGs0"}),
+      "Jacob Steinhardt": ("How to expand your research profile", {"slides": base ~ "assets/slides/How-to-FALL-Jacob.pdf", "video": "https://youtu.be/gSTMIOKgq8A"})
+    }) }}
+    {{ workshop_resources("fall23.html", {
+      "Sanjoy Dasgupta": ("How to give a research talk", {"slides": base ~ "assets/slides/How-to-FALL23-Sanjoy.pdf"})
+    }) }}
   </div>
 </section>
 <section class="resources section-bg" id="community-resources">

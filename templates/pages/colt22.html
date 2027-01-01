@@ -1,62 +1,59 @@
 {% extends "base.html" %}
-{% set title = "COLT 2022 Mentorship Panel" %}
+{% set title = event.title %}
 {% set description = "COLT 2022 Mentorship Panel organized by Learning Theory Alliance offering mentorship and guidance for researchers in computational learning theory." %}
-{% from "event-people.html" import event_people with context %}
+{% from "event-people.html" import event_people, event_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>COLT 2022 Mentorship Panel</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>In partnership with COLT 2022, we are organizing an in-person panel for senior PhD students, Postdocs, and Junior Faculty on July 2, 2022. </p>
+    <p>In partnership with COLT 2022, we organized an in-person panel for senior PhD students, postdocs, and junior faculty.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <p> The event will take place <b>in-person</b> between 2-3pm BST (London local time) on July 2 2022, the first-day of <a href="http://learningtheory.org/colt2022/">COLT 2022</a> conference. </p>
-        <p>The topic of the panel is "Starting your Academic Journey" and the focus will be on preparing for an academic/industrial research job, navigating the job market, and starting a research-oriented position.</p>
+        <p>The panel ran from 2 to 3 pm BST (London local time) on July 2, 2022, the first day of <a href="http://learningtheory.org/colt2022/">COLT 2022</a>.</p>
+        <p>The panel, “Starting your Academic Journey,” covered preparing for a research job in academia or industry, navigating the job market, and starting a research position.</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Panel</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
-        <div class="col-lg-12 tab-pane fade show active">
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>July 2, 2022, 2:00 BST</time></div>
-            <div class="col-md-10">
-              <div class="speaker">
-                <img alt="Maryam Fazel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/maryam.jpg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Akshay Krishnamurthy" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/akshay.webp"/>
-              </div>
-              <div class="speaker">
-                <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po.jpg"/>
-              </div>
-              <div class="speaker">
-                <img alt="Gergely Neu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/gergely.webp"/>
-              </div>
-              <div class="speaker">
-                <img alt="Ohad Shamir" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ohad.webp"/>
-              </div>
-              <br/>
-              <h4>Panel: Starting your Academic Journey. <span><a href="https://faculty.washington.edu/mfazel/index_backup.html">Maryam Fazel</a>, <a href="https://people.cs.umass.edu/~akshay/">Akshay Krishnamurthy</a> <a href="https://www.dpmms.cam.ac.uk/~pll28/">Po-Ling Loh</a>, <a href="https://www.icrea.cat/community/icreas/30132/gergely-neu/">Gergely Neu</a>, <a href="https://www.cs.toronto.edu/~oshamir/">Ohad Shamir</a></span></h4>
-              <p> Moderator: <a href="https://mitsloan.mit.edu/faculty/directory/thodoris-lykouris">Thodoris Lykouris</a></p>
-              <p> Venue: The Royal Institute of Great Britain, London, UK </p>
+        <div class="row schedule-item">
+          {{ slot("14:00", zone="BST") }}
+          <div class="schedule-body">
+            <div class="speaker">
+              <img alt="Maryam Fazel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/maryam.jpg"/>
             </div>
+            <div class="speaker">
+              <img alt="Akshay Krishnamurthy" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/akshay.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Po-Ling Loh" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/po.jpg"/>
+            </div>
+            <div class="speaker">
+              <img alt="Gergely Neu" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/gergely.webp"/>
+            </div>
+            <div class="speaker">
+              <img alt="Ohad Shamir" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ohad.webp"/>
+            </div>
+            <br/>
+            <h4>Panel: Starting your Academic Journey. <span>{{ event_link("Maryam Fazel", "https://faculty.washington.edu/mfazel/index_backup.html") }}, {{ event_link("Akshay Krishnamurthy", "https://people.cs.umass.edu/~akshay/") }}, {{ event_link("Po-Ling Loh", "https://www.dpmms.cam.ac.uk/~pll28/") }}, {{ event_link("Gergely Neu", "https://www.icrea.cat/community/icreas/30132/gergely-neu/") }}, {{ event_link("Ohad Shamir", "https://www.cs.toronto.edu/~oshamir/") }}</span></h4>
+            <p> Moderator: {{ event_link("Thodoris Lykouris", "https://mitsloan.mit.edu/faculty/directory/thodoris-lykouris") }}</p>
+            <p> Venue: The Royal Institute of Great Britain, London, UK </p>
           </div>
         </div>
       </div>
     </div>
-  </div></section>
+  </div>
+</section>
 {{ event_people("Organizers", "trainers", {
   "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
   "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),

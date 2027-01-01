@@ -3,6 +3,9 @@
   {% if event.category == "Workshops" and event.get("schedule") %}
   <span class="workshop-links">
     <a href="#{{ event.schedule }}">View schedule <span aria-hidden="true">↓</span></a>
+    {% if workshop_mentors is defined and workshop_mentors %}
+    <a href="#mentors">Mentors <span aria-hidden="true">↓</span></a>
+    {% endif %}
     {% if organizers is defined and organizers %}
     <a href="#trainers">Organizers <span aria-hidden="true">↓</span></a>
     {% endif %}

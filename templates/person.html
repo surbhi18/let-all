@@ -1,4 +1,5 @@
-{% macro person(name, book=false) -%}
+{% macro members(names, book=false) -%}
+{% for name in names|by_surname %}
 {% set entry = people[name] %}
 <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
   <div class="member">
@@ -12,4 +13,5 @@
     </div>
   </div>
 </div>
+{% endfor %}
 {%- endmacro %}

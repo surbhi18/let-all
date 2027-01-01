@@ -2,54 +2,64 @@
 {% set title = "Team" %}
 {% set description = "Meet the organizers, advisory board, and workshop committee members of the Learning Theory Alliance working to build an inclusive learning theory community." %}
 {% from "page-heading.html" import heading %}
-{% from "person.html" import person with context %}
+{% from "person.html" import members with context %}
 {% block main %}
 {{ heading(title) }}
 <section class="team container" id="team">
   <div class="committee" id="trainers">
     <h2>Executive Committee</h2>
     <div class="row">
-      {{ person("Surbhi Goel") }}
-      {{ person("Nika Haghtalab") }}
-      {{ person("Gautam Kamath") }}
-      {{ person("Thodoris Lykouris") }}
-      {{ person("Vidya Muthukumar") }}
-      {{ person("Ellen Vitercik") }}
+      {{ members([
+        "Surbhi Goel",
+        "Nika Haghtalab",
+        "Gautam Kamath",
+        "Thodoris Lykouris",
+        "Vidya Muthukumar",
+        "Ellen Vitercik"
+      ]) }}
     </div>
   </div>
   <div class="committee" id="trainers-5">
     <h2>Workshop Committee</h2>
     <div class="row">
-      {{ person("Bingbin Liu") }}
-      {{ person("Vatsal Sharan") }}
-      {{ person("Jessica Sorrell") }}
-      {{ person("Lydia Zakynthinou") }}
-      {{ person("Tijana Zrnic") }}
+      {{ members([
+        "Bingbin Liu",
+        "Vatsal Sharan",
+        "Jessica Sorrell",
+        "Lydia Zakynthinou",
+        "Tijana Zrnic"
+      ]) }}
     </div>
   </div>
   <div class="committee" id="trainers-4">
     <h2>Communications Committee</h2>
     <div class="row">
-      {{ person("Chara Podimata") }}
-      {{ person("Ayush Sekhari") }}
+      {{ members([
+        "Chara Podimata",
+        "Ayush Sekhari"
+      ]) }}
     </div>
   </div>
   <div class="committee" id="trainers-3">
     <h2>Founding Committee</h2>
     <div class="row">
-      {{ person("Surbhi Goel") }}
-      {{ person("Nika Haghtalab") }}
-      {{ person("Ellen Vitercik") }}
+      {{ members([
+        "Surbhi Goel",
+        "Nika Haghtalab",
+        "Ellen Vitercik"
+      ]) }}
     </div>
   </div>
   <div class="committee" id="trainers-2">
     <h2>Advisory Committee</h2>
     <div class="row">
-      {{ person("Peter Bartlett") }}
-      {{ person("Avrim Blum") }}
-      {{ person("Stefanie Jegelka") }}
-      {{ person("Po-Ling Loh") }}
-      {{ person("Jenn Wortman Vaughan") }}
+      {{ members([
+        "Peter Bartlett",
+        "Avrim Blum",
+        "Stefanie Jegelka",
+        "Po-Ling Loh",
+        "Jenn Wortman Vaughan"
+      ]) }}
     </div>
   </div>
 </section>

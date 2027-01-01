@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set title = "ALT 2022 Mentorship Workshop" %}
+{% set title = event.title %}
 {% set description = "ALT 2022 Mentorship Workshop organized by Learning Theory Alliance offering mentorship and community building for researchers in algorithmic learning theory." %}
 {% set speakers = {
   "Shipra Agrawal": ("https://www.columbia.edu/~sa3305/", "assets/img/speakers/shipra.webp"),
@@ -19,13 +19,14 @@
   "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>ALT 2022 Mentorship Workshop</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>In partnership with ALT 2022, we are organizing a mentorship workshop for Undergraduate, Masters and PhD students as well as Postdocs. </p>
+    <p>In partnership with ALT 2022, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
@@ -33,19 +34,16 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         <p>
-          The event took place virtually (on gather.town) on March 14-15 2022, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.
+          The event took place virtually (on gather.town) on March 14–15, 2022, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.
         </p>
       </div>
     </div>
   </div>
 </section>
 {{ event_people("Speakers", "speakers", speakers) }}
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Mentorship Workshop</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a aria-controls="day-1" aria-selected="true" class="nav-link active" href="#day-1" id="link-day-1" role="tab">Session 1</a>
@@ -57,71 +55,71 @@
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 09:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:00") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/surbhi.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span><a href="https://www.surbhigoel.com/"><b>Surbhi Goel</b></a></span>
+              <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span>
             </h4>
             <p> Venue: Lounge (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 09:10 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("09:10") }}
+          <div class="schedule-body">
             {{ speaker_photo("Nicole Immorlica") }}
             <h4>How-to Talk 1: Peer-Review. <span>{{ speaker_link("Nicole Immorlica") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole.pdf">Slides</a>] [<a href="{{ base }}assets/slides/How-to-ALT22-Nicole-Notes.pdf">Notes</a>]</p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session will cover the key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into your paper.</p>
+            <p>This session covered key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into a paper.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 10:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("10:00") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 10:10 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("10:10") }}
+          <div class="schedule-body">
             {{ speaker_photo("Aaditya Ramdas") }}
             <h4>How-to Talk 2: Reading Papers. <span>{{ speaker_link("Aaditya Ramdas") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Aaditya.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>This session will cover topics such as the key questions to keep in mind while reading a paper and how to get the most out of a paper (with a quick glance, with limited time, or with a deep dive).
+            <p>This session covered what questions to ask while reading a paper and how to get the most out of a quick skim, a short reading session, or a deep dive.
             </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 11:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("11:00") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 11:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("11:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Shipra Agrawal") }}
             <h4> Ask Me Anything. <span>{{ speaker_link("Shipra Agrawal") }}</span></h4>
-            <p> Moderator: <a href="https://mitmgmtfaculty.mit.edu/tlykouris/">Thodoris Lykouris</a></p>
+            <p> Moderator: {{ event_link("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/") }}</p>
             <p> Venue: Seminar room (gather.town) </p>
-            <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
+            <p>Participants were invited to “ask anything” of a senior member of the learning theory community. Suggested topics included choosing research directions, working across disciplines, experiencing success and failure in research, and fostering inclusion and diversity.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 12:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("12:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 12:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("12:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Akshay Krishnamurthy") }}
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Akshay Krishnamurthy") }}</span></h4>
             <p> [<a href="https://youtu.be/J4rM88yhPr0">Video</a>] </p>
@@ -136,8 +134,8 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 13:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("13:15") }}
+          <div class="schedule-body">
             {{ speaker_photo("Rachel Cummings") }}
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Rachel Cummings") }}</span></h4>
             <p> [<a href="https://youtu.be/ZYtxjRdOI5Y">Video</a>] </p>
@@ -152,81 +150,81 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 13:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("13:45") }}
+          <div class="schedule-body">
             <h4>Social Hour </h4>
             <p> Venue: Lounge/Beach (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 20:00 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:00") }}
+          <div class="schedule-body">
             <div class="speaker">
               <img alt="Ellen Vitercik" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/ellen.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span><a href="https://vitercik.github.io"><b>Ellen Vitercik</b></a></span>
+              <span>{{ event_link("Ellen Vitercik", "https://vitercik.github.io") }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 20:10 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("20:10") }}
+          <div class="schedule-body">
             {{ speaker_photo("Sam Hopkins") }}
             <h4>How-to Talk 1: Reading Papers. <span>{{ speaker_link("Sam Hopkins") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Sam.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>This session will cover topics such as the key questions to keep in mind while reading a paper and how to get the most out of a paper (with a quick glance, with limited time, or with a deep dive).
+            <p>This session covered what questions to ask while reading a paper and how to get the most out of a quick skim, a short reading session, or a deep dive.
             </p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 21:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("21:00") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 21:10 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("21:10") }}
+          <div class="schedule-body">
             {{ speaker_photo("Csaba Szepesvári") }}
             <h4>How-to Talk 2: Peer-Review. <span>{{ speaker_link("Csaba Szepesvári") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-ALT22-Csaba.pdf">Slides</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p>This session will cover the key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into your paper.</p>
+            <p>This session covered key aspects of peer review, including writing constructive reviews, bidding on papers, writing rebuttals, receiving reviews, and incorporating feedback into a paper.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 22:00 ET</time></div>
-          <div class="col-md-10">
-            <h4>Mentoring Tables. </h4>
+          {{ slot("22:00") }}
+          <div class="schedule-body">
+            <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
-            <p>This session is intended to be free time to socialize with senior members of the community as well as other participants. There will be tables with set topics where a senior member would be available to seek advice and answer your questions! </p>
+            <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 22:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("22:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Constantinos Daskalakis") }}
             <h4> Ask Me Anything. <span>{{ speaker_link("Constantinos Daskalakis") }}</span></h4>
-            <p> Moderator: <a href="https://ece.gatech.edu/directory/vidya-k-muthukumar">Vidya Muthukumar</a></p>
+            <p> Moderator: {{ event_link("Vidya Muthukumar", "https://ece.gatech.edu/directory/vidya-k-muthukumar") }}</p>
             <p> Venue: Lounge (gather.town) </p>
-            <p>Participants will be encouraged to “ask anything” of our featured senior member of the learning theory community. The questions could be about choosing research directions, conducting interdisciplinary research, experiencing success and failure in research, inclusion and diversity, etc.</p>
+            <p>Participants were invited to “ask anything” of a senior member of the learning theory community. Suggested topics included choosing research directions, working across disciplines, experiencing success and failure in research, and fostering inclusion and diversity.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 23:30 ET</time></div>
-          <div class="col-md-10">
-            <h4>Break. </h4>
+          {{ slot("23:30") }}
+          <div class="schedule-body">
+            <h4>Break</h4>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 14, 2022, 23:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("23:45") }}
+          <div class="schedule-body">
             {{ speaker_photo("Jamie Morgenstern") }}
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Jamie Morgenstern") }}</span></h4>
             <p> [<a href="https://youtu.be/5HgEYyvv_tU">Video</a>] </p>
@@ -238,8 +236,8 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 15, 2022, 00:15 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("00:15", day=2) }}
+          <div class="schedule-body">
             {{ speaker_photo("Clément Canonne") }}
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Clément Canonne") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/Favorite-concept-ALT22-Clement.pdf">Slides</a>] [<a href="https://youtu.be/RVcREuK-6lg">Video</a>] </p>
@@ -250,11 +248,11 @@
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>March 15, 2022, 00:45 ET</time></div>
-          <div class="col-md-10">
+          {{ slot("00:45", day=2) }}
+          <div class="schedule-body">
             <h4>Social Hour </h4>
             <p> Venue: Lounge/Beach (gather.town) </p>
-            <p>This session will be a social gathering with virtual board games and dancing.</p>
+            <p>The social hour included virtual board games and dancing.</p>
           </div>
         </div>
       </div>

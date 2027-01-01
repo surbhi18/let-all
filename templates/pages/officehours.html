@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "person.html" import person with context %}
+{% from "person.html" import members with context %}
 {% set title = "Office Hours" %}
 {% set description = "Office Hours program by Learning Theory Alliance providing mentorship opportunities and guidance for learning theory researchers." %}
 {% block main %}
@@ -27,14 +27,16 @@
       <p>Book a time slot with one of our mentors</p>
     </div>
     <div class="row">
-      {{ person("Surbhi Goel", book=true) }}
-      {{ person("Gautam Kamath", book=true) }}
-      {{ person("Ayush Sekhari", book=true) }}
-      {{ person("Sandeep Silwal", book=true) }}
-      {{ person("Kevin Tian", book=true) }}
-      {{ person("Jonathan Ullman", book=true) }}
-      {{ person("Lydia Zakynthinou", book=true) }}
-      {{ person("Tijana Zrnic", book=true) }}
+      {{ members([
+        "Surbhi Goel",
+        "Gautam Kamath",
+        "Ayush Sekhari",
+        "Sandeep Silwal",
+        "Kevin Tian",
+        "Jonathan Ullman",
+        "Lydia Zakynthinou",
+        "Tijana Zrnic"
+      ], book=true) }}
     </div>
   </div>
 </section>

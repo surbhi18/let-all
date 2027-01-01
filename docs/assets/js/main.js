@@ -16,6 +16,13 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
     const tab = tabs.find(item => target && panel(item).contains(target));
     if (tab) {
       select(tab);
+      // A student speaker link can point into a collapsed talk in either session.
+      if (target.matches('details.abstract')) {
+        target.closest('.talks').open = true;
+        target.open = true;
+        target.closest('li').scrollIntoView();
+        return;
+      }
       // Keep the tab controls in view for links to a whole panel.
       (target === panel(tab) ? list : target).scrollIntoView();
     } else {

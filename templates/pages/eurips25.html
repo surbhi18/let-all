@@ -1,41 +1,46 @@
 {% extends "base.html" %}
-{% set title = "EurIPS 2025 Social" %}
+{% set title = event.title %}
 {% set description = "EurIPS 2025 Social event organized by Learning Theory Alliance providing networking opportunities for the learning theory community at EurIPS 2025." %}
-{% set workshop_mentors = [
-  "Peter Auer", "Nicolo Cesa-Bianchi", "Edwige Cyffers", "Dirk van der Hoeven",
-  "Nikola Konstantinov", "Tamalika Mukherjee", "Lorenzo Rosasco", "Yevgeny Seldin",
-  "Tim van Erven", "Claire Vernade"
-] %}
-{% from "event-people.html" import event_people, mentor_names with context %}
+{% set workshop_mentors = {
+  "Peter Auer": "assets/img/mentors/peter.jpg",
+  "Nicolò Cesa-Bianchi": "assets/img/mentors/nicolo.webp",
+  "Edwige Cyffers": "assets/img/mentors/edwige.jpg",
+  "Dirk van der Hoeven": "assets/img/mentors/dirk.jpg",
+  "Nikola Konstantinov": "assets/img/mentors/nikola.webp",
+  "Tamalika Mukherjee": "assets/img/mentors/tamalika.webp",
+  "Lorenzo Rosasco": "assets/img/mentors/lorenzo.jpg",
+  "Yevgeny Seldin": "assets/img/mentors/yevgeny.webp",
+  "Tim van Erven": "assets/img/mentors/tim.webp",
+  "Claire Vernade": "assets/img/mentors/claire.jpg"
+} %}
+{% from "event-people.html" import event_people, event_link, mentor_section with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>EurIPS 2025 Social</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>We are organizing an in-person social on December 4, 2025 at EurIPS 2025 in Copenhagen. </p>
+    <p>We held an in-person social at EurIPS 2025 in Copenhagen.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <p>The event will take place <strong>in-person</strong> from 10:00am CET until approximately 1:15pm CET on Thursday, December 4, 2025, during <a href="https://eurips.cc/conference/">EurIPS 2025</a>. The social will feature a panel discussion on working in the US vs Europe and research opportunities in Europe, followed by mentoring tables and a sit-down lunch.</p>
+        <p>The social ran from 10 am to about 1:15 pm CET on Thursday, December 4, 2025, during <a href="https://eurips.cc/conference/">EurIPS 2025</a>. A panel compared working in the US and Europe and discussed research opportunities in Europe. Mentoring tables and a sit-down lunch followed.</p>
         <p><strong>Venue:</strong> Treehouse, Bella Center Copenhagen</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Social</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
         <div class="row schedule-item">
-          <div class="col-md-2"><time>10:00-11:00 CET</time></div>
-          <div class="col-md-10">
+          {{ slot("10:00", "11:00", zone="CET") }}
+          <div class="schedule-body">
             <h4>Panel Discussion: Working in the US vs Europe and Research Opportunities in Europe</h4>
             <div class="speaker">
               <img alt="Quentin Berthet" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/quentin.webp"/>
@@ -49,39 +54,29 @@
             <div class="speaker">
               <img alt="Fanny Yang" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/fanny.jpg"/>
             </div>
-            <p><strong>Panelists:</strong> <a href="https://q-berthet.github.io/">Quentin Berthet</a>, <a href="https://web.mit.edu/lrosasco/www/">Lorenzo Rosasco</a>, <a href="https://www.cvernade.com/">Claire Vernade</a>, <a href="https://sml.inf.ethz.ch/group/fannyy/">Fanny Yang</a></p>
+            <p><strong>Panelists:</strong> {{ event_link("Quentin Berthet", "https://q-berthet.github.io/") }}, {{ event_link("Lorenzo Rosasco", "https://web.mit.edu/lrosasco/www/") }}, {{ event_link("Claire Vernade", "https://www.cvernade.com/") }}, {{ event_link("Fanny Yang", "https://sml.inf.ethz.ch/group/fannyy/") }}</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>11:00-12:30 CET</time></div>
-          <div class="col-md-10">
+          {{ slot("11:00", "12:30", zone="CET") }}
+          <div class="schedule-body">
             <h4>Mentoring Tables</h4>
-            <div class="mentor-speaker-list">
-              <img alt="Peter Auer" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/peter.jpg"/>
-              <img alt="Nicolo Cesa-Bianchi" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/nicolo.webp"/>
-              <img alt="Edwige Cyffers" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/edwige.jpg"/>
-              <img alt="Dirk van der Hoeven" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/dirk.jpg"/>
-              <img alt="Nikola Konstantinov" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/nikola.webp"/>
-              <img alt="Tamalika Mukherjee" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/tamalika.webp"/>
-              <img alt="Lorenzo Rosasco" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/lorenzo.jpg"/>
-              <img alt="Yevgeny Seldin" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/yevgeny.webp"/>
-              <img alt="Tim van Erven" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/tim.webp"/>
-              <img alt="Claire Vernade" decoding="async" loading="lazy" src="{{ base }}assets/img/mentors/claire.jpg"/>
-            </div>
-            <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
-            <p>This session is intended to be free time to socialize with members of the community as well as other participants. There will be tables where a mentor would be available to seek advice and answer your questions!</p>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↓</span></a></p>
+            <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          <div class="col-md-2"><time>12:30-13:15 CET</time></div>
-          <div class="col-md-10">
+          {{ slot("12:30", "13:15", zone="CET") }}
+          <div class="schedule-body">
             <h4>Sit-Down Lunch</h4>
-            <p>A sit-down lunch will be provided in the same room, offering opportunities to continue conversations and networking.</p>
+            <p>Participants continued their conversations over a sit-down lunch in the same room.</p>
           </div>
         </div>
       </div>
     </div>
-  </div></section>
+  </div>
+</section>
+{{ mentor_section(workshop_mentors) }}
 {{ event_people("Organizers", "trainers", {
   "Carolin Heinzler": ("https://caroheinz.github.io/", "assets/img/speakers/carolin.webp"),
   "Gergely Neu": ("https://www.icrea.cat/community/icreas/30132/gergely-neu/", "assets/img/speakers/gergely.jpeg"),

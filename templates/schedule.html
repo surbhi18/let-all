@@ -1,0 +1,9 @@
+{# Day 1 is the event start date. Preserve start-only times in older programs. #}
+{% macro slot(start, end=none, zone="ET", day=1, parallel=false) -%}
+{% set date = event.start|schedule_date(day) %}
+<div class="schedule-time">
+  <span class="schedule-date">{{ date.strftime("%b") }} {{ date.day }}, {{ date.year }}</span>
+  <time datetime="{{ date.isoformat() }}T{{ start }}">{{ start }}{% if end %}–{{ end }}{% endif %} {{ zone }}</time>
+  {% if parallel %}<span>Parallel session</span>{% endif %}
+</div>
+{%- endmacro %}

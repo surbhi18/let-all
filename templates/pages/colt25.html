@@ -1,66 +1,63 @@
 {% extends "base.html" %}
-{% set title = "COLT 2025 Community Event" %}
+{% set title = event.title %}
 {% set description = "COLT 2025 Mentoring Event organized by Learning Theory Alliance fostering community and mentorship in computational learning theory." %}
 {% set workshop_mentors = [
   "Nicolò Cesa-Bianchi", "Satyen Kale", "Haipeng Luo", "Mehryar Mohri",
   "Ankur Moitra", "Gergely Neu", "Claire Vernade"
 ] %}
-{% from "event-people.html" import event_people, mentor_names with context %}
+{% from "event-people.html" import event_people, event_link, mentor_section with context %}
+{% from "schedule.html" import slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
-    <h1>COLT 2025 Community Event</h1>
+    <h1>{{ title }}</h1>
     {% include "event-link.html" %}
-    <p>We are organizing an in-person community event at COLT 2025 for senior Undergraduate students, PhD students, Postdocs, and Junior Faculty on June 30, 2025. </p>
+    <p>We organized an in-person mentoring event at COLT 2025 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
   </div>
 </div>
 <section class="course-details" id="course-details">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <p> The event will take place <b>in-person</b> between 16:00-18:30pm CET (Central European Time) on Monday, June 30, 2025, the first-day of the <a href="http://learningtheory.org/colt2025/">COLT 2025</a> conference dedicated to workshops, tutorials, &amp; community events. The theme of this event is to explore strategies for building impactful research agendas across all areas of learning theory, and effectively communicating theoretical insights – both within the diverse COLT community and to the broader machine learning world. </p>
-        <p>The event will begin with a fireside chat with Peter Bartlett and Vitaly Feldman about their advice on how to communicate their research to a broad audience. Following the fireside chat, we will have a break for refreshments, followed by a mentorship roundtable event in which attendees will be randomly sorted to tables for small group discussion. Following a short how-to on delivering effective elevator pitches, participants will practice their "elevator pitch" for their research (or areas of interest if they are getting started with research), and receive feedback from mentors at their assigned table. Mentors will lead a discussion session after the activity to allow participants to ask questions and share their understanding. </p>
+        <p>We met from 16:00 to 18:30 local time in Lyon on Monday, June 30, 2025, the first day of <a href="http://learningtheory.org/colt2025/">COLT 2025</a>, dedicated to workshops, tutorials, and community events. The event focused on building research agendas in learning theory and communicating theoretical insights within the COLT community and to a broader machine learning audience.</p>
+        <p>Peter Bartlett and Vitaly Feldman opened the event with a fireside chat about communicating research to a broad audience. After a refreshment break, participants were randomly assigned to tables for small-group discussions. A short introduction to elevator pitches was followed by a chance to practice pitching a research project or area of interest and get feedback from mentors. Mentors then led a discussion and answered questions.</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section-with-bg" id="schedule">
+<section id="schedule">
   <div class="container">
-    <div class="section-title">
-      <h2>Community Event</h2>
-      <p>Event Schedule</p>
-    </div>
+    <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
-        <div class="col-lg-12 tab-pane fade show active">
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>June 30, 2025, 16:00 CET</time></div>
-            <div class="col-md-10">
-              <div class="speaker">
-                <img alt="Peter Bartlett" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/peter.webp"/>
-              </div>
-              <div class="speaker">
-                <img alt="Vitaly Feldman" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vitaly.webp"/>
-              </div>
-              <br/>
-              <h4>Fireside: Crafting and Communicating a Research Agenda. <span> <a href="https://people.eecs.berkeley.edu/~bartlett/">Peter Bartlett</a>, <a href="https://vtaly.net/">Vitaly Feldman</a></span></h4>
-              <p> Moderator: <a href="https://jlsorrell.github.io/">Jessica Sorrell</a></p>
-              <p> Venue: Amphitheater [T], École Normale Supérieure de Lyon </p>
+        <div class="row schedule-item">
+          {{ slot("16:00", zone="CEST") }}
+          <div class="schedule-body">
+            <div class="speaker">
+              <img alt="Peter Bartlett" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/peter.webp"/>
             </div>
+            <div class="speaker">
+              <img alt="Vitaly Feldman" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vitaly.webp"/>
+            </div>
+            <br/>
+            <h4>Fireside Chat: Crafting and Communicating a Research Agenda <span>{{ event_link("Peter Bartlett", "https://people.eecs.berkeley.edu/~bartlett/") }}, {{ event_link("Vitaly Feldman", "https://vtaly.net/") }}</span></h4>
+            <p> Moderator: {{ event_link("Jessica Sorrell", "https://jlsorrell.github.io/") }}</p>
+            <p> Venue: Amphitheater [T], École Normale Supérieure de Lyon </p>
           </div>
-          <div class="row schedule-item">
-            <div class="col-md-2"><time>June 30, 2025, 17:30 CET</time></div>
-            <div class="col-md-10">
-              <h4>Mentoring Roundtable + Practice Elevator Pitches.</h4>
-              <p><strong>Mentors:</strong> {{ mentor_names(workshop_mentors) }}</p>
-              <p> Venue: Amphitheater [T], École Normale Supérieure de Lyon </p>
-            </div>
+        </div>
+        <div class="row schedule-item">
+          {{ slot("17:30", zone="CEST") }}
+          <div class="schedule-body">
+            <h4>Mentoring Roundtable + Practice Elevator Pitches.</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↓</span></a></p>
+            <p> Venue: Amphitheater [T], École Normale Supérieure de Lyon </p>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+{{ mentor_section(workshop_mentors) }}
 {{ event_people("Organizers", "trainers", {
   "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
   "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
