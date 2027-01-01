@@ -215,6 +215,9 @@ class EventTest(unittest.TestCase):
                 for row, item in zip(rows, events):
                     self.assertEqual(row.time["datetime"], item["start"])
                     self.assertEqual(row["data-type"], item["category"])
+                    self.assertEqual(row.p.text, item["description"])
+                    if item["url"] == "alt22.html":
+                        self.assertIn("Nicole Immorlica", row["data-people"])
                     self.assertEqual(row.find_parent("section")["data-year"], str(item["year"]))
                     if item.get("report"):
                         self.assertIsNotNone(row.find("a", href=base + item["report"]))
@@ -275,9 +278,8 @@ class EventTest(unittest.TestCase):
                 self.assertEqual(date.time["datetime"], event["start"])
                 self.assertEqual(date.time.text, f'{event["date"]}, {event["year"]}')
                 self.assertIn(event["location"], date.text)
-                self.assertEqual(intro.select_one(".workshop-date + .workshop-description").text,
-                                 event["description"])
-                details = intro.select_one(".workshop-description + details")
+                details = intro.select_one(".workshop-date + details")
+                self.assertEqual(intro.select(".container > p"), [intro.select_one(".event-return"), date])
                 self.assertNotIn("open", details.attrs)
                 self.assertEqual(details.summary.text, "Workshop details")
                 self.assertTrue(details.p.get_text(strip=True))

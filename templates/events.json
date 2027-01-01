@@ -7,7 +7,7 @@
     "start": "2026-11-16",
     "location": "Online",
     "category": "Workshops",
-    "description": "Two sessions paired talks on “AI and the Future of Learning Theory” with mentoring roundtables.",
+    "description": "AI and the Future of Learning Theory",
     "schedule": "schedule"
   },
   {
@@ -17,7 +17,7 @@
     "date": "June 29",
     "start": "2026-06-29",
     "category": "Conference events",
-    "description": "Sanjoy Dasgupta and Nika Haghtalab discussed mentorship and how learning theory has changed over their careers.",
+    "description": "Fireside chat with Sanjoy Dasgupta and Nika Haghtalab",
     "location": "San Diego",
     "schedule": "schedule"
   },
@@ -29,7 +29,7 @@
     "start": "2025-12-04",
     "location": "Copenhagen",
     "category": "Socials",
-    "description": "A panel on research careers in Europe and the US opened the social, followed by mentoring tables and lunch.",
+    "description": "Working in the US vs Europe and Research Opportunities in Europe",
     "schedule": "schedule"
   },
   {
@@ -40,7 +40,7 @@
     "start": "2025-12-03",
     "location": "San Diego",
     "category": "Socials",
-    "description": "Gautam Kamath hosted a fireside chat with Jon Kleinberg, followed by small-group mentoring.",
+    "description": "Fireside chat with Jon Kleinberg",
     "schedule": "schedule"
   },
   {
@@ -51,7 +51,7 @@
     "start": "2025-11-20",
     "location": "Online",
     "category": "Workshops",
-    "description": "“Harnessing AI for Research, Learning, and Communicating” paired hands-on prompting exercises with panels on how AI is changing research.",
+    "description": "Harnessing AI for Research, Learning, and Communicating",
     "schedule": "schedule"
   },
   {
@@ -62,7 +62,7 @@
     "start": "2025-06-30",
     "location": "Lyon",
     "category": "Conference events",
-    "description": "After a fireside chat with Peter Bartlett and Vitaly Feldman, participants practiced pitching their research to mentors.",
+    "description": "Crafting and Communicating a Research Agenda",
     "schedule": "schedule"
   },
   {
@@ -73,7 +73,7 @@
     "start": "2024-12-12",
     "location": "Vancouver",
     "category": "Socials",
-    "description": "Lydia Zakynthinou interviewed Misha Belkin about “Learning Theory Research in the Era of LLMs” before the mentoring sessions.",
+    "description": "Learning Theory Research in the Era of LLMs",
     "schedule": "schedule"
   },
   {
@@ -84,7 +84,7 @@
     "start": "2024-11-13",
     "location": "Online",
     "category": "Workshops",
-    "description": "Researchers compared fast and slow approaches to theory problems and discussed when to work alone or with collaborators.",
+    "description": "Different approaches to learning theory research",
     "schedule": "schedule"
   },
   {
@@ -95,7 +95,7 @@
     "start": "2024-06-04",
     "location": "Online",
     "category": "Workshops",
-    "description": "Speakers shared how they build collaborations and break large research questions into smaller problems.",
+    "description": "The day-to-day life of an ML/theory researcher",
     "schedule": "schedule"
   },
   {
@@ -106,7 +106,7 @@
     "start": "2023-10-26",
     "location": "Online",
     "category": "Workshops",
-    "description": "Students practiced research pitches and gave one another feedback on talks in small groups.",
+    "description": "Elevator Pitches and Group Chats · Practice Talks and Feedback",
     "schedule": "schedule"
   },
   {
@@ -117,7 +117,7 @@
     "start": "2023-07-12",
     "location": "Bangalore",
     "category": "Conference events",
-    "description": "The “Growing your Research Sphere” panel explored how to find collaborators across disciplines and borders.",
+    "description": "Growing your Research Sphere",
     "schedule": "schedule"
   },
   {
@@ -128,7 +128,7 @@
     "start": "2022-10-26",
     "location": "Online",
     "category": "Workshops",
-    "description": "Researchers discussed how a first project can grow into a thesis and shape a career.",
+    "description": "Starting your Research Journey · Expanding your Research Profile",
     "schedule": "schedule"
   },
   {
@@ -139,7 +139,7 @@
     "start": "2022-07-02",
     "location": "London",
     "category": "Conference events",
-    "description": "The “Starting your Academic Journey” panel covered finding and starting research jobs in academia and industry.",
+    "description": "Starting your Academic Journey",
     "schedule": "schedule"
   },
   {
@@ -150,7 +150,7 @@
     "start": "2022-03-14",
     "location": "Online",
     "category": "Workshops",
-    "description": "Nicole Immorlica discussed constructive peer review, and Aaditya Ramdas shared strategies for reading papers.",
+    "description": "Peer Review · Reading Papers",
     "schedule": "schedule"
   },
   {
@@ -160,7 +160,7 @@
     "date": "November 8–12 and 22–24",
     "start": "2021-11-08",
     "category": "Programs",
-    "description": "PhD applicants met with senior mentors twice to review their application drafts and revisions."
+    "description": "In collaboration with Women in Machine Learning Theory (WiML-T)"
   },
   {
     "year": 2021,
@@ -170,7 +170,7 @@
     "start": "2021-08-04",
     "location": "Online",
     "category": "Workshops",
-    "description": "The workshop paired research spotlight talks with advice on graduate admissions, fellowships and academic jobs.",
+    "description": "Graduate school admissions, fellowships, and academic jobs",
     "schedule": "schedule"
   },
   {
@@ -181,7 +181,7 @@
     "start": "2021-04-20",
     "location": "Online",
     "category": "Programs",
-    "description": "Junior researchers launched a series of interviews and reports on ALT 2021 and its first mentoring workshop.",
+    "description": "Interviews, research summaries and a report from the first ALT Mentorship Workshop",
     "report": "blog/2021/04/20/alt-highlights-2021/index.html"
   },
   {
@@ -192,7 +192,7 @@
     "start": "2021-03-04",
     "location": "Online",
     "category": "Workshops",
-    "description": "Jacob Abernethy and Pravesh Kothari shared advice on giving talks, writing reviews and making the most of poster sessions.",
+    "description": "Giving talks, structuring papers, and writing reviews",
     "schedule": "schedule",
     "report": "blog/2021/05/06/alt-highlights-a-report-on-the-first-alt-mentoring-workshop/index.html"
   }
