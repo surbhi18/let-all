@@ -61,8 +61,9 @@
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-{% call workshop_intro("gather.town") %}
+{% call workshop_intro() %}
   <p>Our fall 2023 mentorship workshop focused on presenting research. It was open to undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
+  <p>The event took place online on gather.town on <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>.</p>
 {% endcall %}
 {{ event_people("Invited Speakers", "speakers", speakers) }}
 <section class="committee event-people container" id="student-speakers" aria-labelledby="student-speakers-heading">

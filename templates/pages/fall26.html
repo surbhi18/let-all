@@ -30,7 +30,7 @@
 {% block main %}
 {% call workshop_intro() %}
   <p>The workshop theme was <em>AI and the Future of Learning Theory</em>. Researchers, students, postdocs and faculty from theoretical computer science, machine learning and related fields were invited.</p>
-  <p>The two online sessions ran on Monday, November 16, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
+  <p>The two online sessions ran on Monday, <time datetime="{{ event.start }}">{{ event.date }}</time>, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
 {% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">

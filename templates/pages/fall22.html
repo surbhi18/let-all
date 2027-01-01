@@ -43,8 +43,9 @@
 {% from "schedule.html" import session_date, slot with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-{% call workshop_intro("gather.town") %}
+{% call workshop_intro() %}
   <p>In fall 2022, we organized a mentorship workshop with FODSI for undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
+  <p>The event took place online on gather.town on <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>.</p>
 {% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">

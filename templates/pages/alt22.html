@@ -23,9 +23,9 @@
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-{% call workshop_intro("gather.town") %}
+{% call workshop_intro() %}
   <p>In partnership with ALT 2022, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
-  <p>The event took place virtually (on gather.town) on March 14–15, 2022, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.</p>
+  <p>The event took place virtually (on gather.town) on <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2022/">ALT 2022</a> conference.</p>
 {% endcall %}
 {{ event_people("Speakers", "speakers", speakers) }}
 <section id="schedule">

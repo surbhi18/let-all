@@ -1,16 +1,10 @@
-{# Keep the program notes together under the date and location. #}
-{% macro workshop_intro(platform=none) -%}
+{# The archive label belongs on Events. Show the workshop's own introduction here. #}
+{% macro workshop_intro() -%}
 <header class="breadcrumbs workshop-intro" id="course-details">
   <div class="container">
     {% include "event-link.html" +%}
     <h1>{{ event.title }}</h1>
-    <p class="workshop-date">
-      <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>{% if event.get("location") %} · {{ event.location }}{% if platform %} ({{ platform }}){% endif %}{% endif +%}
-    </p>
-    <details>
-      <summary>Workshop details</summary>
-      {{ caller()|trim|indent(4) }}
-    </details>
+    {{ caller()|trim|indent(4) }}
   </div>
 </header>
 {% endmacro %}
