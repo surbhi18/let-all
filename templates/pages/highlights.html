@@ -10,7 +10,7 @@
     {% for post in alt_highlights %}
     <li>
       <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title.removeprefix('ALT Highlights – ') }}{% if post.external %}<span aria-hidden="true">&nbsp;↗</span>{% endif %}</a><br>
-      {{ post.author }} · <time datetime="{{ post.day }}">{{ post.day.strftime('%B') }} {{ post.day.day }}</time>{% if post.publication %} · {{ post.publication }}{% endif %}
+      <time datetime="{{ post.day }}">{{ post.day.strftime('%B') }}&nbsp;{{ post.day.day }}</time> · {{ post.author }}{% if post.publication %} ·&nbsp;{{ post.publication }}{% endif %}
     </li>
     {% endfor %}
   </ul>
