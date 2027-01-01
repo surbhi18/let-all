@@ -208,7 +208,7 @@ class LinkTest(unittest.TestCase):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
         self.assertFalse(home.select('a[href$="#mailing-list"]'))
         self.assertEqual([(a["href"], a.get_text(strip=True)) for a in home.select("#hero a")],
-                         [("events.html", "See events→")])
+                         [("about.html", "Learn more→")])
         community = BeautifulSoup((build.SITE / "community.html").read_text(), "html.parser")
         self.assertIsNotNone(community.select_one('main a[href="about.html#mailing-list"]'))
         page = BeautifulSoup((build.SITE / "about.html").read_text(), "html.parser")
