@@ -172,12 +172,18 @@ class LinkTest(unittest.TestCase):
     def test_team_membership(self):
         team = BeautifulSoup((build.SITE / "team.html").read_text(), "html.parser")
         workshop = team.find("h2", string="Workshop Committee").parent
-        self.assertIn("Ira Globus-Harris", [a.text for a in workshop.select("h4 a")])
-        former = team.select_one("#past-members")
-        self.assertEqual(former.h2.text, "Past Members")
+        current = {a.text for a in workshop.select(":scope > .row h4 a")}
+        self.assertIn("Ira Globus-Harris", current)
+        former = workshop.select_one("#past-members")
+        self.assertEqual(former.h3.text, "Past Members")
         past = {a.text for a in former.select("h4 a")}
-        self.assertIn("Ciara Pike-Burke", past)
-        self.assertTrue(past.isdisjoint(a.text for a in team.select(".committee:not(#past-members) h4 a")))
+        self.assertTrue({"Ciara Pike-Burke", "Vatsal Sharan", "Lydia Zakynthinou"} <= past)
+        self.assertTrue(past.isdisjoint(current))
+        credits = former.select('.member-content > a[href="colt.html#trainers"]')
+        self.assertEqual({link.parent.h4.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
+        office = BeautifulSoup((build.SITE / "officehours.html").read_text(), "html.parser")
+        self.assertIsNotNone(office.select_one('a[aria-label="Book a time with Lydia Zakynthinou"]'))
+        self.assertIsNone(office.select_one('a[href="colt.html#trainers"]'))
 
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")

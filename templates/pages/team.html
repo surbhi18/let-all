@@ -25,11 +25,25 @@
       {{ members([
         "Ira Globus-Harris",
         "Bingbin Liu",
-        "Vatsal Sharan",
         "Jessica Sorrell",
-        "Lydia Zakynthinou",
         "Tijana Zrnic"
       ]) }}
+    </div>
+    <div id="past-members">
+      <h3>Past Members</h3>
+      <div class="row">
+        {% call(name) members([
+          "Ciara Pike-Burke",
+          "Vatsal Sharan",
+          "Ramya Korlakai Vinayak",
+          "John Wright",
+          "Lydia Zakynthinou"
+        ]) %}
+          {% if name in ["Ramya Korlakai Vinayak", "John Wright"] %}
+          <a href="{{ base }}colt.html#trainers">COLT 2021 workshop organizer</a>
+          {% endif %}
+        {% endcall %}
+      </div>
     </div>
   </div>
   <div class="committee" id="trainers-4">
@@ -61,12 +75,6 @@
         "Po-Ling Loh",
         "Jenn Wortman Vaughan"
       ]) }}
-    </div>
-  </div>
-  <div class="committee" id="past-members">
-    <h2>Past Members</h2>
-    <div class="row">
-      {{ members(["Ciara Pike-Burke"]) }}
     </div>
   </div>
 </section>

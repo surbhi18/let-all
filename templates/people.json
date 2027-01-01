@@ -23,8 +23,7 @@
   "Ciara Pike-Burke": {
     "profile": "https://www.ma.imperial.ac.uk/~cpikebur/",
     "role": "Associate Professor in Statistics, Imperial College London",
-    "photo": "assets/img/trainers/ciara.webp",
-    "past_committee": "Workshop Committee"
+    "photo": "assets/img/trainers/ciara.webp"
   },
   "Ellen Vitercik": {
     "profile": "https://vitercik.github.io/",
@@ -51,6 +50,11 @@
     "profile": "https://jlsorrell.github.io/",
     "role": "Assistant Professor, Johns Hopkins University",
     "photo": "assets/img/speakers/jess.webp"
+  },
+  "John Wright": {
+    "profile": "https://people.eecs.berkeley.edu/~jswright/",
+    "role": "Assistant Professor, UC Berkeley",
+    "photo": "assets/img/colt/john.webp"
   },
   "Jonathan Ullman": {
     "profile": "https://jonathan-ullman.github.io/",
@@ -84,6 +88,11 @@
     "profile": "https://www.dpmms.cam.ac.uk/~pll28/index.html",
     "role": "Professor, University of Cambridge",
     "photo": "assets/img/trainers/po.jpg"
+  },
+  "Ramya Korlakai Vinayak": {
+    "profile": "https://ramyakv.github.io/",
+    "role": "Assistant Professor, University of Wisconsin–Madison",
+    "photo": "assets/img/colt/ramya.webp"
   },
   "Sandeep Silwal": {
     "profile": "https://sandeepsilwal.com/",
