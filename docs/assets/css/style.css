@@ -90,15 +90,18 @@ html { scroll-padding-top: 92px }
 @media (max-width: 991px) {
   #header { padding: 10px 0 }
 }
-@media (max-width: 540px) {
-  #header { padding: 6px 0 }
-  #header .container { gap: 0 .6rem; padding-inline: 4vw }
-  #header .logo a { gap: .38rem; font-size: 1.12rem; min-height: 44px }
-  #header .logo img { width: 32px; height: 32px }
-  #navigation { column-gap: clamp(.8rem, 4vw, 1.2rem); font-size: .9rem }
+@media (max-width: 767px) {
+  #header .container { max-width: 720px; gap: 0 .75rem }
+  #header .logo a { gap: .45rem; font-size: 1.2rem; min-height: 44px }
+  #header .logo img { width: 36px; height: 36px }
+  #navigation { column-gap: 1.15rem; font-size: .95rem }
 }
-@media (max-width: 359px) {
-  #header .logo span { display: none }
+@media (max-width: 575px) {
+  html { scroll-padding-top: 108px }
+  #header { padding: 4px 0 }
+  #header .container { flex-direction: column; padding-inline: 4vw }
+  #header .logo { margin: 0 }
+  #navigation { width: min(100%, 19rem); justify-content: space-between }
 }
 
 /* Welcome */

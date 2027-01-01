@@ -74,6 +74,9 @@ class LinkTest(unittest.TestCase):
             route = path.relative_to(build.SITE).as_posix()
             with self.subTest(page=route):
                 html = BeautifulSoup(path.read_text(), "html.parser")
+                brand = html.header.select_one(".logo a")
+                self.assertEqual(brand.get_text(strip=True), "Learning Theory Alliance")
+                self.assertEqual((path.parent / brand["href"]).resolve(), build.SITE / "index.html")
                 self.assertIsNone(html.header.select_one("details, summary, button"))
                 self.assertEqual([(a.get_text(strip=True), (path.parent / a["href"]).resolve())
                                   for a in html.nav.find_all("a", recursive=False)],
@@ -165,6 +168,16 @@ class LinkTest(unittest.TestCase):
                 else:
                     self.assertIsNone(card.select_one("a.btn"))
         self.assertEqual(seen, set(people))
+
+    def test_team_membership(self):
+        team = BeautifulSoup((build.SITE / "team.html").read_text(), "html.parser")
+        workshop = team.find("h2", string="Workshop Committee").parent
+        self.assertIn("Ira Globus-Harris", [a.text for a in workshop.select("h4 a")])
+        former = team.select_one("#past-members")
+        self.assertEqual(former.h2.text, "Past Members")
+        past = {a.text for a in former.select("h4 a")}
+        self.assertIn("Ciara Pike-Burke", past)
+        self.assertTrue(past.isdisjoint(a.text for a in team.select(".committee:not(#past-members) h4 a")))
 
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")

@@ -20,6 +20,12 @@
     "role": "Assistant Professor, MIT Sloan",
     "photo": "assets/img/speakers/chara.webp"
   },
+  "Ciara Pike-Burke": {
+    "profile": "https://www.ma.imperial.ac.uk/~cpikebur/",
+    "role": "Associate Professor in Statistics, Imperial College London",
+    "photo": "assets/img/trainers/ciara.webp",
+    "past_committee": "Workshop Committee"
+  },
   "Ellen Vitercik": {
     "profile": "https://vitercik.github.io/",
     "role": "Assistant Professor, Stanford University",
@@ -30,6 +36,11 @@
     "role": "Assistant Professor, NYU Courant",
     "photo": "assets/img/highlights/gautam.webp",
     "booking": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ20CYBkbJLJdQSpnKyf7eiFV74ReUjmTswI-RhU5M9RCFWyUbNNcuJ3R1ULZd9Yq0gPUe7DgEjw"
+  },
+  "Ira Globus-Harris": {
+    "profile": "https://globusharris.github.io/",
+    "role": "Assistant Research Professor, Cornell University",
+    "photo": "assets/img/speakers/ira.webp"
   },
   "Jenn Wortman Vaughan": {
     "profile": "https://www.jennwv.com/",
