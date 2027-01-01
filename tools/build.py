@@ -7,6 +7,8 @@ import subprocess
 import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urljoin
+from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +41,24 @@ def schedule_date(start, day):
 env.filters["schedule_date"] = schedule_date
 
 
+def intro_paragraphs(post, base):
+    """Reuse the original introduction and resolve its links from either archive URL."""
+    article = BeautifulSoup(post["body"], "html.parser")
+    paragraphs = article.find_all("p", recursive=False)
+    for number in post["intro"]:
+        if not 1 <= number <= len(paragraphs):
+            raise ValueError(f"Missing paragraph {number} in {post['path']}")
+        paragraph = paragraphs[number - 1]
+        for link in paragraph.select("a[href]"):
+            target = urljoin("/" + post["href"], link["href"])
+            if target.startswith("/"):
+                link["href"] = base + target.lstrip("/")
+        yield paragraph.decode_contents().strip()
+
+
+env.filters["intro_paragraphs"] = intro_paragraphs
+
+
 def read_posts():
     """Keep external links for posts we haven't imported yet."""
     archive = json.loads((POSTS / "archive.json").read_text())
@@ -53,17 +73,23 @@ def read_posts():
             raise ValueError(f"Expected YYYY-MM-DD-slug: {key}")
         day = date.fromisoformat(key[:10])
         url = day.strftime("%Y/%m/%d/") + key[11:] + "/"
-        entry = archive.get(key, ("", ""))
-        title, author = entry[:2]
-        excerpt = entry[2] if len(entry) > 2 else ""
+        entry = archive.get(key, {})
+        title = entry.get("title", "")
+        author = entry.get("author", "")
+        intro = entry.get("intro", [])
+        excerpt = ""
+        external = entry.get("url")
         body = None
         if key in sources:
+            if external:
+                raise ValueError(f"Post has both a local source and an external URL: {key}")
             path = sources[key]
             first, _, body = path.read_text().partition("\n")
             data = json.loads(first)
             title = data["title"]
             author = data.get("author") or author
-            excerpt = data.get("excerpt", excerpt)
+            intro = data.get("intro", intro)
+            excerpt = data.get("excerpt", "")
             if not title.strip() or not body.strip():
                 raise ValueError(f"Missing title or body in {path}")
             if path.suffix == ".md":
@@ -72,8 +98,10 @@ def read_posts():
                     text=True, input=body, stdout=subprocess.PIPE, check=True).stdout
         if body:
             body = body.replace("<img ", '<img loading="lazy" decoding="async" ')
-        yield dict(title=title, author=author, excerpt=excerpt, day=day, path=url, body=body,
-                   href="blog/" + url + "index.html" if body else BLOG + url)
+        yield dict(title=title, author=author, excerpt=excerpt, intro=intro if body else [],
+                   day=day, path=url, body=body, external=external,
+                   series=entry.get("series"), publication=entry.get("publication"),
+                   href="blog/" + url + "index.html" if body else external or BLOG + url)
 
 
 def render(destination, template, **context):
@@ -111,7 +139,7 @@ def asset_urls(site):
 
 def build(require_complete=False, production=False):
     posts = list(read_posts())
-    missing = [p for p in posts if p["body"] is None]
+    missing = [p for p in posts if p["body"] is None and not p["external"]]
     if (require_complete or production) and missing:
         raise SystemExit("Missing post bodies:\n" + "\n".join(p["path"] for p in missing))
     events = read_events()
@@ -122,6 +150,7 @@ def build(require_complete=False, production=False):
     mentor_links = json.loads((TEMPLATES / "mentor-links.json").read_text())
     mentor_links.update({name: entry["profile"] for name, entry in people.items()})
     env.globals.update(events=events, people=people, mentor_links=mentor_links,
+                       alt_highlights=[p for p in reversed(posts) if p["series"] == "ALT Highlights"],
                        events_by_url=events_by_url, event_affiliations=affiliations,
                        today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
@@ -143,8 +172,8 @@ def build(require_complete=False, production=False):
             render("blog/" + post["path"] + "index.html", "post.html",
                    title=post["title"], section="Blog", post=post,
                    math=any(token in post["body"] for token in ("$", r"\(", r"\[")))
-    print(f"Blog: {len(posts)} entries, {len(posts)-len(missing)} local articles, "
-          f"{len(missing)} links to original articles.")
+    print(f"Blog: {len(posts)} entries, {sum(bool(p['body']) for p in posts)} local articles, "
+          f"{sum(bool(p['external']) for p in posts)} guest links, {len(missing)} awaiting import.")
 
 
 if __name__ == "__main__":

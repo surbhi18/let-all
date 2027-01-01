@@ -2,7 +2,7 @@
 
 [GitHub Pages preview](https://surbhi18.github.io/let-all/) · [Events](https://surbhi18.github.io/let-all/events.html) · [Community](https://surbhi18.github.io/let-all/community.html) · [About](https://surbhi18.github.io/let-all/about.html) · [Blog](https://surbhi18.github.io/let-all/blog/)
 
-The public website lives in `docs/`. Its HTML, images, slides and styles are ready to serve. The blog includes the 12 published WordPress articles from 2021–2025 at their original dated URLs. The pages use MathJax for equations and require no WordPress installation or database.
+The public website lives in `docs/`. Its HTML, images, slides and styles are ready to serve. The blog includes the 12 published WordPress articles from 2021–2025 at their original dated URLs and direct links to four ALT Highlights articles hosted elsewhere. The pages use MathJax for equations and require no WordPress installation or database.
 
 ## Editing
 
@@ -37,12 +37,12 @@ python3 -m unittest discover -s tools -v
 
 The checks validate local destinations and fragments, flag empty or unnamed links, and check that accessibility attributes reference elements on the same page. External websites, booking availability and email delivery need separate checks.
 
-To add a post, create a file such as `posts/2026-06-01-example.md`. Start with a one-line JSON header, then add Markdown. For a preview on the blog page, copy a sentence or two from the post into the optional `excerpt` field as plain text. Use dollar signs for inline TeX and double dollar signs for display math.
+To add a post, create a file such as `posts/2026-06-01-example.md`. Start with a one-line JSON header, then add Markdown. Use `"intro":[1]` to preview the first paragraph, including author links, or `"intro":[1,2]` to show both opening paragraphs. The introduction should credit the authors since it replaces the separate byline on the archive. For a preview with a separate byline, use a plain-text `excerpt` instead. Use dollar signs for inline TeX and double dollar signs for display math.
 
 ```markdown
-{"title":"An example post","author":"Author name","excerpt":"How much data do we need?"}
+{"title":"An example post","author":"Author name","intro":[1]}
 
-How much data do we need?
+Author name asks how much data we need.
 
 Here is a bound on the error $R(h)$.
 ```
@@ -60,7 +60,9 @@ python3 tools/import_wordpress.py ../export.xml --uploads ../public_html/blog/wp
 python3 tools/import_wordpress.py ../database.sql.gz --table wp_posts --uploads ../public_html/blog/wp-content/uploads
 ```
 
-Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. Each entry in `posts/archive.json` contains the title, guest byline and optional excerpt, in that order. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
+Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
+
+In `posts/archive.json`, each entry has a title and author. Imported posts can select their introduction with `intro`. Guest posts hosted elsewhere use `url` and `publication`. All entries marked `"series": "ALT Highlights"` also appear on the ALT 2021 Highlights page in publication order.
 
 ## Publishing
 

@@ -17,7 +17,7 @@ from test_import_wordpress import item
 class BlogTest(unittest.TestCase):
     def test_archive_excerpts(self):
         posts = list(build.read_posts())
-        self.assertTrue(any(post["excerpt"] for post in posts))
+        self.assertTrue(any(post["intro"] for post in posts))
         for route in ("blog/index.html", "blog/page/2/index.html"):
             page = build.SITE / route
             html = BeautifulSoup(page.read_text(), "html.parser")
@@ -25,12 +25,38 @@ class BlogTest(unittest.TestCase):
             self.assertEqual(len(rows), len(posts))
             for row, post in zip(rows, posts):
                 with self.subTest(route=route, post=post["title"]):
-                    excerpt = row.select_one(".excerpt")
-                    self.assertEqual(excerpt.get_text() if excerpt else "", post["excerpt"])
-                    if excerpt and post["body"]:
-                        article = (page.parent / row.select_one("h3 a")["href"]).resolve()
-                        body = BeautifulSoup(article.read_text(), "html.parser").select_one(".body")
-                        self.assertIn(excerpt.get_text(), " ".join(body.get_text().split()))
+                    excerpts = row.select(".excerpt")
+                    if not post["intro"]:
+                        self.assertEqual([p.text for p in excerpts], [post["excerpt"]] if post["excerpt"] else [])
+                        continue
+                    self.assertIsNone(row.select_one(".byline"))
+                    article = (page.parent / row.select_one("h3 a")["href"]).resolve()
+                    body = BeautifulSoup(article.read_text(), "html.parser").select_one(".body")
+                    paragraphs = body.find_all("p", recursive=False)
+                    self.assertEqual(len(excerpts), len(post["intro"]))
+                    for preview, number in zip(excerpts, post["intro"]):
+                        original = paragraphs[number - 1]
+                        self.assertEqual(preview.text, original.text.strip())
+                        self.assertEqual([urljoin(page.as_uri(), a["href"]) for a in preview.select("a")],
+                                         [urljoin(article.as_uri(), a["href"]) for a in original.select("a")])
+            rohith = html.find("a", string="Rohith Kuditipudi")
+            self.assertEqual(rohith["href"], "https://web.stanford.edu/~rohithk/")
+            self.assertTrue(rohith.parent.text.startswith("Watermarking of language models"))
+
+    def test_alt_highlights_links(self):
+        index = build.SITE / "blog/2021/04/20/alt-highlights-2021/index.html"
+        article = BeautifulSoup(index.read_text(), "html.parser")
+        links = [urljoin(index.as_uri(), a["href"]) for a in article.select(".body p:last-of-type a")]
+        self.assertEqual(len(set(links)), 6)
+        for route in ("blog/index.html", "blog/page/2/index.html", "highlights.html"):
+            page = build.SITE / route
+            html = BeautifulSoup(page.read_text(), "html.parser")
+            if route == "highlights.html":
+                self.assertEqual([urljoin(page.as_uri(), a["href"]) for a in html.select("#articles a")], links)
+            else:
+                titles = [urljoin(page.as_uri(), a["href"]) for a in html.select(".archive h3 a")]
+                for link in links:
+                    self.assertEqual(titles.count(link), 1)
 
     def test_blog(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -45,7 +71,7 @@ class BlogTest(unittest.TestCase):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.touch()
             key = "2024-05-06-post-1"
-            (posts / "archive.json").write_text(json.dumps({key: ["Title", "Guest researcher"]}))
+            (posts / "archive.json").write_text(json.dumps({key: {"title": "Title", "author": "Guest researcher"}}))
             # A one-post test archive has no reports about real workshops.
             events = build.read_events()
             for event in events:

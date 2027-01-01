@@ -17,6 +17,8 @@
 .entry span { color: var(--color-secondary); font-weight: 500 }
 .byline { margin: .3rem 0 0; color: #635664; font-size: .95rem; line-height: 1.5 }
 .excerpt { margin: .7rem 0 0; color: var(--color-heading); font: 1.1rem/1.55 Georgia, serif; text-wrap: pretty }
+/* Keep the introduction's own links above the full-row article link. */
+.excerpt a { position: relative; z-index: 1; text-decoration: underline; text-decoration-thickness: 1px }
 .story { max-width: 790px; overflow-wrap: anywhere }
 .story h1 { font-size: clamp(2rem,4.1vw,3.1rem); margin: 1.6rem 0 1rem }
 .author { font-size: 1.14rem; margin-bottom: .6rem }

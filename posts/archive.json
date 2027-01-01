@@ -1,62 +1,92 @@
 {
-  "2025-11-26-watermarking-language-models": [
-    "Watermarking language models",
-    "Rohith Kuditipudi",
-    "As an extreme example, if a user asks a language model to recite the alphabet, then the (correct) output will be the same regardless of whether we apply a watermark."
-  ],
-  "2025-08-11-incentivizing-desirable-effort-in-strategic-classification": [
-    "Incentivizing “Desirable” Effort in Strategic Classification",
-    "Diptangshu Sen and Juba Ziani",
-    "In the space of strategic classification, it is important to distinguish what is gaming the classifier and what is investing in legitimate improvements to pass the classifier."
-  ],
-  "2025-07-21-testing-assumptions-of-learning-algorithms": [
-    "Testing Assumptions of Learning Algorithms",
-    "Arsen Vasilyan",
-    "For noise-resistant learning algorithms, a key consideration emerges: what can these algorithms assume about how the data-points are distributed?"
-  ],
-  "2025-03-05-the-interface-between-reinforcement-learning-theory-and-language-model-post-training": [
-    "The Interface Between Reinforcement Learning Theory and Language Model Post-Training",
-    "Akshay Krishnamurthy and Audrey Huang",
-    "Overoptimization can be understood by connecting the RLHF setting to a subfield of reinforcement learning theory known as offline reinforcement learning."
-  ],
-  "2024-12-20-structure-agnostic-causal-estimation": [
-    "Structure-Agnostic Causal Estimation",
-    "Jikai Jin and Vasilis Syrgkanis",
-    "For each patient, we never simultaneously observe the outcome under the new medicine (treatment) and the outcome under the baseline treatment (control)."
-  ],
-  "2024-09-11-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-2": [
-    "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 2",
-    "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
-    "In this blog post, we will see how to modify the one-inclusion graph algorithm to achieve high probability bounds. Towards this, we will see a connection to online learning and a technique known as online-to-batch."
-  ],
-  "2024-06-06-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-1": [
-    "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 1",
-    "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
-    "One of the key contributions of computer science is the formalization of the concept of learning. These definitions try to get at the heart of the question of what patterns can be recognized from examples."
-  ],
-  "2024-04-29-the-curious-landscape-of-multiclass-learning": [
-    "The Curious Landscape of Multiclass Learning",
-    "Nataly Brukhim and Chirag Pabbaraju",
-    "On the whole, the clean mathematical picture of binary classification did not generalize, revealing a landscape of multiclass learning far more puzzling than initially expected."
-  ],
-  "2024-03-13-calibration-for-decision-making-a-principled-approach-to-trustworthy-ml": [
-    "Calibration for Decision Making: A Principled Approach to Trustworthy ML",
-    "Georgy Noarov and Aaron Roth",
-    "Calibration is a popular tool for uncertainty quantification. But what exactly is it good for?"
-  ],
-  "2021-05-06-alt-highlights-a-report-on-the-first-alt-mentoring-workshop": [
-    "ALT Highlights – A Report on the First ALT Mentoring Workshop",
-    "Keziah Naggita and Sutanu Gayen",
-    "The How-to-talks session (focused on networking skills, structuring papers, talks, and reviews) was the most popular session among attendees."
-  ],
-  "2021-05-04-alt-highlights-an-interview-with-the-pc-chairs-of-alt-2021": [
-    "ALT Highlights – An Interview with the PC Chairs of ALT 2021",
-    "Sutanu Gayen and Michal Moshkovitz",
-    "Can chairs bring their own personality into the conference? How?"
-  ],
-  "2021-04-20-alt-highlights-2021": [
-    "Introducing ALT Highlights 2021",
-    "Learning Theory Alliance",
-    "Did you miss out on the conference? Don't have time to go through all the proceedings?"
-  ]
+  "2025-11-26-watermarking-language-models": {
+    "title": "Watermarking language models",
+    "author": "Rohith Kuditipudi",
+    "intro": [1]
+  },
+  "2025-08-11-incentivizing-desirable-effort-in-strategic-classification": {
+    "title": "Incentivizing “Desirable” Effort in Strategic Classification",
+    "author": "Diptangshu Sen and Juba Ziani",
+    "intro": [1]
+  },
+  "2025-07-21-testing-assumptions-of-learning-algorithms": {
+    "title": "Testing Assumptions of Learning Algorithms",
+    "author": "Arsen Vasilyan",
+    "intro": [1]
+  },
+  "2025-03-05-the-interface-between-reinforcement-learning-theory-and-language-model-post-training": {
+    "title": "The Interface Between Reinforcement Learning Theory and Language Model Post-Training",
+    "author": "Akshay Krishnamurthy and Audrey Huang",
+    "intro": [1]
+  },
+  "2024-12-20-structure-agnostic-causal-estimation": {
+    "title": "Structure-Agnostic Causal Estimation",
+    "author": "Jikai Jin and Vasilis Syrgkanis",
+    "intro": [1]
+  },
+  "2024-09-11-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-2": {
+    "title": "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 2",
+    "author": "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
+    "intro": [1]
+  },
+  "2024-06-06-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-1": {
+    "title": "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 1",
+    "author": "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
+    "intro": [1, 2]
+  },
+  "2024-04-29-the-curious-landscape-of-multiclass-learning": {
+    "title": "The Curious Landscape of Multiclass Learning",
+    "author": "Nataly Brukhim and Chirag Pabbaraju",
+    "intro": [1, 2]
+  },
+  "2024-03-13-calibration-for-decision-making-a-principled-approach-to-trustworthy-ml": {
+    "title": "Calibration for Decision Making: A Principled Approach to Trustworthy ML",
+    "author": "Georgy Noarov and Aaron Roth",
+    "intro": [1]
+  },
+  "2021-07-19-trends-in-machine-learning-theory": {
+    "title": "ALT Highlights – Trends in Machine Learning Theory",
+    "author": "Margalit Glasgow, Michal Moshkovitz and Cyrus Rashtchian",
+    "series": "ALT Highlights",
+    "publication": "The Simons Institute Blog",
+    "url": "https://blog.simons.berkeley.edu/2021/07/trends-in-machine-learning-theory/"
+  },
+  "2021-05-06-alt-highlights-a-report-on-the-first-alt-mentoring-workshop": {
+    "title": "ALT Highlights – A Report on the First ALT Mentoring Workshop",
+    "author": "Keziah Naggita and Sutanu Gayen",
+    "series": "ALT Highlights",
+    "intro": [2]
+  },
+  "2021-05-04-alt-highlights-an-interview-with-the-pc-chairs-of-alt-2021": {
+    "title": "ALT Highlights – An Interview with the PC Chairs of ALT 2021",
+    "author": "Sutanu Gayen and Michal Moshkovitz",
+    "series": "ALT Highlights",
+    "intro": [2]
+  },
+  "2021-04-30-equilibrium-computation-and-the-foundations-of-deep-learning": {
+    "title": "ALT Highlights – Equilibrium Computation and the Foundations of Deep Learning",
+    "author": "Kush Bhatia and Cyrus Rashtchian",
+    "series": "ALT Highlights",
+    "publication": "Windows On Theory",
+    "url": "https://windowsontheory.org/2021/04/30/alt-highlights-equilibrium-computation-and-the-foundations-of-deep-learning/"
+  },
+  "2021-04-26-an-equivalence-between-private-learning-and-online-learning": {
+    "title": "ALT Highlights – An Equivalence between Private Learning and Online Learning",
+    "author": "Kush Bhatia and Margalit Glasgow",
+    "series": "ALT Highlights",
+    "publication": "DifferentialPrivacy.org",
+    "url": "https://differentialprivacy.org/alt-highlights/"
+  },
+  "2021-04-23-an-interview-with-joelle-pineau": {
+    "title": "ALT Highlights – An Interview with Joelle Pineau",
+    "author": "Michal Moshkovitz and Keziah Naggita",
+    "series": "ALT Highlights",
+    "publication": "Machine Learning (Theory)",
+    "url": "https://hunch.net/?p=13762948"
+  },
+  "2021-04-20-alt-highlights-2021": {
+    "title": "Introducing ALT Highlights 2021",
+    "author": "Learning Theory Alliance",
+    "intro": [2]
+  }
 }

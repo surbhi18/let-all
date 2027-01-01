@@ -6,6 +6,14 @@
 {% block main %}
 {% call workshop_intro() %}
   <p>Read the <a href="{{ base }}{{ event.get('report', 'blog/index.html') }}">ALT Highlights series</a> for interviews, research summaries and a report from the first ALT Mentorship Workshop.</p>
+  <ul class="resource-list" id="articles">
+    {% for post in alt_highlights %}
+    <li>
+      <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title.removeprefix('ALT Highlights – ') }}{% if post.external %}<span aria-hidden="true">&nbsp;↗</span>{% endif %}</a><br>
+      {{ post.author }} · <time datetime="{{ post.day }}">{{ post.day.strftime('%B') }} {{ post.day.day }}</time>{% if post.publication %} · {{ post.publication }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 {% endcall %}
 {{ event_people("Editor", "trainers", {
   "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/highlights/gautam.webp")

@@ -11,13 +11,19 @@
       <article class="row">
         <div>
           <h3 class="entry">
-            <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title }}<span aria-hidden="true">&nbsp;→</span></a>
+            <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title }}<span aria-hidden="true">&nbsp;{{ '↗' if post.external else '→' }}</span></a>
           </h3>
+          {% if post.intro %}
+          {% for paragraph in post|intro_paragraphs(base) %}
+          <p class="excerpt">{{ paragraph|safe }}</p>
+          {% endfor %}
+          {% else %}
           {% if post.author %}
-          <p class="byline">{{ post.author }}</p>
+          <p class="byline">{{ post.author }}{% if post.publication %} · {{ post.publication }}{% endif %}</p>
           {% endif %}
           {% if post.excerpt %}
           <p class="excerpt">{{ post.excerpt }}</p>
+          {% endif %}
           {% endif %}
         </div>
         <time class="date" datetime="{{ post.day }}">{{ post.day.strftime('%b') }} {{ post.day.day }}</time>
