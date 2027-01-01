@@ -263,6 +263,25 @@ class EventTest(unittest.TestCase):
                         names = [link.get_text(strip=True) for link in links]
                         self.assertEqual(names, sorted(names, key=build.surname_key))
 
+    def test_workshop_introductions(self):
+        for event in build.read_events():
+            if event["category"] != "Workshops":
+                continue
+            with self.subTest(event=event["url"]):
+                page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
+                intro = page.select_one("main > .workshop-intro")
+                self.assertEqual(intro.h1.text, event["title"])
+                date = intro.select_one("h1 + .workshop-date")
+                self.assertEqual(date.time["datetime"], event["start"])
+                self.assertEqual(date.time.text, f'{event["date"]}, {event["year"]}')
+                self.assertIn(event["location"], date.text)
+                self.assertEqual(intro.select_one(".workshop-date + .workshop-description").text,
+                                 event["description"])
+                details = intro.select_one(".workshop-description + details")
+                self.assertNotIn("open", details.attrs)
+                self.assertEqual(details.summary.text, "Workshop details")
+                self.assertTrue(details.p.get_text(strip=True))
+
     def test_workshop_resources(self):
         records = json.loads((build.TEMPLATES / "event-affiliations.json").read_text())
         routes = {e["title"]: e["url"] for e in build.read_events()}

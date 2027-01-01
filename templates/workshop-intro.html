@@ -1,0 +1,17 @@
+{# Use the same date, location and one-sentence summary on the archive and workshop pages. #}
+{% macro workshop_intro(platform=none) -%}
+<header class="breadcrumbs workshop-intro" id="course-details">
+  <div class="container">
+    {% include "event-link.html" +%}
+    <h1>{{ event.title }}</h1>
+    <p class="workshop-date">
+      <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>{% if event.get("location") %} · {{ event.location }}{% if platform %} ({{ platform }}){% endif %}{% endif +%}
+    </p>
+    <p class="workshop-description">{{ event.description }}</p>
+    <details>
+      <summary>Workshop details</summary>
+      {{ caller()|trim|indent(4) }}
+    </details>
+  </div>
+</header>
+{% endmacro %}

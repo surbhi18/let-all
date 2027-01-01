@@ -26,23 +26,12 @@
 {% set workshop_mentors = session_1_mentors + session_2_mentors %}
 {% from "event-people.html" import session_mentors, event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The workshop theme was <em>AI and the Future of Learning Theory</em>. Researchers, students, postdocs and faculty from theoretical computer science, machine learning and related fields were invited.</p>
-        <p>The two online sessions ran on Monday, November 16, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>The workshop theme was <em>AI and the Future of Learning Theory</em>. Researchers, students, postdocs and faculty from theoretical computer science, machine learning and related fields were invited.</p>
+  <p>The two online sessions ran on Monday, November 16, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
+{% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">
   <div class="container">

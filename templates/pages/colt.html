@@ -40,37 +40,16 @@
 } %}
 {% from "event-people.html" import linked_names, session_chair, event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>In partnership with COLT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>
-          The event took place on gather.town on August 4–5, 2021, during the virtual portion of <a href="http://learningtheory.org/colt2021/">COLT 2021</a>. It included an academic workshop, technical talks, and social events.
-        </p>
-        <p>
-          The academic workshop focused on graduate school admissions, fellowships, and academic jobs.
-        </p>
-        <p>
-          Each session featured three 15-minute spotlight talks on recent work in learning theory.
-        </p>
-        <p>
-          The social events included speed networking, mentorship tables, games, and more.
-        </p>
-        <p>
-          <a href="https://www.wiml-t.org/">WiML-T</a> also organized a panel on career paths in industry and academia during the virtual part of COLT 2021.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro("gather.town") %}
+  <p>In partnership with COLT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
+  <p>The event took place on gather.town on August 4–5, 2021, during the virtual portion of <a href="http://learningtheory.org/colt2021/">COLT 2021</a>. It included an academic workshop, technical talks, and social events.</p>
+  <p>The academic workshop focused on graduate school admissions, fellowships, and academic jobs.</p>
+  <p>Each session featured three 15-minute spotlight talks on recent work in learning theory.</p>
+  <p>The social events included speed networking, mentorship tables, games, and more.</p>
+  <p><a href="https://www.wiml-t.org/">WiML-T</a> also organized a panel on career paths in industry and academia during the virtual part of COLT 2021.</p>
+{% endcall %}
 {{ event_people("Speakers", "speakers", speakers) }}
 <section id="schedule">
   <div class="container">

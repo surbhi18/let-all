@@ -41,25 +41,11 @@
 } %}
 {% from "event-people.html" import session_mentors, linked_names, session_chair, event_people, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>In fall 2022, we organized a mentorship workshop with FODSI for undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>
-          The event took place online on gather.town on October 26–27, 2022.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro("gather.town") %}
+  <p>In fall 2022, we organized a mentorship workshop with FODSI for undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
+{% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">
   <div class="container">

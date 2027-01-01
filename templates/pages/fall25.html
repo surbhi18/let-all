@@ -27,28 +27,13 @@
 ] %}
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>The workshop's theme was "Harnessing AI for Research, Learning, and Communicating". The workshop welcomed researchers, students, postdocs, and faculty of all levels, across theoretical computer science, machine learning, and adjacent fields.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>
-          The event took place virtually on November 20–21, 2025.
-        </p>
-        <p>Both sessions included a talk on using AI tools in research and learning, a hands-on prompting exercise, a panel on the uses and broader impact of AI in research, and mentoring tables.
-        </p>
-        <p>OpenAI provided a conference workspace where participants could try ChatGPT’s reasoning models and research tools during the hands-on exercise.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>The workshop's theme was "Harnessing AI for Research, Learning, and Communicating". The workshop welcomed researchers, students, postdocs, and faculty of all levels, across theoretical computer science, machine learning, and adjacent fields.</p>
+  <p>Both sessions included a talk on using AI tools in research and learning, a hands-on prompting exercise, a panel on the uses and broader impact of AI in research, and mentoring tables.</p>
+  <p>OpenAI provided a conference workspace where participants could try ChatGPT’s reasoning models and research tools during the hands-on exercise.</p>
+{% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">
   <div class="container">

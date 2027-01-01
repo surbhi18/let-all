@@ -46,25 +46,12 @@
 } %}
 {% from "event-people.html" import event_people, portrait_list, linked_names, session_chair, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>In partnership with ALT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>
-          The event took place virtually (on gather.town) on March 4–5, 2021, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2021/">ALT 2021</a> conference.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro("gather.town") %}
+  <p>In partnership with ALT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
+  <p>The event took place virtually (on gather.town) on March 4–5, 2021, two weeks before the <a href="http://algorithmiclearningtheory.org/alt2021/">ALT 2021</a> conference.</p>
+{% endcall %}
 {{ event_people("Invited Speakers", "speakers", invited_speakers) }}
 {{ event_people("Student and Postdoc Speakers", "student-speakers", participant_speakers) }}
 <section id="schedule">

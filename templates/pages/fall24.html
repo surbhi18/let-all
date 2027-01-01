@@ -23,27 +23,12 @@
 } %}
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>Our fall 2024 mentorship workshop explored different approaches to learning theory research. It was open to senior undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields. FODSI sponsored the workshop in part.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>
-          The event took place virtually on gather.town on November 13–14, 2024.
-        </p>
-        <p><b>Session 1 ran from 08:45 to 13:30 ET and Session 2 from 20:15 to 01:00 ET.</b> Both sessions began on November 13 Eastern time and covered the same topics.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro("gather.town") %}
+  <p>Our fall 2024 mentorship workshop explored different approaches to learning theory research. It was open to senior undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields. FODSI sponsored the workshop in part.</p>
+  <p>Session 1 ran from 08:45 to 13:30 ET and Session 2 from 20:15 to 01:00 ET. Both sessions began on November 13 Eastern time and covered the same topics.</p>
+{% endcall %}
 {{ event_people("Speakers", "speakers", speakers) }}
 <section id="schedule">
   <div class="container">

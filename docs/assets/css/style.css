@@ -300,7 +300,14 @@ section {
 .event-return a { color: var(--color-secondary); font-weight: 600 }
 .breadcrumbs:has(+ .community) .container, .community.container { max-width: 1010px }
 .breadcrumbs:has(+ .conduct) .container, .conduct .container { max-width: 56rem }
-.breadcrumbs:has(+ .course-details) .container, .course-details .container { max-width: 60rem }
+.breadcrumbs:has(+ .course-details) .container, .course-details .container, .workshop-intro .container { max-width: 60rem }
+.workshop-intro { padding-block: clamp(1.5rem, 3vw, 2.3rem) 1.35rem }
+.workshop-intro .event-return { margin: 0 0 1.1rem }
+.workshop-intro .workshop-date { margin-top: .55rem; color: #62565d; font-size: 1rem; font-weight: 550 }
+.workshop-intro .workshop-description { max-width: 72ch }
+.workshop-intro details { margin-top: .65rem }
+.workshop-intro details p { max-width: 76ch; font-size: 1rem; line-height: 1.65 }
+.workshop-intro details p a { font-weight: 600 }
 .community, .events-page { padding-bottom: 4rem }
 @media (max-width: 575px) {
   .breadcrumbs .container, .community.container, .events-page.container, .course-details .container,
@@ -742,8 +749,8 @@ section {
 #schedule .talks > li + li { border-top: 1px solid var(--color-border); margin-top: .6rem; padding-top: .8rem }
 #schedule .talk-title { color: var(--color-heading); line-height: 1.5; margin-bottom: .15rem }
 #schedule .talk-title :is(.person-name, a) { font-weight: 650 }
-#schedule summary { color: var(--color-primary); cursor: pointer; font-weight: 600; width: fit-content; padding-block: .3rem }
-#schedule summary:is(:hover, :focus-visible) { color: var(--color-secondary); text-decoration: underline; text-underline-offset: .2em }
+.workshop-intro summary, #schedule summary { color: var(--color-primary); cursor: pointer; font-weight: 600; width: fit-content; padding-block: .3rem }
+.workshop-intro summary:is(:hover, :focus-visible), #schedule summary:is(:hover, :focus-visible) { color: var(--color-secondary); text-decoration: underline; text-underline-offset: .2em }
 #schedule .abstract-body { border-left: 2px solid var(--color-border); margin: .35rem 0 .65rem; padding-left: 1rem }
 #schedule .abstract-body > :last-child { margin-bottom: 0 }
 #schedule .abstract-body ul { padding-left: 1.25rem }
