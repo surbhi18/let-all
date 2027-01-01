@@ -42,11 +42,11 @@ def schedule_date(start, day):
 env.filters["schedule_date"] = schedule_date
 
 
-def intro_paragraphs(post, base):
-    """Reuse the original introduction and resolve its links from either archive URL."""
-    article = BeautifulSoup(post["body"], "html.parser")
+def intro_paragraphs(post, base, profiles):
+    """Resolve links from the original introduction or the guest authors' profiles."""
+    article = BeautifulSoup(post["body"] or "", "html.parser")
     paragraphs = article.find_all("p", recursive=False)
-    links = {}
+    links = profiles if post["external"] else {}
     for number in post["intro"]:
         if not 1 <= number <= len(paragraphs):
             raise ValueError(f"Missing paragraph {number} in {post['path']}")

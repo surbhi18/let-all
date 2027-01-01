@@ -28,6 +28,13 @@ class BlogTest(unittest.TestCase):
             for row, post in zip(rows, posts):
                 with self.subTest(route=route, post=post["title"]):
                     excerpts = row.select(".excerpt")
+                    if post["external"] and post["preview"]:
+                        self.assertEqual(row.select_one(".byline").text, post["publication"])
+                        self.assertEqual(len(excerpts), 1)
+                        self.assertNotRegex(excerpts[0].text, r"[\[\]]")
+                        names = [a.text for a in excerpts[0].select("a")]
+                        self.assertEqual(post["author"].replace(" and ", ", ").split(", "), names)
+                        continue
                     if not post["intro"]:
                         self.assertEqual([p.text for p in excerpts], [post["excerpt"]] if post["excerpt"] else [])
                         continue
@@ -54,15 +61,22 @@ class BlogTest(unittest.TestCase):
         article = BeautifulSoup(index.read_text(), "html.parser")
         links = [urljoin(index.as_uri(), a["href"]) for a in article.select(".body p:last-of-type a")]
         self.assertEqual(len(set(links)), 6)
-        for route in ("blog/index.html", "blog/page/2/index.html", "highlights.html"):
+        highlights = build.SITE / "highlights.html"
+        page = BeautifulSoup(highlights.read_text(), "html.parser")
+        items = page.select("#articles > li")
+        self.assertEqual([urljoin(highlights.as_uri(), li.a["href"]) for li in items], links)
+        descriptions = [item.select_one(".excerpt").get_text(strip=True) for item in items]
+        self.assertEqual(len(set(descriptions)), 6)
+        self.assertTrue(all(descriptions))
+        for route in ("blog/index.html", "blog/page/2/index.html"):
             page = build.SITE / route
             html = BeautifulSoup(page.read_text(), "html.parser")
-            if route == "highlights.html":
-                self.assertEqual([urljoin(page.as_uri(), a["href"]) for a in html.select("#articles a")], links)
-            else:
-                titles = [urljoin(page.as_uri(), a["href"]) for a in html.select(".archive h3 a")]
-                for link in links:
-                    self.assertEqual(titles.count(link), 1)
+            rows = html.select(".archive article")
+            titles = [urljoin(page.as_uri(), row.h3.a["href"]) for row in rows]
+            for link, description in zip(links, descriptions):
+                self.assertEqual(titles.count(link), 1)
+                row = rows[titles.index(link)]
+                self.assertEqual(row.select_one(".excerpt").get_text(strip=True), description)
 
     def test_blog(self):
         with tempfile.TemporaryDirectory() as tmp:

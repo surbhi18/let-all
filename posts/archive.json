@@ -57,6 +57,7 @@
     "author": "Margalit Glasgow, Michal Moshkovitz and Cyrus Rashtchian",
     "series": "ALT Highlights",
     "publication": "The Simons Institute Blog",
+    "preview": "[Margalit Glasgow], [Michal Moshkovitz], and [Cyrus Rashtchian] survey ALT 2021 papers on new learning models, trustworthy machine learning, and reinforcement learning.",
     "url": "https://blog.simons.berkeley.edu/2021/07/trends-in-machine-learning-theory/"
   },
   "2021-05-06-alt-highlights-a-report-on-the-first-alt-mentoring-workshop": {
@@ -78,6 +79,7 @@
     "author": "Kush Bhatia and Cyrus Rashtchian",
     "series": "ALT Highlights",
     "publication": "Windows On Theory",
+    "preview": "[Kush Bhatia] and [Cyrus Rashtchian] interview Constantinos Daskalakis about his keynote on finding local Nash equilibria in two-player games.",
     "url": "https://windowsontheory.org/2021/04/30/alt-highlights-equilibrium-computation-and-the-foundations-of-deep-learning/"
   },
   "2021-04-26-an-equivalence-between-private-learning-and-online-learning": {
@@ -85,6 +87,7 @@
     "author": "Kush Bhatia and Margalit Glasgow",
     "series": "ALT Highlights",
     "publication": "DifferentialPrivacy.org",
+    "preview": "Why are the same concept classes learnable online and with differential privacy? [Kush Bhatia] and [Margalit Glasgow] walk through Shay Moran’s tutorial.",
     "url": "https://differentialprivacy.org/alt-highlights/"
   },
   "2021-04-23-an-interview-with-joelle-pineau": {
@@ -92,6 +95,7 @@
     "author": "Michal Moshkovitz and Keziah Naggita",
     "series": "ALT Highlights",
     "publication": "Machine Learning (Theory)",
+    "preview": "[Michal Moshkovitz] and [Keziah Naggita] ask Joelle Pineau how she got started in reinforcement learning and what drew her to health care.",
     "url": "https://hunch.net/?p=13762948"
   },
   "2021-04-20-alt-highlights-2021": {

@@ -13,8 +13,11 @@
           <h3 class="entry">
             <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title }}<span aria-hidden="true">&nbsp;{{ '↗' if post.external else '→' }}</span></a>
           </h3>
-          {% if post.intro %}
-          {% for paragraph in post|intro_paragraphs(base) %}
+          {% if post.intro or (post.external and post.preview) %}
+          {% if post.publication %}
+          <p class="byline">{{ post.publication }}</p>
+          {% endif %}
+          {% for paragraph in post|intro_paragraphs(base, mentor_links) %}
           <p class="excerpt">{{ paragraph|safe }}</p>
           {% endfor %}
           {% else %}

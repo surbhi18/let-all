@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set title = event.title %}
-{% set description = "Highlights from the ALT 2021 Mentorship Workshop showcasing success stories and testimonials from participants in the learning theory community." %}
+{% set description = "Interviews, tutorial and keynote coverage, and a report from the first ALT Mentoring Workshop." %}
 {% from "event-people.html" import event_people with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
@@ -9,8 +9,11 @@
   <ul class="resource-list" id="articles">
     {% for post in alt_highlights %}
     <li>
-      <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title.removeprefix('ALT Highlights – ') }}{% if post.external %}<span aria-hidden="true">&nbsp;↗</span>{% endif %}</a><br>
-      <time datetime="{{ post.day }}">{{ post.day.strftime('%B') }}&nbsp;{{ post.day.day }}</time> · {{ post.author }}{% if post.publication %} ·&nbsp;{{ post.publication }}{% endif %}
+      <time datetime="{{ post.day }}">{{ post.day.strftime('%B') }}&nbsp;{{ post.day.day }}</time> ·
+      <strong><a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title.removeprefix('ALT Highlights – ') }}{% if post.external %}<span aria-hidden="true">&nbsp;↗</span>{% endif %}</a></strong>{{ ' · ' ~ post.publication if post.publication else '' }}
+      {% for paragraph in post|intro_paragraphs(base, mentor_links) %}
+      <div class="excerpt">{{ paragraph|safe }}</div>
+      {% endfor %}
     </li>
     {% endfor %}
   </ul>
@@ -19,11 +22,11 @@
   "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/highlights/gautam.webp")
 }) }}
 {{ event_people("Journalists", "trainers-2", {
-  "Kush Bhatia": ("https://simons.berkeley.edu/people/kush-bhatia", "assets/img/highlights/kush.webp"),
-  "Sutanu Gayen": ("https://cse.iitk.ac.in/users/sutanu/", "assets/img/highlights/sutanu.jpg"),
+  "Kush Bhatia": (mentor_links["Kush Bhatia"], "assets/img/highlights/kush.webp"),
+  "Sutanu Gayen": (mentor_links["Sutanu Gayen"], "assets/img/highlights/sutanu.jpg"),
   "Margalit Glasgow": (mentor_links["Margalit Glasgow"], "assets/img/highlights/margalit.jpg"),
-  "Michal Moshkovitz": ("https://sites.google.com/view/michal-moshkovitz", "assets/img/highlights/michal.jpg"),
-  "Keziah Naggita": ("https://www.ttic.edu/student-alumni/", "assets/img/highlights/keziah.webp"),
-  "Cyrus Rashtchian": ("https://sites.google.com/site/cyrusrashtchian/", "assets/img/highlights/cyrus.jpg")
+  "Michal Moshkovitz": (mentor_links["Michal Moshkovitz"], "assets/img/highlights/michal.jpg"),
+  "Keziah Naggita": (mentor_links["Keziah Naggita"], "assets/img/highlights/keziah.webp"),
+  "Cyrus Rashtchian": (mentor_links["Cyrus Rashtchian"], "assets/img/highlights/cyrus.jpg")
 }) }}
 {% endblock %}
