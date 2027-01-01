@@ -29,11 +29,11 @@
 
 <section id="about" class="container ways" aria-labelledby="ways-heading">
   <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="1448" height="1086" loading="lazy" decoding="async" src="{{ base }}assets/img/roundtable-balanced.webp">
-  <div>
+  <div id="stories">
     <h2 id="ways-heading">Explore LeT-All</h2>
     <a href="{{ base }}events.html"><h3>Events</h3>
       <p>Mentorship workshops, conference panels and socials.</p></a>
-    <a href="{{ base }}podcast.html"><h3>Podcast</h3>
+    <a id="podcast" href="{{ base }}podcast.html"><h3>Podcast</h3>
       <p>Chara Podimata talks with researchers about their work and careers.</p></a>
     <a href="{{ base }}officehours.html"><h3>Office Hours</h3>
       <p>Talk one-on-one with a mentor about research or graduate school.</p></a>
@@ -51,28 +51,6 @@
       <a href="{{ base }}events.html">View all events <span aria-hidden="true">→</span></a>
     </div>
     {% include "featured.html" %}
-  </div>
-</section>
-<section class="voices container" aria-labelledby="stories">
-  <div class="latest-heading">
-    <h2 id="stories">From the community</h2>
-    <a href="{{ base }}community.html">Explore the community <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="voice-list">
-    <article>
-      <h3><a href="{{ base }}blog/index.html">Research blog <span aria-hidden="true">→</span></a></h3>
-      {% if featured_post %}
-      <a class="feature-title" href="{{ base }}{{ featured_post.href }}">{{ featured_post.title }}</a>
-      <p>By {{ featured_post.author }}</p>
-      {% endif %}
-    </article>
-    <article id="podcast">
-      <a href="{{ base }}podcast.html">
-        <h3>Podcast <span aria-hidden="true">→</span></h3>
-        <span class="feature-title">Probably Approximately Correct Learners</span>
-      </a>
-      <p>Hosted by Chara Podimata</p>
-    </article>
   </div>
 </section>
 {% endblock %}

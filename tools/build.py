@@ -123,7 +123,6 @@ def build(require_complete=False, production=False):
                        today=today, assets=asset_urls(SITE),
                        recent=[event for event in events if event["start"] < today],
                        upcoming=[event for event in reversed(events) if event["start"] >= today],
-                       featured_post=posts[0] if posts else None,
                        math=False, preview=not production, section="", description="")
     for source in sorted((TEMPLATES / "pages").glob("*.html")):
         render(source.name, "pages/" + source.name, event=events_by_url.get(source.name),

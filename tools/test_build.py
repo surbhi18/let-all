@@ -117,6 +117,8 @@ class LinkTest(unittest.TestCase):
                          [("Events", "events.html"), ("Podcast", "podcast.html"),
                           ("Office Hours", "officehours.html"), ("Blog", "blog/index.html"),
                           ("Resources", "resources.html")])
+        for url in ("blog/index.html", "podcast.html"):
+            self.assertEqual(len(home.main.find_all("a", href=url)), 1)
         self.assertNotIn("volunteer", home.get_text().lower())
 
     def test_section_headings(self):
