@@ -30,7 +30,8 @@
 </section>
 {%- endmacro %}
 
-{% macro event_people(title, anchor, roster, mentors=none, volunteers=none, show_affiliations=true) -%}
+{% macro event_people(title, anchor, roster, mentors=none, volunteers=none, show_affiliations=true,
+                      social_committee=none, volunteer_title="Volunteers") -%}
 <section class="committee event-people container" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
   <h2 id="{{ anchor }}-heading">{{ title }}</h2>
   <ul class="roster">
@@ -39,8 +40,16 @@
     <li>{{ portrait(name, url, photo, show_affiliations) }}</li>
     {% endfor %}
   </ul>
+  {% if social_committee %}
+  <h3 id="social-committee">Social Committee</h3>
+  <ul class="name-list">
+    {% for name in social_committee|by_surname %}
+    <li>{{ event_link(name, social_committee[name]) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
   {% if volunteers %}
-  <h3 id="volunteers">Volunteers</h3>
+  <h3 id="volunteers">{{ volunteer_title }}</h3>
   <p class="volunteer-list">
     {%- for name in volunteers|by_surname -%}
     <a href="{{ volunteers[name] }}">{{ name }}</a>{{ ", " if not loop.last }}

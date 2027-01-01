@@ -602,8 +602,8 @@ section {
 #speakers, #student-speakers, #mentors { padding-block: 0 }
 #speakers h2, #student-speakers h2, #mentors h2 { padding-top: 1.6rem }
 #speakers h2, #schedule + #mentors h2 { border-top: 1px solid var(--color-border) }
-#speakers .roster { gap: 1rem 1.5rem }
-#speakers .roster, #student-speakers .name-list, #mentors .mentor-list { padding-bottom: 1.65rem; border-bottom: 1px solid var(--color-border) }
+:is(#speakers, #student-speakers) .roster { gap: 1rem 1.5rem }
+#speakers .roster, #student-speakers > ul, #mentors .mentor-list { padding-bottom: 1.65rem; border-bottom: 1px solid var(--color-border) }
 #schedule + #mentors .mentor-list { padding-bottom: 0; border: 0 }
 .affiliation { font: 400 .875rem/1.4 var(--font-sans); color: #62565d }
 .event-people .member .affiliation { display: block; margin-top: .16rem }
@@ -615,8 +615,8 @@ section {
 .name-list a, .volunteer-list a { font-weight: 550 }
 .volunteer-list a { display: inline-block; text-decoration: underline; text-underline-offset: .2em }
 .name-list .affiliation { display: inline-block; max-width: 100% }
-#speakers .member { gap: .8rem; font-size: 1rem }
-#speakers img { width: 56px; height: 56px }
+:is(#speakers, #student-speakers) .member { gap: .8rem; font-size: 1rem }
+:is(#speakers, #student-speakers) img { width: 56px; height: 56px }
 .event-people h3 {
   font-size: 1.15rem; color: var(--color-primary); font-weight: 650;
   letter-spacing: -.015em; margin: 1.65rem 0 .45rem;
@@ -630,11 +630,11 @@ section {
 }
 @media (max-width: 575px) {
   .event-people.container, #schedule > .container { padding-inline: 6vw }
-  .event-people .roster, #speakers .roster { gap: 1.1rem .85rem }
-  .event-people .member, #speakers .member { flex-direction: column; gap: .45rem; font-size: .96rem; text-align: center }
+  .event-people .roster, :is(#speakers, #student-speakers) .roster { gap: 1.1rem .85rem }
+  .event-people .member, :is(#speakers, #student-speakers) .member { flex-direction: column; gap: .45rem; font-size: .96rem; text-align: center }
   .event-people h2 { margin-bottom: .95rem }
   #speakers h2, #student-speakers h2, #mentors h2 { padding-top: 1.35rem }
-  #speakers .roster, #student-speakers .name-list, #mentors .mentor-list { padding-bottom: 1.35rem }
+  #speakers .roster, #student-speakers > ul, #mentors .mentor-list { padding-bottom: 1.35rem }
   .name-list { grid-template-columns: 1fr; row-gap: .45rem }
   .breadcrumbs .event-return { font-size: .9rem; column-gap: .7rem }
   .workshop-links { gap: .4rem .9rem }

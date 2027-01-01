@@ -1,13 +1,10 @@
 {% extends "base.html" %}
 {% set title = event.title %}
 {% set description = "ALT 2021 Mentorship Workshop organized in partnership with ALT 2021. One-day virtual mentorship workshop with events for undergraduate, masters, PhD students and postdocs." %}
-{% set speakers = {
+{% set invited_speakers = {
   "Jacob Abernethy": ("https://www.cc.gatech.edu/~jabernethy9/", "assets/img/speakers/jake.webp"),
-  "Ainesh Bakshi": ("http://aineshbakshi.com/", "assets/img/speakers/ainesh.webp"),
-  "Marco Carmosino": ("https://marco.ntime.org/", "assets/img/speakers/marco.jpg"),
   "Kamalika Chaudhuri": ("https://cseweb.ucsd.edu/~kamalika/", "assets/img/speakers/kamalika.jpg"),
   "Nadav Cohen": ("https://www.cohennadav.com/", "assets/img/speakers/nadav.jpeg"),
-  "Emily Diana": ("https://www.emilyruthdiana.com/", "assets/img/speakers/emily.jpg"),
   "Rafael Frongillo": ("https://raf.prof/", "assets/img/speakers/raf.jpg"),
   "Shafi Goldwasser": ("https://www.csail.mit.edu/person/shafi-goldwasser", "assets/img/speakers/shafi.jpeg"),
   "Zhiyi Huang": ("https://i.cs.hku.hk/~zhiyi/", "assets/img/speakers/zhiyi.jpg"),
@@ -17,10 +14,39 @@
   "Lester Mackey": ("https://web.stanford.edu/~lmackey/", "assets/img/speakers/lester.jpg"),
   "Jamie Morgenstern": ("https://jamiemorgenstern.com/", "assets/img/speakers/jamie.jpeg"),
   "Praneeth Netrapalli": (mentor_links["Praneeth Netrapalli"], "assets/img/speakers/praneeth.jpg"),
-  "Mingda Qiao": ("https://sites.google.com/site/acmonsterqiao/", "assets/img/speakers/mingda.jpg"),
   "Vatsal Sharan": ("https://web.stanford.edu/~vsharan/", "assets/img/speakers/vatsal.jpg"),
   "Mary Wootters": ("https://sites.google.com/site/marywootters/", "assets/img/speakers/mary.jpg")
 } %}
+{% set participant_speakers = {
+  "Ainesh Bakshi": ("http://aineshbakshi.com/", "assets/img/speakers/ainesh.webp"),
+  "Marco Carmosino": ("https://marco.ntime.org/", "assets/img/speakers/marco.jpg"),
+  "Emily Diana": ("https://www.emilyruthdiana.com/", "assets/img/speakers/emily.jpg"),
+  "Mingda Qiao": ("https://sites.google.com/site/acmonsterqiao/", "assets/img/speakers/mingda.jpg")
+} %}
+{% set speakers = dict(invited_speakers, **participant_speakers) %}
+{% set organizers = {
+  "Surbhi Goel": ("https://www.surbhigoel.com/", "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": ("https://nika-haghtalab.com/", "assets/img/trainers/nika.webp"),
+  "Ellen Vitercik": ("https://vitercik.github.io/", "assets/img/trainers/ellen.webp")
+} %}
+{% set social_committee = {
+  "Sumegha Garg": "https://sites.google.com/view/sumegha-garg/home",
+  "Suriya Gunasekar": "https://sgunasekar.github.io/",
+  "Thodoris Lykouris": people["Thodoris Lykouris"].profile
+} %}
+{% set session_chairs = {
+  "Eric Balkanski": "https://ericbalkanski.com/",
+  "Nishanth Dikkala": "https://nishanthdikkala.github.io/",
+  "Sam Hopkins": mentor_links["Sam Hopkins"],
+  "Qi Lei": "https://cecilialeiqi.github.io/",
+  "Thodoris Lykouris": people["Thodoris Lykouris"].profile,
+  "Pasin Manurangsi": "https://pasin30055.github.io/",
+  "Bo Waggoner": "https://www.bowaggoner.com/",
+  "Cyril Zhang": mentor_links["Cyril Zhang"]
+} %}
+{% macro session_chair(name) -%}
+<p>Session chair: <a href="{{ session_chairs[name] }}">{{ name }}</a></p>
+{%- endmacro %}
 {% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% block main %}
@@ -42,7 +68,8 @@
     </div>
   </div>
 </section>
-{{ event_people("Speakers", "speakers", speakers) }}
+{{ event_people("Invited Speakers", "speakers", invited_speakers) }}
+{{ event_people("Student and Postdoc Speakers", "student-speakers", participant_speakers) }}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -61,9 +88,9 @@
           {{ slot("09:15") }}
           <div class="schedule-body">
             <div class="speaker">
-              <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/surbhi.webp"/>
+              <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}{{ organizers["Surbhi Goel"][1] }}"/>
             </div>
-            <h4>Welcome Remarks. <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span></h4>
+            <h4>Welcome Remarks. <span>{{ event_link("Surbhi Goel", organizers["Surbhi Goel"][0]) }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
@@ -74,7 +101,7 @@
             {{ speaker_photo("Pravesh Kothari") }}
             <h4>How-to Talks. <span>{{ speaker_link("Jacob Abernethy") }}, {{ speaker_link("Pravesh Kothari") }}</span></h4>
             <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Pravesh.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jake.pdf">Part2</a>]</p>
-            <p> Session chair: <a href="https://cyrilzhang.com/">Cyril Zhang</a></p>
+            {{ session_chair("Cyril Zhang") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>
           </div>
@@ -83,7 +110,7 @@
           {{ slot("11:15") }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -94,7 +121,7 @@
             {{ speaker_photo("Kamalika Chaudhuri") }}
             {{ speaker_photo("Marco Carmosino") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Kamalika Chaudhuri") }}, Presenter: {{ speaker_link("Marco Carmosino") }}</span></h4>
-            <p> Session chair: <a href="https://cecilialeiqi.github.io/">Qi Lei</a></p>
+            {{ session_chair("Qi Lei") }}
             <p> Venue: Room A (gather.town) </p>
             <p> Title: Efficient, Noise-Tolerant, and Private Learning via Boosting</p>
             <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
@@ -106,7 +133,7 @@
             {{ speaker_photo("Robert Kleinberg") }}
             {{ speaker_photo("Emily Diana") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Robert Kleinberg") }}, Presenter: {{ speaker_link("Emily Diana") }}</span></h4>
-            <p> Session chair: <a href="https://ericbalkanski.com/">Eric Balkanski</a></p>
+            {{ session_chair("Eric Balkanski") }}
             <p> Venue: Room B (gather.town) </p>
             <p> Title: Minimax and Lexicographically Fair Learning: Algorithms, Experiments, and Generalization</p>
             <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
@@ -116,7 +143,7 @@
           {{ slot("12:30") }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -135,7 +162,7 @@
           {{ slot("13:45") }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -145,7 +172,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Po-Ling Loh") }}
             <h4>General Research Talk. <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
-            <p> Session chair: <a href="http://people.csail.mit.edu/nishanthd/">Nishanth Dikkala</a></p>
+            {{ session_chair("Nishanth Dikkala") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Mean estimation for entangled single-sample distributions</p>
             <p>Abstract: We consider the problem of estimating the common mean of univariate data, when independent samples are drawn from non-identical symmetric, unimodal distributions. This captures the setting where all samples are Gaussian with different unknown variances. We propose an estimator that adapts to the level of heterogeneity in the data, achieving near-optimality in both the i.i.d. setting and some heterogeneous settings, where the fraction of "low-noise" points is as small as log(n)/n. Our estimator is a hybrid of the modal interval, shorth, and median estimators from classical statistics. The rates depend on the percentile of the mixture distribution, making our estimators useful even for distributions with infinite variance. This is joint work with Ankit Pensia and Varun Jog.</p>
@@ -156,7 +183,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Vatsal Sharan") }}
             <h4>General Research Talk. <span>{{ speaker_link("Vatsal Sharan") }}</span></h4>
-            <p> Session chair: <a href="http://people.csail.mit.edu/nishanthd/">Nishanth Dikkala</a></p>
+            {{ session_chair("Nishanth Dikkala") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Sample Amplification: Increasing Dataset Size even when Learning is Impossible</p>
             <p>Abstract: Is learning a distribution always necessary for generating new samples from the distribution? To study this, we introduce the problem of sample "amplification": given n independent draws from an unknown distribution, D, to what extent is it possible to output a set of m &gt; n datapoints that are indistinguishable from m i.i.d. draws from D? Curiously, we show that nontrivial amplification is often possible in the regime where the number of datapoints n is too small to learn D to any nontrivial accuracy.  We also discuss some connections between this setting and the challenge of interpreting the behavior of GANs and other ML/AI systems. This is based on joint work with Brian Axelrod, Shivam Garg and Greg Valiant.</p>
@@ -177,9 +204,9 @@
           {{ slot("20:15") }}
           <div class="schedule-body">
             <div class="speaker">
-              <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
+              <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}{{ organizers["Nika Haghtalab"][1] }}"/>
             </div>
-            <h4>Welcome Remarks. <span>{{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span></h4>
+            <h4>Welcome Remarks. <span>{{ event_link("Nika Haghtalab", organizers["Nika Haghtalab"][0]) }}</span></h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
         </div>
@@ -190,7 +217,7 @@
             {{ speaker_photo("Jamie Morgenstern") }}
             <h4>How-to Talks. <span>{{ speaker_link("Rafael Frongillo") }}, {{ speaker_link("Jamie Morgenstern") }}</span></h4>
             <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Raf.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jamie.pdf">Part2</a>]</p>
-            <p> Session chair: <a href="https://www.bowaggoner.com/">Bo Waggoner</a></p>
+            {{ session_chair("Bo Waggoner") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>
           </div>
@@ -199,7 +226,7 @@
           {{ slot("22:15") }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -209,7 +236,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Shafi Goldwasser") }}
             <h4> Ask Me Anything. <span>{{ speaker_link("Shafi Goldwasser") }}</span></h4>
-            <p> Moderator: {{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</p>
+            <p> Moderator: {{ event_link("Nika Haghtalab", organizers["Nika Haghtalab"][0]) }}</p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants were invited to “ask anything” of a senior member of the learning theory community. Suggested topics included choosing research directions, working across disciplines, experiencing success and failure in research, and fostering inclusion and diversity.</p>
           </div>
@@ -218,7 +245,7 @@
           {{ slot("23:30") }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -229,7 +256,7 @@
             {{ speaker_photo("Praneeth Netrapalli") }}
             {{ speaker_photo("Mingda Qiao") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Praneeth Netrapalli") }}, Presenter: {{ speaker_link("Mingda Qiao") }}</span></h4>
-            <p> Session chair: <a href="https://pasin30055.github.io/">Pasin Manurangsi</a></p>
+            {{ session_chair("Pasin Manurangsi") }}
             <p> Venue: Room A (gather.town) </p>
             <p> Title: Stronger Calibration Lower Bounds via Sidestepping</p>
             <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
@@ -241,7 +268,7 @@
             {{ speaker_photo("Mary Wootters") }}
             {{ speaker_photo("Ainesh Bakshi") }}
             <h4>Talk Dissection. <span>Discussant: {{ speaker_link("Mary Wootters") }}, Presenter: {{ speaker_link("Ainesh Bakshi") }}</span></h4>
-            <p> Session chair: <a href="https://www.samuelbhopkins.com/">Sam Hopkins</a></p>
+            {{ session_chair("Sam Hopkins") }}
             <p> Venue: Room B (gather.town) </p>
             <p> Title: List-Decodable Subspace Recovery: Dimension Independent Error in Polynomial Time</p>
             <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
@@ -251,7 +278,7 @@
           {{ slot("00:45", day=2) }}
           <div class="schedule-body">
             <h4>Break</h4>
-            <p>Social chairs: <a href="https://sites.google.com/view/sumegha-garg/home">Sumegha Garg</a>, <a href="http://sgunasekar.github.io/">Suriya Gunasekar</a>, <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <p>Hosted by the <a href="#social-committee">Social Committee</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other attendees at tables organized by topic, where senior community members were available to answer questions and offer advice.</p>
           </div>
@@ -261,7 +288,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Nadav Cohen") }}
             <h4>General Research Talk. <span>{{ speaker_link("Nadav Cohen") }}</span></h4>
-            <p> Session chair: <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            {{ session_chair("Thodoris Lykouris") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Implicit Regularization in Deep Learning: Lessons Learned from Matrix and Tensor Factorization</p>
             <p>Abstract: Understanding deep learning calls for addressing three fundamental questions: expressiveness, optimization and generalization.  Expressiveness refers to the ability of compactly sized deep neural networks to represent functions capable of solving real-world problems.  Optimization concerns the effectiveness of simple gradient-based algorithms in solving non-convex neural network training programs.  Generalization treats the phenomenon of an implicit regularization preventing deep learning models from overfitting even when having much more parameters than examples to learn from.  This talk will describe a series of works aimed at unraveling some of the mysteries behind generalization.  Appealing to matrix and tensor factorization, I will present theoretical and empirical results that shed light on both implicit regularization of neural networks and the properties of real-world data translating it to generalization.
@@ -273,7 +300,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Zhiyi Huang") }}
             <h4>General Research Talk. <span>{{ speaker_link("Zhiyi Huang") }}</span></h4>
-            <p> Session chair: <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            {{ session_chair("Thodoris Lykouris") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p> Title: Settling the Sample Complexity of Single-parameter Revenue Maximization</p>
             <p>Abstract: This work settles the sample complexity of single-parameter revenue maximization by showing matching upper and lower bounds, up to a poly-logarithmic factor, for all families of value distributions that have been considered in the literature. The upper bounds are unified under a novel framework, which builds on the strong revenue monotonicity by Devanur, Huang, and Psomas (STOC 2016), and an information theoretic argument. This is fundamentally different from the previous approaches that rely on either constructing an epsilon-net of the mechanism space, explicitly or implicitly via statistical learning theory, or learning an approximately accurate version of the virtual values. To our knowledge, it is the first time information theoretical arguments are used to show sample complexity upper bounds, instead of lower bounds. Our lower bounds are also unified under a meta construction of hard instances.</p>
@@ -291,4 +318,6 @@
     </div>
   </div>
 </section>
+{{ event_people("Organizers", "trainers", organizers, social_committee=social_committee,
+                volunteers=session_chairs, volunteer_title="Volunteer Session Chairs") }}
 {% endblock %}
