@@ -30,9 +30,9 @@
   "Ellen Vitercik": ("https://vitercik.github.io/", "assets/img/trainers/ellen.webp")
 } %}
 {% set social_committee = {
-  "Sumegha Garg": "https://sites.google.com/view/sumegha-garg/home",
-  "Suriya Gunasekar": "https://sgunasekar.github.io/",
-  "Thodoris Lykouris": people["Thodoris Lykouris"].profile
+  "Sumegha Garg": ("https://sites.google.com/view/sumegha-garg/home", "assets/img/speakers/sumegha-garg.png"),
+  "Suriya Gunasekar": ("https://sgunasekar.github.io/", "assets/img/speakers/suriya.webp"),
+  "Thodoris Lykouris": (people["Thodoris Lykouris"].profile, people["Thodoris Lykouris"].photo)
 } %}
 {% set session_chairs = {
   "Eric Balkanski": "https://ericbalkanski.com/",
@@ -44,11 +44,8 @@
   "Bo Waggoner": "https://www.bowaggoner.com/",
   "Cyril Zhang": mentor_links["Cyril Zhang"]
 } %}
-{% macro session_chair(name) -%}
-<p>Session chair: <a href="{{ session_chairs[name] }}">{{ name }}</a></p>
-{%- endmacro %}
-{% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
-{% from "schedule.html" import session_date, slot with context %}
+{% from "event-people.html" import event_people, portrait_list, linked_names, session_chair, event_link, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -174,8 +171,10 @@
             <h4>General Research Talk. <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
             {{ session_chair("Nishanth Dikkala") }}
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Mean estimation for entangled single-sample distributions</p>
-            <p>Abstract: We consider the problem of estimating the common mean of univariate data, when independent samples are drawn from non-identical symmetric, unimodal distributions. This captures the setting where all samples are Gaussian with different unknown variances. We propose an estimator that adapts to the level of heterogeneity in the data, achieving near-optimality in both the i.i.d. setting and some heterogeneous settings, where the fraction of "low-noise" points is as small as log(n)/n. Our estimator is a hybrid of the modal interval, shorth, and median estimators from classical statistics. The rates depend on the percentile of the mixture distribution, making our estimators useful even for distributions with infinite variance. This is joint work with Ankit Pensia and Varun Jog.</p>
+            <p class="talk-title">Mean estimation for entangled single-sample distributions</p>
+            {% call talk_abstract("Po-Ling Loh") %}
+              <p>We consider the problem of estimating the common mean of univariate data, when independent samples are drawn from non-identical symmetric, unimodal distributions. This captures the setting where all samples are Gaussian with different unknown variances. We propose an estimator that adapts to the level of heterogeneity in the data, achieving near-optimality in both the i.i.d. setting and some heterogeneous settings, where the fraction of "low-noise" points is as small as log(n)/n. Our estimator is a hybrid of the modal interval, shorth, and median estimators from classical statistics. The rates depend on the percentile of the mixture distribution, making our estimators useful even for distributions with infinite variance. This is joint work with Ankit Pensia and Varun Jog.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -185,8 +184,10 @@
             <h4>General Research Talk. <span>{{ speaker_link("Vatsal Sharan") }}</span></h4>
             {{ session_chair("Nishanth Dikkala") }}
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Sample Amplification: Increasing Dataset Size even when Learning is Impossible</p>
-            <p>Abstract: Is learning a distribution always necessary for generating new samples from the distribution? To study this, we introduce the problem of sample "amplification": given n independent draws from an unknown distribution, D, to what extent is it possible to output a set of m &gt; n datapoints that are indistinguishable from m i.i.d. draws from D? Curiously, we show that nontrivial amplification is often possible in the regime where the number of datapoints n is too small to learn D to any nontrivial accuracy.  We also discuss some connections between this setting and the challenge of interpreting the behavior of GANs and other ML/AI systems. This is based on joint work with Brian Axelrod, Shivam Garg and Greg Valiant.</p>
+            <p class="talk-title">Sample Amplification: Increasing Dataset Size even when Learning is Impossible</p>
+            {% call talk_abstract("Vatsal Sharan") %}
+              <p>Is learning a distribution always necessary for generating new samples from the distribution? To study this, we introduce the problem of sample "amplification": given n independent draws from an unknown distribution, D, to what extent is it possible to output a set of m &gt; n datapoints that are indistinguishable from m i.i.d. draws from D? Curiously, we show that nontrivial amplification is often possible in the regime where the number of datapoints n is too small to learn D to any nontrivial accuracy.  We also discuss some connections between this setting and the challenge of interpreting the behavior of GANs and other ML/AI systems. This is based on joint work with Brian Axelrod, Shivam Garg and Greg Valiant.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -290,9 +291,11 @@
             <h4>General Research Talk. <span>{{ speaker_link("Nadav Cohen") }}</span></h4>
             {{ session_chair("Thodoris Lykouris") }}
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Implicit Regularization in Deep Learning: Lessons Learned from Matrix and Tensor Factorization</p>
-            <p>Abstract: Understanding deep learning calls for addressing three fundamental questions: expressiveness, optimization and generalization.  Expressiveness refers to the ability of compactly sized deep neural networks to represent functions capable of solving real-world problems.  Optimization concerns the effectiveness of simple gradient-based algorithms in solving non-convex neural network training programs.  Generalization treats the phenomenon of an implicit regularization preventing deep learning models from overfitting even when having much more parameters than examples to learn from.  This talk will describe a series of works aimed at unraveling some of the mysteries behind generalization.  Appealing to matrix and tensor factorization, I will present theoretical and empirical results that shed light on both implicit regularization of neural networks and the properties of real-world data translating it to generalization.
+            <p class="talk-title">Implicit Regularization in Deep Learning: Lessons Learned from Matrix and Tensor Factorization</p>
+            {% call talk_abstract("Nadav Cohen") %}
+              <p>Understanding deep learning calls for addressing three fundamental questions: expressiveness, optimization and generalization.  Expressiveness refers to the ability of compactly sized deep neural networks to represent functions capable of solving real-world problems.  Optimization concerns the effectiveness of simple gradient-based algorithms in solving non-convex neural network training programs.  Generalization treats the phenomenon of an implicit regularization preventing deep learning models from overfitting even when having much more parameters than examples to learn from.  This talk will describe a series of works aimed at unraveling some of the mysteries behind generalization.  Appealing to matrix and tensor factorization, I will present theoretical and empirical results that shed light on both implicit regularization of neural networks and the properties of real-world data translating it to generalization.
               Works covered in the talk were in collaboration with Sanjeev Arora, Wei Hu, Yuping Luo, Asaf Maman and Noam Razin.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -302,8 +305,10 @@
             <h4>General Research Talk. <span>{{ speaker_link("Zhiyi Huang") }}</span></h4>
             {{ session_chair("Thodoris Lykouris") }}
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Settling the Sample Complexity of Single-parameter Revenue Maximization</p>
-            <p>Abstract: This work settles the sample complexity of single-parameter revenue maximization by showing matching upper and lower bounds, up to a poly-logarithmic factor, for all families of value distributions that have been considered in the literature. The upper bounds are unified under a novel framework, which builds on the strong revenue monotonicity by Devanur, Huang, and Psomas (STOC 2016), and an information theoretic argument. This is fundamentally different from the previous approaches that rely on either constructing an epsilon-net of the mechanism space, explicitly or implicitly via statistical learning theory, or learning an approximately accurate version of the virtual values. To our knowledge, it is the first time information theoretical arguments are used to show sample complexity upper bounds, instead of lower bounds. Our lower bounds are also unified under a meta construction of hard instances.</p>
+            <p class="talk-title">Settling the Sample Complexity of Single-parameter Revenue Maximization</p>
+            {% call talk_abstract("Zhiyi Huang") %}
+              <p>This work settles the sample complexity of single-parameter revenue maximization by showing matching upper and lower bounds, up to a poly-logarithmic factor, for all families of value distributions that have been considered in the literature. The upper bounds are unified under a novel framework, which builds on the strong revenue monotonicity by Devanur, Huang, and Psomas (STOC 2016), and an information theoretic argument. This is fundamentally different from the previous approaches that rely on either constructing an epsilon-net of the mechanism space, explicitly or implicitly via statistical learning theory, or learning an approximately accurate version of the virtual values. To our knowledge, it is the first time information theoretical arguments are used to show sample complexity upper bounds, instead of lower bounds. Our lower bounds are also unified under a meta construction of hard instances.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -318,6 +323,13 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", organizers, social_committee=social_committee,
-                volunteers=session_chairs, volunteer_title="Volunteer Session Chairs") }}
+{% call event_people("Organizers", "trainers", organizers) %}
+  <h3 id="social-committee">Social Committee</h3>
+  {{ portrait_list(social_committee) }}
+  {% if event.get("report") %}
+  <p class="table-topics"><a href="{{ base }}{{ event.report }}#social-program">Table topics and chairs in the workshop report</a></p>
+  {% endif %}
+  <h3 id="volunteers">Volunteer Session Chairs</h3>
+  <p class="volunteer-list">{{ linked_names(session_chairs) }}</p>
+{% endcall %}
 {% endblock %}

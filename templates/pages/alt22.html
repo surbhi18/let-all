@@ -20,7 +20,7 @@
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
 {% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
-{% from "schedule.html" import session_date, slot with context %}
+{% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -125,13 +125,14 @@
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Akshay Krishnamurthy") }}</span></h4>
             <p> [<a href="https://youtu.be/J4rM88yhPr0">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Fundamentals of Tabular Reinforcement Learning</p>
-            <p>Abstract: Reinforcement learning (RL) involves an agent interacting with an unknown environment in a sequential fashion to accomplish some task.
+            <p class="talk-title">Fundamentals of Tabular Reinforcement Learning</p>
+            {% call talk_abstract("Akshay Krishnamurthy") %}
+              <p>Reinforcement learning (RL) involves an agent interacting with an unknown environment in a sequential fashion to accomplish some task.
               These problems require the agent to address several challenges including: credit assignment to attribute outcomes to decisions and exploration to collect information about the environment.
               In this talk I will introduce the Markov Decision process, the most standard model for the design and analysis of RL algorithms, and I will cover some of the basic results in RL theory.
               In particular, I will discuss the E-cubed algorithm of Kearns and Singh, which is the first statistically efficient reinforcement learning method.
-              The talk will be self-contained and no background knowledge about RL will be necessary.
-            </p>
+              The talk will be self-contained and no background knowledge about RL will be necessary.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -141,13 +142,15 @@
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Rachel Cummings") }}</span></h4>
             <p> [<a href="https://youtu.be/ZYtxjRdOI5Y">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Differential Privacy - State of the Art and Challenges</p>
-            <p>Abstract: Privacy concerns are becoming a major obstacle to using data in the way that we want.
+            <p class="talk-title">Differential Privacy - State of the Art and Challenges</p>
+            {% call talk_abstract("Rachel Cummings") %}
+              <p>Privacy concerns are becoming a major obstacle to using data in the way that we want.
               It's often unclear how current regulations should translate into technology, and the changing legal landscape surrounding privacy can cause valuable data to go unused.
               In this talk, we will explore differential privacy as a tool for providing strong privacy guarantees, while still making use of potentially sensitive data.
               Differential privacy is a parameterized notion of database privacy that gives a mathematically rigorous worst-case bound on the maximum amount of information that can be learned about an individual's data from the output of a computation.
               In the past decade, the privacy community has developed algorithms that satisfy this privacy guarantee and allow for accurate data analysis in a wide variety of computational settings, including machine learning, optimization, statistics, and economics.
               This talk will first give an introduction to differential privacy, and then survey recent advances and future challenges in the field of differential privacy.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -231,10 +234,11 @@
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Jamie Morgenstern") }}</span></h4>
             <p> [<a href="https://youtu.be/5HgEYyvv_tU">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: The i.i.d. Assumption</p>
-            <p>Abstract:  In this talk, I’ll give a brief overview of the `standard’ assumption about having testing and training data drawn i.i.d. from the same distribution, and why this assumption is often necessary to give the sharpest guarantees on performance of ML algorithms. Unfortunately, in many applications of interest, data distributions change over time.
-              I will then survey some of the common (and less common) approaches to handling shifting distributions and their strengths and weaknesses.
-            </p>
+            <p class="talk-title">The i.i.d. Assumption</p>
+            {% call talk_abstract("Jamie Morgenstern") %}
+              <p>In this talk, I’ll give a brief overview of the `standard’ assumption about having testing and training data drawn i.i.d. from the same distribution, and why this assumption is often necessary to give the sharpest guarantees on performance of ML algorithms. Unfortunately, in many applications of interest, data distributions change over time.
+              I will then survey some of the common (and less common) approaches to handling shifting distributions and their strengths and weaknesses.</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">
@@ -244,9 +248,11 @@
             <h4>Favorite Concept/Technique. <span>{{ speaker_link("Clément Canonne") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/Favorite-concept-ALT22-Clement.pdf">Slides</a>] [<a href="https://youtu.be/RVcREuK-6lg">Video</a>] </p>
             <p> Venue: Seminar Room (gather.town) </p>
-            <p> Title: Concentration Inequalities</p>
-            <p>Abstract: A concentration inequality is, roughly speaking, a quantitative bound on "the probability that a random variable deviates from its expected behavior." They come, of course, very handy in the analysis of randomized algorithms, data, and pop up pretty much everywhere. However, it's often unclear which one to use, and whether another one could give a stronger bound (if only we knew it!).
+            <p class="talk-title">Concentration Inequalities</p>
+            {% call talk_abstract("Clément Canonne") %}
+              <p>A concentration inequality is, roughly speaking, a quantitative bound on "the probability that a random variable deviates from its expected behavior." They come, of course, very handy in the analysis of randomized algorithms, data, and pop up pretty much everywhere. However, it's often unclear which one to use, and whether another one could give a stronger bound (if only we knew it!).
               In this short tutorial, we will cover some of the usual suspects in concentration inequalities: Markov, Chebyshev, Hoeffding, Chernoff... rather than going through an exhaustive list, we will focus on how they relate to each other, and give a few "tricks" to know which one to use (and where to look for fancier ones, if the ones at hand don't suffice).</p>
+            {% endcall %}
           </div>
         </div>
         <div class="row schedule-item">

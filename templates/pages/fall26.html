@@ -24,7 +24,7 @@
   "Omer Reingold", "Andrej Risteski", "Jon Schneider", "Grigoris Velegkas"
 ] %}
 {% set workshop_mentors = session_1_mentors + session_2_mentors %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
+{% from "event-people.html" import session_mentors, event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% block main %}
 <div class="breadcrumbs">
@@ -89,6 +89,7 @@
           {{ slot("12:10", "13:00") }}
           <div class="schedule-body">
             <h4>Mentoring Roundtable</h4>
+            {{ session_mentors(1, session_1_mentors) }}
           </div>
         </div>
       </div>
@@ -125,6 +126,7 @@
           {{ slot("23:10", "00:00") }}
           <div class="schedule-body">
             <h4>Mentoring Roundtable</h4>
+            {{ session_mentors(2, session_2_mentors) }}
           </div>
         </div>
       </div>

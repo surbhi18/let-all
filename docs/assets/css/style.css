@@ -622,6 +622,8 @@ section {
   letter-spacing: -.015em; margin: 1.65rem 0 .45rem;
 }
 .event-people p { font-size: 1rem; line-height: 1.65; margin: 0 }
+.event-people h3 + .roster { margin-top: 1rem }
+.event-people .table-topics { margin-top: 1rem; font-size: .95rem; text-decoration: underline; text-underline-offset: .2em }
 @media (min-width: 900px) {
   .roster:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
@@ -735,6 +737,16 @@ section {
   line-height: 1.7;
   font-size: 15px;
 }
+
+#schedule .talks { clear: both; list-style: none; margin: .85rem 0 0; padding: 0 }
+#schedule .talks > li + li { border-top: 1px solid var(--color-border); margin-top: .6rem; padding-top: .8rem }
+#schedule .talk-title { color: var(--color-heading); line-height: 1.5; margin-bottom: .15rem }
+#schedule .talk-title :is(.person-name, a) { font-weight: 650 }
+#schedule summary { color: var(--color-primary); cursor: pointer; font-weight: 600; width: fit-content; padding-block: .3rem }
+#schedule summary:is(:hover, :focus-visible) { color: var(--color-secondary); text-decoration: underline; text-underline-offset: .2em }
+#schedule .abstract-body { border-left: 2px solid var(--color-border); margin: .35rem 0 .65rem; padding-left: 1rem }
+#schedule .abstract-body > :last-child { margin-bottom: 0 }
+#schedule .abstract-body ul { padding-left: 1.25rem }
 
 /* Contact */
 .about-contact { background: #fcf6f8 }
@@ -1082,8 +1094,6 @@ section#podcast .resource-group:last-child {
 #footer .container { display: flex; flex-wrap:wrap; gap:1rem 1.6rem; justify-content: space-between; font-weight: 600 }
 .back-to-top { position: fixed; z-index: 990; right: 16px; bottom: 16px; text-align: center; width: 42px; line-height: 42px; border-radius: 50%; color: white; font-size: 1.25rem; background: var(--color-primary) }
 .back-to-top:hover { background: var(--color-secondary); color: white }
-#schedule summary { color: var(--color-primary); cursor: pointer; font-weight: 600 }
-#schedule details { padding-block: .3rem }
 .about .content ul i { font-style: normal; line-height: 1 }
 @media print { #header, #footer, .back-to-top { display: none } }
 

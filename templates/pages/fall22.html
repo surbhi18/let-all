@@ -33,7 +33,13 @@
   "Manolis Zampetakis", "Tijana Zrnic"
 ] %}
 {% set workshop_mentors = session_1_mentors + session_2_mentors %}
-{% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
+{% set session_chairs = {
+  "Meena Jagadeesan": mentor_links["Meena Jagadeesan"],
+  "Sloan Nietert": mentor_links["Sloan Nietert"],
+  "Siddharth Prasad": "https://sid-prasad.github.io/",
+  "Abhishek Shetty": mentor_links["Abhishek Shetty"]
+} %}
+{% from "event-people.html" import session_mentors, linked_names, session_chair, event_people, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% block main %}
 <div class="breadcrumbs">
@@ -87,7 +93,7 @@
             {{ speaker_photo("Stefanie Jegelka") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Stefanie Jegelka") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Stefanie.pdf">Slides</a>]</p>
-            <p> Session chair: <a href="https://www.cs.cornell.edu/~nietert/">Sloan Nietert</a></p>
+            {{ session_chair("Sloan Nietert") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
           </div>
@@ -105,7 +111,7 @@
             {{ speaker_photo("Emma Pierson") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Emma Pierson") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Emma.pdf">Slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0">Video</a>]</p>
-            <p> Session chair: <a href="https://www.cs.cmu.edu/~sprasad2/">Siddharth Prasad</a></p>
+            {{ session_chair("Siddharth Prasad") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               This session for graduate students and postdocs covered how to choose what to work on, define new research projects, find collaborators, and develop a research vision.
@@ -137,6 +143,7 @@
             <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
+            {{ session_mentors(1, session_1_mentors) }}
           </div>
         </div>
         <div class="row schedule-item">
@@ -168,7 +175,7 @@
             {{ speaker_photo("Behnam Neyshabur") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Behnam Neyshabur") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Behnam.pdf">Slides</a>]</p>
-            <p> Session chair: <a href="https://mjagadeesan.github.io/">Meena Jagadeesan</a></p>
+            {{ session_chair("Meena Jagadeesan") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
           </div>
@@ -186,7 +193,7 @@
             {{ speaker_photo("Jacob Steinhardt") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Jacob Steinhardt") }}</span></h4>
             <p> [<a href="{{ base }}assets/slides/How-to-FALL-Jacob.pdf">Slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A">Video</a>]</p>
-            <p> Session chair: <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
+            {{ session_chair("Abhishek Shetty") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               This session for graduate students and postdocs covered how to choose what to work on, define new research projects, find collaborators, and develop a research vision.
@@ -218,6 +225,7 @@
             <h4>Mentoring Tables</h4>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
+            {{ session_mentors(2, session_2_mentors) }}
           </div>
         </div>
         <div class="row schedule-item">
@@ -232,5 +240,8 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", organizers) }}
+{% call event_people("Organizers", "trainers", organizers) %}
+  <h3 id="session-chairs">Session Chairs</h3>
+  <p class="volunteer-list">{{ linked_names(session_chairs) }}</p>
+{% endcall %}
 {% endblock %}

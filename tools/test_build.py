@@ -247,12 +247,13 @@ class EventTest(unittest.TestCase):
                     self.assertEqual(label.get_text(strip=True), f"({expected[name]})")
                     credited.add(name)
                 self.assertEqual(credited, set(expected))
-                for talks in page.select(".talks ol"):
-                    names = [node.text for node in talks.select(".person-name")]
+                for talks in page.select("#schedule .talks"):
+                    names = [node.text for node in talks.select(".talk-title .person-name, .talk-title a")]
                     self.assertEqual(names, sorted(names, key=build.surname_key))
-                    self.assertEqual(len(names), len(talks.select("li > .affiliation")))
+                    self.assertEqual(len(names), len(talks.select(".talk-title > .affiliation")))
+                    self.assertEqual(len(names), len(talks.find_all("li", recursive=False)))
                 for item in page.select(".event-people li"):
-                    self.assertEqual(len(item.select(".affiliation")), 0 if route == "highlights.html" else 1)
+                    self.assertEqual(len(item.select(".affiliation")), 1)
                 for heading in page.select("#schedule h4, #schedule p"):
                     links = [a for a in heading.select("a") if a.get_text(strip=True) in expected]
                     if heading.name == "h4" or heading.get_text(strip=True).startswith(("Moderator:", "Panelists:")):
@@ -279,11 +280,11 @@ class EventTest(unittest.TestCase):
         for event in build.read_events():
             with self.subTest(event=event["url"]):
                 page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
-                for group in page.select("section[id^=trainers], #speakers, #student-speakers:has(.roster)"):
-                    names = [node.get_text(strip=True) for node in group.select(".roster .person-name")]
+                for group in page.select(".event-people .roster"):
+                    names = [node.get_text(strip=True) for node in group.select(".person-name")]
                     self.assertTrue(names)
                     self.assertEqual(names, sorted(names, key=build.surname_key))
-                    for link in group.select(".roster .member"):
+                    for link in group.select(".member"):
                         self.assertTrue(link["href"] and link.img["src"])
                         self.assertEqual(link.get_text(strip=True), link.span.get_text(strip=True))
                         self.assertNotIn(",", link.select_one(".person-name").get_text())
@@ -309,7 +310,7 @@ class EventTest(unittest.TestCase):
                         continue
                     for img in item.select(".speaker img"):
                         name = img["alt"]
-                        link = next(a for a in item.select("h4 a") if a.get_text(strip=True) == name)
+                        link = next(a for a in item.select("h4 a, .talk-title a") if a.get_text(strip=True) == name)
                         scheduled.add((name, link["href"], img["src"]))
                 self.assertEqual(set(profiles), scheduled)
 
@@ -325,6 +326,7 @@ class EventTest(unittest.TestCase):
                 times = schedule.select(".schedule-time time")
                 self.assertTrue(times)
                 self.assertEqual(times, schedule.select("time"))
+                self.assertEqual(len(times), len(schedule.select(".schedule-item")))
                 for slot in times:
                     start = datetime.fromisoformat(slot["datetime"])
                     self.assertTrue(slot.text.startswith(start.strftime("%H:%M")))
@@ -343,6 +345,41 @@ class EventTest(unittest.TestCase):
                     self.assertTrue(heading.text.endswith(f"{last.day}, {last.year}"))
                     self.assertEqual("–" in heading.text, first.date() != last.date())
 
+    def test_talk_abstracts(self):
+        expected = {"alt.html": (2, 2), "alt22.html": (2, 2),
+                    "colt.html": (3, 3), "fall23.html": (7, 3)}
+        for route, counts in expected.items():
+            with self.subTest(event=route):
+                page = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
+                self.assertNotIn("abstracts at the end", page.get_text().lower())
+                panels = page.select("#schedule .tab-pane")
+                self.assertEqual(tuple(len(p.select("details.abstract")) for p in panels), counts)
+                for abstract in page.select("details.abstract"):
+                    self.assertNotIn("open", abstract.attrs)
+                    self.assertEqual(abstract.summary.text, "Abstract")
+                    self.assertTrue(abstract.select_one(".abstract-body").get_text(strip=True))
+                    title = abstract.find_previous_sibling()
+                    self.assertIn("talk-title", title["class"])
+                    self.assertIsNone(title.find_parent("details"))
+                    row = abstract.find_parent(class_="schedule-item")
+                    self.assertIsNotNone(row.time)
+                    name = title.select_one(".person-name, a") or row.h4.a
+                    self.assertIn(name.text, abstract.summary["aria-label"])
+
+    def test_workshop_credits(self):
+        for route, anchor, label, count in (("alt", "volunteers", "Session chair", 8),
+                                           ("colt", "session-chairs", "Session chair", 8),
+                                           ("fall22", "session-chairs", "Session chair", 4),
+                                           ("fall23", "activity-leads", "Leads", 7)):
+            with self.subTest(event=route):
+                page = BeautifulSoup((build.SITE / (route + ".html")).read_text(), "html.parser")
+                scheduled = {(a.text, a["href"]) for p in page.select("#schedule p")
+                             if p.get_text(strip=True).startswith(label + ":") for a in p.select("a")}
+                links = page.select(f"#trainers #{anchor} + .volunteer-list a")
+                self.assertEqual(count, len(links))
+                self.assertEqual(scheduled, {(a.text, a["href"]) for a in links})
+                self.assertEqual([a.text for a in links], sorted((a.text for a in links), key=build.surname_key))
+
     def test_alt_workshop_roles(self):
         page = BeautifulSoup((build.SITE / "alt.html").read_text(), "html.parser")
         self.assertEqual(page.select_one("#speakers h2").text, "Invited Speakers")
@@ -352,13 +389,11 @@ class EventTest(unittest.TestCase):
         self.assertEqual(presenters, ["Ainesh Bakshi", "Marco Carmosino", "Emily Diana", "Mingda Qiao"])
         self.assertCountEqual(presenters, [h.select("a")[-1].text for h in page.select("#schedule h4")
                                            if "Talk Dissection" in h.text])
-        self.assertEqual([n.text for n in page.select("#trainers .person-name")],
+        self.assertEqual([n.text for n in page.select("#trainers h2 + ul .person-name")],
                          ["Surbhi Goel", "Nika Haghtalab", "Ellen Vitercik"])
-        self.assertEqual([a.text for a in page.select("#social-committee + ul a")],
+        self.assertEqual([n.text for n in page.select("#social-committee + ul .person-name")],
                          ["Sumegha Garg", "Suriya Gunasekar", "Thodoris Lykouris"])
-        chairs = {(p.a.text, p.a["href"]) for p in page.select("#schedule p")
-                  if p.get_text(strip=True).startswith("Session chair:")}
-        self.assertEqual(chairs, {(a.text, a["href"]) for a in page.select("#volunteers + p a")})
+        self.assertEqual(len(page.select("#social-committee + ul a img")), 3)
 
     def test_student_speakers(self):
         page = BeautifulSoup((build.SITE / "fall23.html").read_text(), "html.parser")
@@ -385,6 +420,13 @@ class EventTest(unittest.TestCase):
                 self.assertEqual(len(names), count)
                 self.assertEqual(len(set(names)), count)
                 self.assertNotIn("Mentors:", page.select_one("#schedule").get_text())
+                if workshop in ("fall22", "fall23", "fall26"):
+                    groups = page.select("#schedule .session-mentors")
+                    self.assertEqual(len(groups), 2)
+                    self.assertCountEqual([a.text for group in groups for a in group.select("a")], names)
+                    for number, group in enumerate(groups, 1):
+                        self.assertEqual(group.find_parent(class_="tab-pane")["id"], f"day-{number}")
+                        self.assertEqual(group.summary.text, f"Session {number} mentors")
                 if workshop == "fall26":
                     self.assertIn("Surbhi Goel", names)
                     self.assertIn("Omer Reingold", names)

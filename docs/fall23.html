@@ -9,8 +9,8 @@
   <meta name="description" content="Fall 2023 Mentorship Workshop organized by Learning Theory Alliance offering mentorship opportunities and community engagement for researchers in learning theory.">
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="assets/css/layout.css?v=435e9c8ccf30">
-  <link rel="stylesheet" href="assets/css/style.css?v=0be43aa5bd52">
-  <script defer src="assets/js/main.js?v=b5f02f557e81"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=c77fcf28072e">
+  <script defer src="assets/js/main.js?v=cb109d59e8a3"></script>
 <script>
     window.MathJax = {
       tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
@@ -186,7 +186,7 @@
 </div>
           <div class="schedule-body">
             <h4>Activity 1: Elevator Pitches and Group Chats  </h4>
-            <p> Leads: <a href="https://clarabing.github.io/">Bingbin Liu</a>, <a href="https://sadhikamalladi.github.io/">Sadhika Malladi</a></p>
+            <p>Leads: <a href="https://clarabing.github.io/">Bingbin Liu</a>, <a href="https://sadhikamalladi.github.io/">Sadhika Malladi</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               In small groups, students put the advice into practice by giving an elevator pitch about their research and offering one another feedback.</p>
@@ -220,50 +220,55 @@
 </div>
           <div class="schedule-body">
             <h4>Activity 2: Practice Talks and Feedback</h4>
-            <p> Leads: <a href="https://moiseb.github.io/">Moïse Blanchard</a>, <a href="https://tyler-labonte.com/">Tyler LaBonte</a>, <a href="https://www.cs.cornell.edu/~nietert/">Sloan Nietert</a></p>
+            <p>Leads: <a href="https://moiseb.github.io/">Moïse Blanchard</a>, <a href="https://tyler-labonte.com/">Tyler LaBonte</a>, <a href="https://sloan.nietert.me/">Sloan Nietert</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               Student speakers gave practice talks in small groups and received feedback from their peers.
             </p>
-            <details class="talks" id="1"><summary>Student speakers and practice talks</summary>
-              <ol>
-                <li><span class="person-name">Linda Cai</span> <small class="affiliation">(Princeton)</small> — Selling to Multiple No-Regret Buyers
-                  <details class="abstract" id="11"><summary>Abstract</summary>
-                    <p>We consider the problem of repeatedly auctioning a single item to multiple i.i.d, buyers who each use a no-regret learning algorithm to bid over time. In particular, we study the seller's optimal revenue, if they know that the buyers are no-regret learners (but only that their behavior satisfies some no-regret property -- they do not know the precise algorithm/heuristic used). Our main result designs an auction that extracts revenue equal to the full expected welfare whenever the buyers are "mean-based" (a property satisfied by standard no-regret learning algorithms such as Multiplicative Weights, Follow-the-Perturbed-Leader, etc.). This extends a main result of [BMSW18] which held only for a single buyer.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Xinyuan Cao</span> <small class="affiliation">(Georgia Tech)</small> — Unsupervised Halfspace Learning in Polynomial Time
-                  <details class="abstract" id="14"><summary>Abstract</summary>
-                    <p>We give a polynomial-time algorithm for learning high-dimensional halfspaces with margins in $d$-dimensional space to within desired TV distance when the ambient distribution is an unknown affine transformation of the $d$-fold product of an (unknown) symmetric one-dimensional logconcave distribution, and the halfspace is introduced by deleting at least an $\epsilon$ fraction of the data in one of the component distributions. Notably, our algorithm does not need labels and establishes the unique (and efficient) identifiability of the hidden halfspace under this distributional assumption.  The sample and time complexity of the algorithm are polynomial in the dimension and $1/\epsilon$. The algorithm uses only the first two moments of suitable re-weightings of the empirical distribution, which we call contrastive moments; its analysis uses classical facts about generalized Dirichlet polynomials and relies crucially on a new monotonicity property of the variance ratio of truncations of logconcave distributions. </p>
-                  </details>
-                </li>
-                <li><span class="person-name">Arthur da Cunha</span> <small class="affiliation">(Aarhus University)</small> — The Strong Lottery Ticket Hypothesis: Pruning is All You Need
-                  <details class="abstract" id="13"><summary>Abstract</summary>
-                    <p>The Strong Lottery Ticket Hypothesis (SLTH) states that randomly initialised neural networks contain subnetworks that perform well without any training. In this talk, we elucidate and discuss the SLTH, summarising the context that motivated it and briefly outlining the main ideas behind its proof.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Gene Li</span> <small class="affiliation">(TTIC)</small> — When is Agnostic Reinforcement Learning Statistically Tractable?
-                  <details class="abstract" id="16"><summary>Abstract</summary>
-                    <p>We study the problem of agnostic PAC reinforcement learning (RL): given a policy class Π, how many rounds of interaction with an unknown MDP (with a potentially large state and action space) are required to learn a near-optimal policy with respect to Π? Towards that end, we introduce a new complexity measure, called the spanning capacity, that depends solely on the class Π and is independent of the MDP dynamics. With a generative model, we show that for any policy class Π, bounded spanning capacity characterizes PAC learnability. However, for online RL, the situation is more subtle. We show there exists a policy class Π with a bounded spanning capacity that requires a superpolynomial number of samples to learn. This reveals a surprising separation for agnostic learnability between generative access and online access models (as well as between deterministic/stochastic MDPs under online access). On the positive side, we identify an additional sunflower structure, which in conjunction with bounded spanning capacity enables statistically efficient online RL via a new algorithm called POPLER. Based on joint work with Zeyu Jia, Alexander Rakhlin, Ayush Sekhari, and Nathan Srebro. Paper link: https://arxiv.org/abs/2310.06113.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Ramchandran Muthukumar</span> <small class="affiliation">(Johns Hopkins)</small> — Sparsity-aware generalization theory for deep neural networks
-                  <details class="abstract" id="15"><summary>Abstract</summary>
-                    <p>Deep artificial neural networks achieve surprising generalization abilities that remain poorly understood. In this paper, we present a new approach to analyzing generalization for deep feed-forward ReLU networks that takes advantage of the degree of sparsity that is achieved in the hidden layer activations. By developing a framework that accounts for this reduced effective model size for each input sample, we are able to show fundamental trade-offs between sparsity and generalization. Importantly, our results make no strong assumptions about the degree of sparsity achieved by the model, and it improves over recent norm-based approaches. We illustrate our results numerically, demonstrating non-vacuous bounds when coupled with data-dependent priors even in over-parametrized settings.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Rahul Ramesh</span> <small class="affiliation">(Penn)</small> — A picture of the space of tasks
-                  <details class="abstract" id="12"><summary>Abstract</summary>
-                    <p>Exploiting data from many related tasks is an idea that lies at the heart of many sub-fields like transfer, multi-task, meta- and self-supervised learning. But why do these representation learning methods work so well? In this talk, I will discuss techniques from information geometry to analyze the training trajectories of different methods when trained on different datasets. Surprisingly, we find that these trajectories lie on an effecitively low-dimensional manifold in "prediction space" --- as few as 3 dimensions capture 81% of the explained stress of training trajectories of ImageNet. We study the training trajectories of self-supervised learning, contrastive learning and episodic meta-learning to further understand structure in the space of tasks. We believe that understanding some of these phenomena may be key to solving the mysteries of generalization.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Jianyu Xu</span> <small class="affiliation">(UC Santa Barbara)</small> — Dynamic Pricing with Procedural and Substantive Fairness
-                  <details class="abstract" id="17"><summary>Abstract</summary>
-                    <p>We study the problem of online dynamic pricing with two types of fairness constraints: a procedural fairness which requires the proposed prices to be equal and a substantive fairness which requires the accepted prices to be equal in expectation among different groups. In this work, we show that a randomized-price policy may achieve higher revenue than the best fixed-price policy under fairness constraints. In a two-group setting, we propose an online learning algorithm that achieves $O(\sqrt{T})$ regret, zero procedural unfairness and $O(\sqrt{T})$ substantive unfairness over T rounds. We also prove its optimality with two matching lower bounds. To the best of our knowledge, this is the first dynamic pricing algorithm that learns to price while satisfying two fairness constraints at the same time. Besides, we are the first to propose an information-theoretic tradeoff between regret and unfairness.</p>
-                  </details>
-                </li>
-              </ol>
-            </details>
+            <ul class="talks" id="1">
+              <li>
+                <p class="talk-title"><span class="person-name">Linda Cai</span> <small class="affiliation">(Princeton)</small> — Selling to Multiple No-Regret Buyers</p>
+<details class="abstract" id="11">
+  <summary aria-label="Abstract for Linda Cai’s talk">Abstract</summary>
+  <div class="abstract-body"><p>We consider the problem of repeatedly auctioning a single item to multiple i.i.d, buyers who each use a no-regret learning algorithm to bid over time. In particular, we study the seller's optimal revenue, if they know that the buyers are no-regret learners (but only that their behavior satisfies some no-regret property -- they do not know the precise algorithm/heuristic used). Our main result designs an auction that extracts revenue equal to the full expected welfare whenever the buyers are "mean-based" (a property satisfied by standard no-regret learning algorithms such as Multiplicative Weights, Follow-the-Perturbed-Leader, etc.). This extends a main result of [BMSW18] which held only for a single buyer.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Xinyuan Cao</span> <small class="affiliation">(Georgia Tech)</small> — Unsupervised Halfspace Learning in Polynomial Time</p>
+<details class="abstract" id="14">
+  <summary aria-label="Abstract for Xinyuan Cao’s talk">Abstract</summary>
+  <div class="abstract-body"><p>We give a polynomial-time algorithm for learning high-dimensional halfspaces with margins in $d$-dimensional space to within desired TV distance when the ambient distribution is an unknown affine transformation of the $d$-fold product of an (unknown) symmetric one-dimensional logconcave distribution, and the halfspace is introduced by deleting at least an $\epsilon$ fraction of the data in one of the component distributions. Notably, our algorithm does not need labels and establishes the unique (and efficient) identifiability of the hidden halfspace under this distributional assumption.  The sample and time complexity of the algorithm are polynomial in the dimension and $1/\epsilon$. The algorithm uses only the first two moments of suitable re-weightings of the empirical distribution, which we call contrastive moments; its analysis uses classical facts about generalized Dirichlet polynomials and relies crucially on a new monotonicity property of the variance ratio of truncations of logconcave distributions. </p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Arthur da Cunha</span> <small class="affiliation">(Aarhus University)</small> — The Strong Lottery Ticket Hypothesis: Pruning is All You Need</p>
+<details class="abstract" id="13">
+  <summary aria-label="Abstract for Arthur da Cunha’s talk">Abstract</summary>
+  <div class="abstract-body"><p>The Strong Lottery Ticket Hypothesis (SLTH) states that randomly initialised neural networks contain subnetworks that perform well without any training. In this talk, we elucidate and discuss the SLTH, summarising the context that motivated it and briefly outlining the main ideas behind its proof.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Gene Li</span> <small class="affiliation">(TTIC)</small> — When is Agnostic Reinforcement Learning Statistically Tractable?</p>
+<details class="abstract" id="16">
+  <summary aria-label="Abstract for Gene Li’s talk">Abstract</summary>
+  <div class="abstract-body"><p>We study the problem of agnostic PAC reinforcement learning (RL): given a policy class Π, how many rounds of interaction with an unknown MDP (with a potentially large state and action space) are required to learn a near-optimal policy with respect to Π? Towards that end, we introduce a new complexity measure, called the spanning capacity, that depends solely on the class Π and is independent of the MDP dynamics. With a generative model, we show that for any policy class Π, bounded spanning capacity characterizes PAC learnability. However, for online RL, the situation is more subtle. We show there exists a policy class Π with a bounded spanning capacity that requires a superpolynomial number of samples to learn. This reveals a surprising separation for agnostic learnability between generative access and online access models (as well as between deterministic/stochastic MDPs under online access). On the positive side, we identify an additional sunflower structure, which in conjunction with bounded spanning capacity enables statistically efficient online RL via a new algorithm called POPLER. Based on joint work with Zeyu Jia, Alexander Rakhlin, Ayush Sekhari, and Nathan Srebro. Paper link: https://arxiv.org/abs/2310.06113.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Ramchandran Muthukumar</span> <small class="affiliation">(Johns Hopkins)</small> — Sparsity-aware generalization theory for deep neural networks</p>
+<details class="abstract" id="15">
+  <summary aria-label="Abstract for Ramchandran Muthukumar’s talk">Abstract</summary>
+  <div class="abstract-body"><p>Deep artificial neural networks achieve surprising generalization abilities that remain poorly understood. In this paper, we present a new approach to analyzing generalization for deep feed-forward ReLU networks that takes advantage of the degree of sparsity that is achieved in the hidden layer activations. By developing a framework that accounts for this reduced effective model size for each input sample, we are able to show fundamental trade-offs between sparsity and generalization. Importantly, our results make no strong assumptions about the degree of sparsity achieved by the model, and it improves over recent norm-based approaches. We illustrate our results numerically, demonstrating non-vacuous bounds when coupled with data-dependent priors even in over-parametrized settings.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Rahul Ramesh</span> <small class="affiliation">(Penn)</small> — A picture of the space of tasks</p>
+<details class="abstract" id="12">
+  <summary aria-label="Abstract for Rahul Ramesh’s talk">Abstract</summary>
+  <div class="abstract-body"><p>Exploiting data from many related tasks is an idea that lies at the heart of many sub-fields like transfer, multi-task, meta- and self-supervised learning. But why do these representation learning methods work so well? In this talk, I will discuss techniques from information geometry to analyze the training trajectories of different methods when trained on different datasets. Surprisingly, we find that these trajectories lie on an effecitively low-dimensional manifold in "prediction space" --- as few as 3 dimensions capture 81% of the explained stress of training trajectories of ImageNet. We study the training trajectories of self-supervised learning, contrastive learning and episodic meta-learning to further understand structure in the space of tasks. We believe that understanding some of these phenomena may be key to solving the mysteries of generalization.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Jianyu Xu</span> <small class="affiliation">(UC Santa Barbara)</small> — Dynamic Pricing with Procedural and Substantive Fairness</p>
+<details class="abstract" id="17">
+  <summary aria-label="Abstract for Jianyu Xu’s talk">Abstract</summary>
+  <div class="abstract-body"><p>We study the problem of online dynamic pricing with two types of fairness constraints: a procedural fairness which requires the proposed prices to be equal and a substantive fairness which requires the accepted prices to be equal in expectation among different groups. In this work, we show that a randomized-price policy may achieve higher revenue than the best fixed-price policy under fairness constraints. In a two-group setting, we propose an online learning algorithm that achieves $O(\sqrt{T})$ regret, zero procedural unfairness and $O(\sqrt{T})$ substantive unfairness over T rounds. We also prove its optimality with two matching lower bounds. To the best of our knowledge, this is the first dynamic pricing algorithm that learns to price while satisfying two fairness constraints at the same time. Besides, we are the first to propose an information-theoretic tradeoff between regret and unfairness.</p></div>
+</details>              </li>
+            </ul>
           </div>
         </div>
         <div class="row schedule-item">
@@ -272,9 +277,13 @@
 </div>
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
-            <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
+            <p>Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
+            <details class="session-mentors">
+  <summary>Session 1 mentors</summary>
+  <p><a href="https://xinyi.github.io/">Xinyi Chen</a> <small class="affiliation">(Princeton)</small>, <a href="https://yeshwanth94.github.io/">Yeshwanth Cherapanamjeri</a> <small class="affiliation">(MIT)</small>, <a href="https://sites.google.com/view/e-cornacchia/home">Elisabetta Cornacchia</a> <small class="affiliation">(MIT)</small>, <a href="https://raazdwivedi.github.io/">Raaz Dwivedi</a> <small class="affiliation">(Cornell)</small>, <a href="https://dylanfoster.net/">Dylan Foster</a> <small class="affiliation">(Microsoft Research)</small>, <a href="https://jgaitonde.github.io/">Jason Gaitonde</a> <small class="affiliation">(MIT)</small>, <a href="https://web.stanford.edu/~nehgupta/">Neha Gupta</a> <small class="affiliation">(Google)</small>, <a href="https://www.gautamkamath.com/">Gautam Kamath</a> <small class="affiliation">(Waterloo)</small>, <a href="https://pritishkamath.github.io/">Pritish Kamath</a> <small class="affiliation">(Google Research)</small>, <a href="https://gomahajan.github.io/">Gaurav Mahajan</a> <small class="affiliation">(Yale)</small>, <a href="https://vaishnavh.github.io/home/">Vaishnavh Nagarajan</a> <small class="affiliation">(Google Research)</small>, <a href="https://www.icrea.cat/community/icreas/30132/gergely-neu/">Gergely Neu</a> <small class="affiliation">(Pompeu Fabra University)</small>, <a href="https://www.ma.imperial.ac.uk/~cpikebur/">Ciara Pike-Burke</a> <small class="affiliation">(Imperial College London)</small>, <a href="https://www.charapodimata.com/">Chara Podimata</a> <small class="affiliation">(MIT)</small>, <a href="https://msimchowitz.github.io/">Max Simchowitz</a> <small class="affiliation">(MIT)</small>, <a href="https://bahh723.github.io/">Chen-Yu Wei</a> <small class="affiliation">(University of Virginia)</small>, <a href="https://mzampet.com/">Manolis Zampetakis</a> <small class="affiliation">(Yale)</small>, <a href="https://tijana-zrnic.github.io/">Tijana Zrnic</a> <small class="affiliation">(Stanford)</small></p>
+</details>
           </div>
         </div>
       </div>
@@ -316,7 +325,7 @@
 </div>
           <div class="schedule-body">
             <h4>Activity 1: Elevator Pitches and Group Chats  </h4>
-            <p> Leads: <a href="https://clarabing.github.io/">Bingbin Liu</a>, <a href="https://sadhikamalladi.github.io/">Sadhika Malladi</a></p>
+            <p>Leads: <a href="https://clarabing.github.io/">Bingbin Liu</a>, <a href="https://sadhikamalladi.github.io/">Sadhika Malladi</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               In small groups, students put the advice into practice by giving an elevator pitch about their research and offering one another feedback.</p>
@@ -351,30 +360,31 @@
 </div>
           <div class="schedule-body">
             <h4>Activity 2: Practice Talks and Feedback</h4>
-            <p> Leads: <a href="https://moiseb.github.io/">Moïse Blanchard</a>, <a href="https://tyler-labonte.com/">Tyler LaBonte</a>, <a href="https://www.cs.cornell.edu/~nietert/">Sloan Nietert</a></p>
+            <p>Leads: <a href="https://moiseb.github.io/">Moïse Blanchard</a>, <a href="https://tyler-labonte.com/">Tyler LaBonte</a>, <a href="https://sloan.nietert.me/">Sloan Nietert</a></p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
               Student speakers gave practice talks in small groups and received feedback from their peers.
             </p>
-            <details class="talks" id="2"><summary>Student speakers and practice talks</summary>
-              <ol>
-                <li><span class="person-name">Yijun Bian</span> <small class="affiliation">(NUS)</small> — Increasing Fairness via Combination with Learning Guarantees
-                  <details class="abstract" id="22"><summary>Abstract</summary>
-                    <p>The concern about underlying discrimination hidden in ML models is increasing, as ML systems have been widely applied in more and more real-world scenarios and any discrimination hidden in them will directly affect human life. Many techniques have been developed to enhance fairness including commonly-used group fairness measures and several fairness-aware methods combining ensemble learning. However, existing fairness measures can only focus on one aspect—either group or individual fairness, and the hard compatibility among them indicates a possibility of remaining biases even if one of them is satisfied. Moreover, existing mechanisms to boost fairness usually present empirical results to show validity, yet few of them discuss whether fairness can be boosted with certain theoretical guarantees. To address these issues, we propose a fairness quality measure named discriminative risk in this paper to reflect both individual and group fairness aspects. Furthermore, we investigate the properties of the proposed measure and propose first- and second-order oracle bounds to show that fairness can be boosted via ensemble combination with theoretical learning guarantees. Note that the analysis is suitable for both binary and multi-class classification. A pruning method is also proposed to utilise our proposed measure and comprehensive experiments are conducted to evaluate the effectiveness of the proposed methods in this paper.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Chengshuai Shi</span> <small class="affiliation">(University of Virginia)</small> — Harnessing the Power of Federated Learning in Federated Contextual Bandits
-                  <details class="abstract" id="21"><summary>Abstract</summary>
-                    <p>Federated contextual bandits (FCB), as a pivotal instance of combining federated learning (FL) and sequential decision-making, have received growing interest in recent years. However, existing FCB designs often adopt FL protocols tailored for specific settings, deviating from the canonical FL framework. Such disconnections not only prohibit these designs from flexibly leveraging canonical FL algorithmic approaches but also set considerable barriers for FCB to incorporate growing studies on FL attributes such as robustness and privacy. To promote a closer relationship between FL and FCB, we propose a novel FCB design, FedIGW, which can flexibly incorporate both existing and future FL protocols and thus is capable of harnessing the full spectrum of FL advances.</p>
-                  </details>
-                </li>
-                <li><span class="person-name">Yuanyuan Yang</span> <small class="affiliation">(University of Washington)</small> — Sketching Meets Differential Privacy: Fast Algorithm for Dynamic Kronecker Projection Maintenance
-                  <details class="abstract" id="23"><summary>Abstract</summary>
-                    <p>Projection maintenance is one of the core data structure tasks. Efficient data structures for projection maintenance have led to recent breakthroughs in many convex programming algorithms. In this work, we further extend this framework to the Kronecker product structure. Given a constraint matrix ${\sf A}$ and a positive semi-definite matrix $W\in \R^{n\times n}$ with a sparse eigenbasis, we consider the task of maintaining the projection in the form of ${\sf B}^\top({\sf B}{\sf B}^\top)^{-1}{\sf B}$, where ${\sf B}={\sf A}(W\otimes I)$ or ${\sf B}={\sf A}(W^{1/2}\otimes W^{1/2})$. At each iteration, the weight matrix $W$ receives a low rank change and we receive a new vector $h$. The goal is to maintain the projection matrix and answer the query ${\sf B}^\top({\sf B}{\sf B}^\top)^{-1}{\sf B}h$ with good approximation guarantees. We design a fast dynamic data structure for this task and it is robust against an adaptive adversary. Following the beautiful and pioneering work of [Beimel, Kaplan, Mansour, Nissim, Saranurak and Stemmer, STOC'22], we use tools from differential privacy to reduce the randomness required by the data structure and further improve the running time. Paper Link: https://dl.acm.org/doi/10.5555/3618408.3619751</p>
-                  </details>
-                </li>
-              </ol>
-            </details>
+            <ul class="talks" id="2">
+              <li>
+                <p class="talk-title"><span class="person-name">Yijun Bian</span> <small class="affiliation">(NUS)</small> — Increasing Fairness via Combination with Learning Guarantees</p>
+<details class="abstract" id="22">
+  <summary aria-label="Abstract for Yijun Bian’s talk">Abstract</summary>
+  <div class="abstract-body"><p>The concern about underlying discrimination hidden in ML models is increasing, as ML systems have been widely applied in more and more real-world scenarios and any discrimination hidden in them will directly affect human life. Many techniques have been developed to enhance fairness including commonly-used group fairness measures and several fairness-aware methods combining ensemble learning. However, existing fairness measures can only focus on one aspect—either group or individual fairness, and the hard compatibility among them indicates a possibility of remaining biases even if one of them is satisfied. Moreover, existing mechanisms to boost fairness usually present empirical results to show validity, yet few of them discuss whether fairness can be boosted with certain theoretical guarantees. To address these issues, we propose a fairness quality measure named discriminative risk in this paper to reflect both individual and group fairness aspects. Furthermore, we investigate the properties of the proposed measure and propose first- and second-order oracle bounds to show that fairness can be boosted via ensemble combination with theoretical learning guarantees. Note that the analysis is suitable for both binary and multi-class classification. A pruning method is also proposed to utilise our proposed measure and comprehensive experiments are conducted to evaluate the effectiveness of the proposed methods in this paper.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Chengshuai Shi</span> <small class="affiliation">(University of Virginia)</small> — Harnessing the Power of Federated Learning in Federated Contextual Bandits</p>
+<details class="abstract" id="21">
+  <summary aria-label="Abstract for Chengshuai Shi’s talk">Abstract</summary>
+  <div class="abstract-body"><p>Federated contextual bandits (FCB), as a pivotal instance of combining federated learning (FL) and sequential decision-making, have received growing interest in recent years. However, existing FCB designs often adopt FL protocols tailored for specific settings, deviating from the canonical FL framework. Such disconnections not only prohibit these designs from flexibly leveraging canonical FL algorithmic approaches but also set considerable barriers for FCB to incorporate growing studies on FL attributes such as robustness and privacy. To promote a closer relationship between FL and FCB, we propose a novel FCB design, FedIGW, which can flexibly incorporate both existing and future FL protocols and thus is capable of harnessing the full spectrum of FL advances.</p></div>
+</details>              </li>
+              <li>
+                <p class="talk-title"><span class="person-name">Yuanyuan Yang</span> <small class="affiliation">(University of Washington)</small> — Sketching Meets Differential Privacy: Fast Algorithm for Dynamic Kronecker Projection Maintenance</p>
+<details class="abstract" id="23">
+  <summary aria-label="Abstract for Yuanyuan Yang’s talk">Abstract</summary>
+  <div class="abstract-body"><p>Projection maintenance is one of the core data structure tasks. Efficient data structures for projection maintenance have led to recent breakthroughs in many convex programming algorithms. In this work, we further extend this framework to the Kronecker product structure. Given a constraint matrix ${\sf A}$ and a positive semi-definite matrix $W\in \R^{n\times n}$ with a sparse eigenbasis, we consider the task of maintaining the projection in the form of ${\sf B}^\top({\sf B}{\sf B}^\top)^{-1}{\sf B}$, where ${\sf B}={\sf A}(W\otimes I)$ or ${\sf B}={\sf A}(W^{1/2}\otimes W^{1/2})$. At each iteration, the weight matrix $W$ receives a low rank change and we receive a new vector $h$. The goal is to maintain the projection matrix and answer the query ${\sf B}^\top({\sf B}{\sf B}^\top)^{-1}{\sf B}h$ with good approximation guarantees. We design a fast dynamic data structure for this task and it is robust against an adaptive adversary. Following the beautiful and pioneering work of [Beimel, Kaplan, Mansour, Nissim, Saranurak and Stemmer, STOC'22], we use tools from differential privacy to reduce the randomness required by the data structure and further improve the running time. Paper Link: https://dl.acm.org/doi/10.5555/3618408.3619751</p></div>
+</details>              </li>
+            </ul>
           </div>
         </div>
         <div class="row schedule-item">
@@ -383,9 +393,13 @@
 </div>
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
-            <p> Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
+            <p>Leads: <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
+            <details class="session-mentors">
+  <summary>Session 2 mentors</summary>
+  <p><a href="https://alankritabhatt.github.io/">Alankrita Bhatt</a> <small class="affiliation">(Caltech)</small>, <a href="https://abblock.github.io/">Adam Block</a> <small class="affiliation">(MIT)</small>, <a href="https://shcen.github.io/">Sarah Cen</a> <small class="affiliation">(MIT)</small>, <a href="https://margalitglasgow.github.io/">Margalit Glasgow</a> <small class="affiliation">(Stanford)</small>, <a href="https://gautamcgoel.github.io/">Gautam Goel</a> <small class="affiliation">(UC Berkeley)</small>, <a href="https://mjagadeesan.github.io/">Meena Jagadeesan</a> <small class="affiliation">(UC Berkeley)</small>, <a href="https://ajiljalal.github.io/">Ajil Jalal</a> <small class="affiliation">(UC Berkeley)</small>, <a href="https://audramarymcmillan.wixsite.com/mysite">Audra McMillan</a> <small class="affiliation">(Apple)</small>, <a href="https://omaralmontasser.github.io/">Omar Montasser</a> <small class="affiliation">(UC Berkeley)</small>, <a href="https://pokoroafor.github.io/">Princewill Okoroafor</a> <small class="affiliation">(Cornell)</small>, <a href="https://www.cs.cornell.edu/~sridharan/">Karthik Sridharan</a> <small class="affiliation">(Cornell)</small>, <a href="https://sites.google.com/view/nikitazhivotovskiy/">Nikita Zhivotovskiy</a> <small class="affiliation">(UC Berkeley)</small></p>
+</details>
           </div>
         </div>
       </div>
@@ -416,10 +430,12 @@
   <span><span class="person-name">Lydia Zakynthinou</span> <small class="affiliation">(UC Berkeley)</small></span>
 </a></li>
   </ul>
+    <h3 id="activity-leads">Activity Leads</h3>
+  <p class="volunteer-list"><a href="https://moiseb.github.io/">Moïse Blanchard</a>, <a href="https://tyler-labonte.com/">Tyler LaBonte</a>, <a href="https://clarabing.github.io/">Bingbin Liu</a>, <a href="https://sadhikamalladi.github.io/">Sadhika Malladi</a>, <a href="https://sloan.nietert.me/">Sloan Nietert</a>, <a href="https://ayush.sekhari.com/">Ayush Sekhari</a>, <a href="https://ashettyv.github.io/">Abhishek Shetty</a></p>
+
   <h3 id="volunteers">Volunteers</h3>
   <p class="volunteer-list"><a href="https://dblp.org/pid/274/2279.html">Vishwajeet Agrawal</a>, <a href="https://ai.vub.ac.be/team/luis-espirito-santo/">Luís Espírito Santo</a>, <a href="https://dblp.org/pid/386/5889.html">Korinna Frangias</a>, <a href="https://gaotianyu.xyz/about/">Tianyu Gao</a>, <a href="https://kimathikaai.com/">Kimathi Kaai</a>, <a href="https://pages.cs.wisc.edu/~khodak/">Misha Khodak</a>, <a href="https://leqiliu.github.io/">Leqi Liu</a>, <a href="https://dawn.cs.stanford.edu/people/annie-marsden">Annie Marsden</a>, <a href="https://sites.google.com/view/shiweizeng">Shiwei Zeng</a></p>
 </section>
-
   </main>
   <footer id="footer">
     <div class="container">

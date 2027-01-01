@@ -5,7 +5,7 @@
   "Boaz Barak": ("https://www.boazbarak.org/", "assets/img/speakers/boaz.webp"),
   "Dylan Foster": ("https://dylanfoster.net/", "assets/img/speakers/dylan.jpg"),
   "Rafael Frongillo": ("https://raf.prof/", "assets/img/speakers/raf.jpg"),
-  "Suriya Gunasekar": ("http://sgunasekar.github.io/", "assets/img/speakers/suriya.webp"),
+  "Suriya Gunasekar": ("https://sgunasekar.github.io/", "assets/img/speakers/suriya.webp"),
   "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/speakers/nika.jpg"),
   "Daniel Hsu": ("https://www.cs.columbia.edu/~djhsu/", "assets/img/speakers/daniel.jpg"),
   "Kevin Jamieson": ("https://homes.cs.washington.edu/~jamieson/about.html", "assets/img/speakers/kevin.webp"),
@@ -28,8 +28,18 @@
   "Ramya Korlakai Vinayak": ("https://ramyakv.github.io/", "assets/img/colt/ramya.webp"),
   "John Wright": ("https://www.cs.utexas.edu/~wright/", "assets/img/colt/john.webp")
 } %}
-{% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
-{% from "schedule.html" import session_date, slot with context %}
+{% set session_chairs = {
+  "Naama Ben-David": "https://sites.google.com/view/naama-ben-david/home",
+  "Thodoris Lykouris": people["Thodoris Lykouris"].profile,
+  "Chara Podimata": people["Chara Podimata"].profile,
+  "Ramya Korlakai Vinayak": organizers["Ramya Korlakai Vinayak"][0],
+  "David Wajc": "https://www.davidwajc.com/",
+  "John Wright": organizers["John Wright"][0],
+  "Manolis Zampetakis": mentor_links["Manolis Zampetakis"],
+  "Cyril Zhang": mentor_links["Cyril Zhang"]
+} %}
+{% from "event-people.html" import linked_names, session_chair, event_people, speaker_photo, speaker_link with context %}
+{% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -88,10 +98,35 @@
             {{ speaker_photo("Dylan Foster") }}
             {{ speaker_photo("Emilie Kaufmann") }}
             {{ speaker_photo("Shay Moran") }}
-            <h4>Spotlight Talks. <span>{{ speaker_link("Dylan Foster") }}, {{ speaker_link("Emilie Kaufmann") }}, {{ speaker_link("Shay Moran") }}</span></h4>
-            <p> Session chair: <a href="https://mzampet.com/">Manolis Zampetakis</a></p>
+            <h4>Spotlight Talks</h4>
+            {{ session_chair("Manolis Zampetakis") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
-            <p> See abstracts at the end of the schedule.</p>
+            <ul class="talks">
+              <li>
+                <p class="talk-title">{{ speaker_link("Dylan Foster") }} — Bridging Learning and Decision Making: Recent Progress in Contextual Bandits.</p>
+                {% call talk_abstract("Dylan Foster") %}
+                  <p>Machine learning is becoming widely used in decision making, in domains ranging from personalized medicine and mobile health to online education and recommendation systems. While (supervised) machine learning traditionally excels at prediction problems, decision making requires answering questions that are counterfactual in nature, and ignoring this mismatch leads to unreliable decisions. As a consequence, our understanding of the algorithmic foundations for data-driven decision making is limited, and efficient algorithms are typically developed on an ad hoc basis. Can we bridge this gap and make decision making as easy as machine learning?
+              Focusing on the contextual bandit, a core problem in data-driven decision making, we bridge the gap by providing the first optimal and efficient reduction to supervised machine learning. The algorithm allows users to seamlessly apply off-the-shelf supervised learning models and methods to make decisions on the fly, and has been implemented in widely-used, industry-standard tools for decision making.</p>
+                {% endcall %}
+              </li>
+              <li>
+                <p class="talk-title">{{ speaker_link("Emilie Kaufmann") }} — Non-parametric exploration in multi-armed bandits.</p>
+                {% call talk_abstract("Emilie Kaufmann") %}
+                  <p>Multi-Armed Bandit models are powerful to describe several sequential resource allocation tasks in a stochastic environments, e.g., the design of a recommendation algorithm or an adaptive clinical trial. This simple model also captures the exploration/exploitation dilemma that is central in more structured reinforcement learning problems. The two most famous approaches to MABs, namely Upper Confidence Bounds and Thompson Sampling, share the need for some prior information about the arms’ distributions in order to attain optimal performance. We will discuss other families of algorithms based on sub-sampling that perform well in practice and can be proved to be optimal for different families of distributions.</p>
+                {% endcall %}
+              </li>
+              <li>
+                <p class="talk-title">{{ speaker_link("Shay Moran") }} — Boosting Simple Learners.</p>
+                {% call talk_abstract("Shay Moran") %}
+                  <p>Boosting is a celebrated machine learning approach which is based on the idea of combining weak and moderately inaccurate hypotheses to a strong and accurate one. We study boosting under the assumption that the weak hypotheses belong to a class of bounded capacity. This assumption is inspired by the common convention that weak hypotheses are “rules-of-thumbs” from an “easy-to-learn class”. (Schapire and Freund ’12, Shalev-Shwartz and Ben-David ’14.) Formally, we assume the class of weak hypotheses has a bounded VC dimension. We focus on two main questions:</p>
+                      <ul>
+                    <li>Oracle Complexity: How many weak hypotheses are needed in order to produce an accurate hypothesis? We design a novel boosting algorithm and demonstrate that it circumvents a classical lower bound by Freund and Schapire (’95, ’12).  Unlike previous boosting algorithms which aggregate the weak hypotheses by majority votes, the new boosting algorithm uses more complex (“deeper”) aggregation rules. We complement this result by showing that complex aggregation rules are in fact necessary to circumvent the aforementioned lower bound. </li>
+                    <li>Expressivity: Which tasks can be learned by boosting weak hypotheses from a bounded VC class? Can complex concepts that are “far away” from the class be learned? Towards answering the first question we identify a combinatorial-geometric parameter which captures the expressivity of base-classes in boosting.  Along the way, we establish and exploit connections with Discrepancy Theory.</li>
+                  </ul>
+                      <p>Joint work with Noga Alon, Alon Gonen, and Elad Hazan.</p>
+                {% endcall %}
+              </li>
+            </ul>
           </div>
         </div>
         <div class="row schedule-item">
@@ -101,21 +136,21 @@
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("10:30") }}
+          {{ slot("10:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Pravesh Kothari") }}
-            <h4>How-To Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Pravesh Kothari") }} (Parallel session)</span> [<a href="{{ base }}assets/slides/How-to-COLT-Pravesh.pdf">Slides</a>]</h4>
-            <p> Session chair: <a href="https://www.charapodimata.com/">Chara Podimata</a></p>
+            <h4>How-To Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Pravesh Kothari") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Pravesh.pdf">Slides</a>]</h4>
+            {{ session_chair("Chara Podimata") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to apply to graduate school and look for fellowships.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("10:30") }}
+          {{ slot("10:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Cynthia Rush") }}
-            <h4>How-To Talk 1: Senior-grad/Postdoc. <span>{{ speaker_link("Cynthia Rush") }} (Parallel session)</span> [<a href="{{ base }}assets/slides/How-to-COLT-Cynthia.pdf">Slides</a>]</h4>
-            <p> Session chair: <a href="https://cyrilzhang.com/">Cyril Zhang</a></p>
+            <h4>How-To Talk 1: Senior-grad/Postdoc. <span>{{ speaker_link("Cynthia Rush") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Cynthia.pdf">Slides</a>]</h4>
+            {{ session_chair("Cyril Zhang") }}
             <p> Venue: Gold Auditorium (gather.town) </p>
             <p>This talk offered advice on applying for academic jobs.</p>
           </div>
@@ -127,47 +162,47 @@
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("11:30") }}
+          {{ slot("11:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Boaz Barak") }}
-            <h4>How-To Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Boaz Barak") }} (Parallel session)</span> [<a href="{{ base }}assets/slides/How-to-COLT-Boaz.pdf">Slides</a>]</h4>
-            <p> Session chair: <a href="https://sites.google.com/view/naama-ben-david/home">Naama Ben David</a></p>
+            <h4>How-To Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Boaz Barak") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Boaz.pdf">Slides</a>]</h4>
+            {{ session_chair("Naama Ben-David") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to write research statements and statements of purpose for graduate school and fellowship applications. The speaker analyzed examples written by members of the community.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("11:30") }}
+          {{ slot("11:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Rocco Servedio") }}
-            <h4>How-To Talk 2: Senior-grad/Postdoc. <span>{{ speaker_link("Rocco Servedio") }} (Parallel session)</span> [<a href="{{ base }}assets/slides/How-to-COLT-Rocco.pdf">Slides</a>]</h4>
-            <p> Session chair: <a href="https://www.davidwajc.com/">David Wajc</a></p>
+            <h4>How-To Talk 2: Senior-grad/Postdoc. <span>{{ speaker_link("Rocco Servedio") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Rocco.pdf">Slides</a>]</h4>
+            {{ session_chair("David Wajc") }}
             <p> Venue: Gold Auditorium (gather.town) </p>
             <p>This talk covered how to write research statements for academic jobs. The speaker analyzed examples written by members of the community.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("12:30") }}
+          {{ slot("12:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Rafael Frongillo") }}
             {{ speaker_photo("Daniel Hsu") }}
             {{ speaker_photo("Satyen Kale") }}
-            <h4>Panel Discussion: Undergrad/Junior-grad. <span>{{ speaker_link("Rafael Frongillo") }}, {{ speaker_link("Daniel Hsu") }}, {{ speaker_link("Satyen Kale") }} (Parallel session)</span></h4>
-            <p> Session chair: <a href="https://ramyakv.github.io/index.html">Ramya Korlakai Vinayak</a></p>
+            <h4>Panel Discussion: Undergrad/Junior-grad. <span>{{ speaker_link("Rafael Frongillo") }}, {{ speaker_link("Daniel Hsu") }}, {{ speaker_link("Satyen Kale") }}</span></h4>
+            {{ session_chair("Ramya Korlakai Vinayak") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
-            <p>This is a panel discussion about preparing applications for graduate schools and fellowships. Participants are encouraged to ask the panelists any questions on this topic.</p>
+            <p>The panelists answered questions about graduate school and fellowship applications.</p>
           </div>
         </div>
         <div class="row schedule-item">
-          {{ slot("12:30") }}
+          {{ slot("12:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Katrina Ligett") }}
             {{ speaker_photo("Ankur Moitra") }}
             {{ speaker_photo("Ariel Procaccia") }}
-            <h4>Panel Discussion: Senior-grad/Postdoc. <span>{{ speaker_link("Katrina Ligett") }}, {{ speaker_link("Ankur Moitra") }}, {{ speaker_link("Ariel Procaccia") }} (Parallel session)</span></h4>
-            <p> Session chair: <a href="https://www.cs.utexas.edu/~wright/">John Wright</a></p>
+            <h4>Panel Discussion: Senior-grad/Postdoc. <span>{{ speaker_link("Katrina Ligett") }}, {{ speaker_link("Ankur Moitra") }}, {{ speaker_link("Ariel Procaccia") }}</span></h4>
+            {{ session_chair("John Wright") }}
             <p> Venue: Gold Auditorium (gather.town) </p>
-            <p>This is a panel discussion about preparing applications for academic jobs. Participants are encouraged to ask the panelists any questions on this topic.</p>
+            <p>The panelists answered questions about applying for academic jobs.</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -176,20 +211,6 @@
             <h4>Meet &amp; Greet. </h4>
             <p>Participants met other attendees and could ask senior community members for advice at the tables.</p>
           </div>
-        </div>
-        <div class="row schedule-item">
-          <h4>Spotlight Talk Abstracts. </h4>
-          <ol>
-            <li><b>Bridging Learning and Decision Making: Recent Progress in Contextual Bandits.</b> <span><b>{{ speaker_link("Dylan Foster") }}</b>.</span> Machine learning is becoming widely used in decision making, in domains ranging from personalized medicine and mobile health to online education and recommendation systems. While (supervised) machine learning traditionally excels at prediction problems, decision making requires answering questions that are counterfactual in nature, and ignoring this mismatch leads to unreliable decisions. As a consequence, our understanding of the algorithmic foundations for data-driven decision making is limited, and efficient algorithms are typically developed on an ad hoc basis. Can we bridge this gap and make decision making as easy as machine learning?
-              Focusing on the contextual bandit, a core problem in data-driven decision making, we bridge the gap by providing the first optimal and efficient reduction to supervised machine learning. The algorithm allows users to seamlessly apply off-the-shelf supervised learning models and methods to make decisions on the fly, and has been implemented in widely-used, industry-standard tools for decision making.</li>
-            <li><b>Non-parametric exploration in multi-armed bandits.</b> <span><b>{{ speaker_link("Emilie Kaufmann") }}</b>.</span> Multi-Armed Bandit models are powerful to describe several sequential resource allocation tasks in a stochastic environments, e.g., the design of a recommendation algorithm or an adaptive clinical trial. This simple model also captures the exploration/exploitation dilemma that is central in more structured reinforcement learning problems. The two most famous approaches to MABs, namely Upper Confidence Bounds and Thompson Sampling, share the need for some prior information about the arms’ distributions in order to attain optimal performance. We will discuss other families of algorithms based on sub-sampling that perform well in practice and can be proved to be optimal for different families of distributions.</li>
-            <li><b>Boosting Simple Learners.</b> <span><b>{{ speaker_link("Shay Moran") }}</b>.</span> Boosting is a celebrated machine learning approach which is based on the idea of combining weak and moderately inaccurate hypotheses to a strong and accurate one. We study boosting under the assumption that the weak hypotheses belong to a class of bounded capacity. This assumption is inspired by the common convention that weak hypotheses are “rules-of-thumbs” from an “easy-to-learn class”. (Schapire and Freund ’12, Shalev-Shwartz and Ben-David ’14.) Formally, we assume the class of weak hypotheses has a bounded VC dimension. We focus on two main questions:
-              <ul>
-                <li>Oracle Complexity: How many weak hypotheses are needed in order to produce an accurate hypothesis? We design a novel boosting algorithm and demonstrate that it circumvents a classical lower bound by Freund and Schapire (’95, ’12).  Unlike previous boosting algorithms which aggregate the weak hypotheses by majority votes, the new boosting algorithm uses more complex (“deeper”) aggregation rules. We complement this result by showing that complex aggregation rules are in fact necessary to circumvent the aforementioned lower bound. </li>
-                <li>Expressivity: Which tasks can be learned by boosting weak hypotheses from a bounded VC class? Can complex concepts that are “far away” from the class be learned? Towards answering the first question we identify a combinatorial-geometric parameter which captures the expressivity of base-classes in boosting.  Along the way, we establish and exploit connections with Discrepancy Theory.</li>
-              </ul>
-              Joint work with Noga Alon, Alon Gonen, and Elad Hazan.</li>
-          </ol>
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
@@ -206,10 +227,30 @@
             {{ speaker_photo("Suriya Gunasekar") }}
             {{ speaker_photo("Tengyu Ma") }}
             {{ speaker_photo("Ellen Vitercik") }}
-            <h4>Spotlight Talks. <span>{{ speaker_link("Suriya Gunasekar") }}, {{ speaker_link("Tengyu Ma") }}, {{ speaker_link("Ellen Vitercik") }}</span></h4>
-            <p> Session chair: <a href="https://teddlyk.github.io/">Thodoris Lykouris</a></p>
+            <h4>Spotlight Talks</h4>
+            {{ session_chair("Thodoris Lykouris") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
-            <p> See abstracts at the end of the schedule.</p>
+            <ul class="talks">
+              <li>
+                <p class="talk-title">{{ speaker_link("Suriya Gunasekar") }} — Implicit regularization from optimization algorithms in learning.</p>
+                {% call talk_abstract("Suriya Gunasekar") %}
+                  <p>Understanding how optimization algorithms implicitly control capacity of overparametrized models is an active area of research. In this talk, I will overview some results illustrating this phenomenon and enumerate a few promising directions for future research.</p>
+                {% endcall %}
+              </li>
+              <li>
+                <p class="talk-title">{{ speaker_link("Tengyu Ma") }} — Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss</p>
+                {% call talk_abstract("Tengyu Ma") %}
+                  <p>Recent works in self-supervised learning have advanced the state-of-the-art by relying on the <i>contrastive learning</i> paradigm, which learns representations by pushing positive pairs, or similar examples from the same class, closer together while keeping negative pairs far apart. Despite the empirical successes, theoretical foundations are limited -- prior analyses assume conditional independence of the positive pairs given the same class label, but recent empirical applications use heavily correlated positive pairs (i.e., data augmentations of the same image). In this talk, I will present a new work that analyzes contrastive learning without assuming conditional independence of positive pairs using a novel concept of the augmentation graph on data.
+              Based on joint work with Jeff Z. Haochen, Colin Wei, Adrien Gaidon: <a href="https://arxiv.org/abs/2106.04156">[paper]</a>.</p>
+                {% endcall %}
+              </li>
+              <li>
+                <p class="talk-title">{{ speaker_link("Ellen Vitercik") }} — How much data is sufficient to learn high-performing algorithms?</p>
+                {% call talk_abstract("Ellen Vitercik") %}
+                  <p>Algorithms often have tunable parameters that have a considerable impact on their runtime and solution quality. A growing body of research has demonstrated that data-driven algorithm design can lead to significant gains in runtime and solution quality. Data-driven algorithm design uses a training set of problem instances sampled from an unknown, application-specific distribution and returns a parameter setting with strong average performance on the training set. We provide a broadly applicable theory for deriving generalization guarantees for data-driven algorithm design, which bound the difference between the algorithm's expected performance and its average performance over the training set. The challenge is that for many combinatorial algorithms, performance is a volatile function of the parameters: slightly perturbing the parameters can cause a cascade of changes in the algorithm’s behavior. Prior research has proved generalization bounds by employing case-by-case analyses of parameterized greedy algorithms, clustering algorithms, integer programming algorithms, and selling mechanisms. We uncover a unifying structure which we use to prove very general guarantees, yet we recover the bounds from prior research. Our guarantees apply whenever an algorithm's performance is a piecewise-constant, -linear, or—more generally—piecewise-structured function of its parameters. As we demonstrate, our theory also implies novel bounds for dynamic programming algorithms used in computational biology and voting mechanisms from economics. This talk is based on joint work with Nina Balcan, Dan DeBlasio, Travis Dick, Carl Kingsford, and Tuomas Sandholm.</p>
+                {% endcall %}
+              </li>
+            </ul>
           </div>
         </div>
         <div class="row schedule-item">
@@ -250,7 +291,7 @@
             {{ speaker_photo("Praneeth Netrapalli") }}
             <h4>Panel Discussion: Undergrad/Junior-grad. <span>{{ speaker_link("Nika Haghtalab") }}, {{ speaker_link("Anna Karlin") }}, {{ speaker_link("Praneeth Netrapalli") }}</span></h4>
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
-            <p>This is a panel discussion about preparing applications for graduate schools and fellowships. Participants are encouraged to ask the panelists any questions on this topic.</p>
+            <p>The panelists answered questions about graduate school and fellowship applications.</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -260,18 +301,12 @@
             <p>Participants met other attendees and could ask senior community members for advice at the tables.</p>
           </div>
         </div>
-        <div class="row schedule-item">
-          <h4>Spotlight Talk Abstracts. </h4>
-          <ol>
-            <li> <b>Implicit regularization from optimization algorithms in learning.</b> <span><b>{{ speaker_link("Suriya Gunasekar") }}</b>.</span> Understanding how optimization algorithms implicitly control capacity of overparametrized models is an active area of research. In this talk, I will overview some results illustrating this phenomenon and enumerate a few promising directions for future research.</li>
-            <li><b>Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss</b>.  <span><b>{{ speaker_link("Tengyu Ma") }}</b>.</span> Recent works in self-supervised learning have advanced the state-of-the-art by relying on the <i>contrastive learning</i> paradigm, which learns representations by pushing positive pairs, or similar examples from the same class, closer together while keeping negative pairs far apart. Despite the empirical successes, theoretical foundations are limited -- prior analyses assume conditional independence of the positive pairs given the same class label, but recent empirical applications use heavily correlated positive pairs (i.e., data augmentations of the same image). In this talk, I will present a new work that analyzes contrastive learning without assuming conditional independence of positive pairs using a novel concept of the augmentation graph on data.
-              Based on joint work with Jeff Z. Haochen, Colin Wei, Adrien Gaidon: <a href="https://arxiv.org/abs/2106.04156">[paper]</a>.</li>
-            <li><b>How much data is sufficient to learn high-performing algorithms?</b> <span><b>{{ speaker_link("Ellen Vitercik") }}</b>.</span> Algorithms often have tunable parameters that have a considerable impact on their runtime and solution quality. A growing body of research has demonstrated that data-driven algorithm design can lead to significant gains in runtime and solution quality. Data-driven algorithm design uses a training set of problem instances sampled from an unknown, application-specific distribution and returns a parameter setting with strong average performance on the training set. We provide a broadly applicable theory for deriving generalization guarantees for data-driven algorithm design, which bound the difference between the algorithm's expected performance and its average performance over the training set. The challenge is that for many combinatorial algorithms, performance is a volatile function of the parameters: slightly perturbing the parameters can cause a cascade of changes in the algorithm’s behavior. Prior research has proved generalization bounds by employing case-by-case analyses of parameterized greedy algorithms, clustering algorithms, integer programming algorithms, and selling mechanisms. We uncover a unifying structure which we use to prove very general guarantees, yet we recover the bounds from prior research. Our guarantees apply whenever an algorithm's performance is a piecewise-constant, -linear, or—more generally—piecewise-structured function of its parameters. As we demonstrate, our theory also implies novel bounds for dynamic programming algorithms used in computational biology and voting mechanisms from economics. This talk is based on joint work with Nina Balcan, Dan DeBlasio, Travis Dick, Carl Kingsford, and Tuomas Sandholm.</li>
-          </ol>
-        </div>
       </div>
     </div>
   </div>
 </section>
-{{ event_people("Academic Workshop Organizers", "trainers", organizers) }}
+{% call event_people("Academic Workshop Organizers", "trainers", organizers) %}
+  <h3 id="session-chairs">Session Chairs</h3>
+  <p class="volunteer-list">{{ linked_names(session_chairs) }}</p>
+{% endcall %}
 {% endblock %}

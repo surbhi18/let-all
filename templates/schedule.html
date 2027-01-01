@@ -17,3 +17,10 @@
   {% if parallel %}<span>Parallel session</span>{% endif %}
 </div>
 {%- endmacro %}
+
+{% macro talk_abstract(speaker, anchor=none) -%}
+<details class="abstract"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <summary aria-label="Abstract for {{ speaker }}’s talk">Abstract</summary>
+  <div class="abstract-body">{{ caller()|trim }}</div>
+</details>
+{%- endmacro %}

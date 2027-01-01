@@ -18,9 +18,8 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
       select(tab);
       // A student speaker link can point into a collapsed talk in either session.
       if (target.matches('details.abstract')) {
-        target.closest('.talks').open = true;
         target.open = true;
-        target.closest('li').scrollIntoView();
+        target.closest('li, .schedule-item').scrollIntoView();
         return;
       }
       // Keep the tab controls in view for links to a whole panel.
