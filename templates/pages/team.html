@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set title = "Team" %}
-{% set description = "Meet the organizers, advisory board, and workshop committee members of the Learning Theory Alliance working to build an inclusive learning theory community." %}
+{% set description = "Meet the organizers, advisory board, and Mentoring Committee members of the Learning Theory Alliance working to build an inclusive learning theory community." %}
 {% from "page-heading.html" import heading %}
 {% from "person.html" import members with context %}
 {% block main %}
@@ -20,7 +20,7 @@
     </div>
   </div>
   <div class="committee" id="trainers-5">
-    <h2>Workshop Committee</h2>
+    <h2>Mentoring Committee</h2>
     <div class="row">
       {{ members([
         "Ira Globus-Harris",
@@ -65,12 +65,12 @@
     <h2>Past Members</h2>
     {% set colt_organizer %}<a href="{{ base }}colt.html#trainers">COLT 2021 workshop organizer</a>{% endset %}
     {% set past_roles = {
-      "Ciara Pike-Burke": "Workshop",
-      "Vatsal Sharan": "Workshop",
+      "Ciara Pike-Burke": "Mentoring",
+      "Vatsal Sharan": "Mentoring",
       "Ramya Korlakai Vinayak": colt_organizer,
       "John Wright": colt_organizer,
-      "Lydia Zakynthinou": "Workshop",
-      "Tijana Zrnic": "Workshop and Communications"
+      "Lydia Zakynthinou": "Mentoring",
+      "Tijana Zrnic": "Mentoring and Communications"
     } %}
     <div class="row">
       {% call(name) members(past_roles) %}{{ past_roles[name] }}{% endcall %}

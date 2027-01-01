@@ -172,7 +172,7 @@ class LinkTest(unittest.TestCase):
     def test_team_membership(self):
         team = BeautifulSoup((build.SITE / "team.html").read_text(), "html.parser")
         groups = {group.h2.text: group for group in team.select("#team > .committee")}
-        current = groups["Workshop Committee"]
+        current = groups["Mentoring Committee"]
         self.assertIn("Ira Globus-Harris", [a.text for a in current.select("h4 > a")])
         communications = groups["Communications Committee"]
         self.assertIn("Abhishek Shetty", [a.text for a in communications.select("h4 > a")])
@@ -180,8 +180,8 @@ class LinkTest(unittest.TestCase):
         past = {h.a.text: h.small.get_text(strip=True) for h in former.select("h4")}
         self.assertEqual(len(past), len(former.select("h4")))
         for name in ("Ciara Pike-Burke", "Vatsal Sharan", "Lydia Zakynthinou"):
-            self.assertEqual(past[name], "(Workshop)")
-        self.assertEqual(past["Tijana Zrnic"], "(Workshop and Communications)")
+            self.assertEqual(past[name], "(Mentoring)")
+        self.assertEqual(past["Tijana Zrnic"], "(Mentoring and Communications)")
         self.assertTrue(set(past).isdisjoint(a.text for a in team.select(".committee:not(#past-members) h4 > a")))
         credits = former.select('h4 small a[href="colt.html#trainers"]')
         self.assertEqual({link.find_parent("h4").a.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
