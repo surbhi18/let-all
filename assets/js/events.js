@@ -17,7 +17,7 @@
       const y = group.dataset.year;
       const before = count;
       for (const row of group.querySelectorAll('article')) {
-        const text = [y, row.dataset.type, row.textContent].join(' ').toLowerCase();
+        const text = [y, row.dataset.type, row.dataset.people, row.textContent].join(' ').toLowerCase();
         row.hidden = Boolean((year && year !== y) || (type && type !== row.dataset.type) ||
                              !terms.every(term => text.includes(term)));
         if (!row.hidden) count++;
