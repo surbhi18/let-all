@@ -10,8 +10,6 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import build
 from check import check
-from import_wordpress import convert
-from test_import_wordpress import item
 
 
 class BlogTest(unittest.TestCase):
@@ -103,15 +101,11 @@ class BlogTest(unittest.TestCase):
                               (site / "blog/index.html").read_text())
                 with self.assertRaises(SystemExit):
                     build.build(require_complete=True)
-                xml = root / "export.xml"
-                xml.write_text('<rss xmlns:wp="http://wordpress.org/export/1.2/" '
-                               'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>'
-                               + item("post-1", r'<p>Test $a_i$.</p><img src="/blog/wp-content/uploads/fig.png">')
-                               + '</channel></rss>')
-                uploads = root / "uploads"
-                uploads.mkdir()
+                (posts / f"{key}.html").write_text(
+                    '{"title":"Title"}\n<p>Test $a_i$.</p><img src="../../../../wp-content/uploads/fig.png">')
+                uploads = site / "blog/wp-content/uploads"
+                uploads.mkdir(parents=True)
                 (uploads / "fig.png").write_bytes(b"test")
-                self.assertEqual(convert(xml, uploads, root), 1)
                 if shutil.which("pandoc"):
                     (posts / "2026-01-01-new.md").write_text(
                         '{"title":"Another post","author":"Group A"}\n\nTesting $x_1$ and **bold text**.\n')
@@ -130,6 +124,35 @@ class BlogTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
+    def test_custom_domain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            for path in build.SITE.rglob("*"):
+                if path.is_file() and path.suffix != ".html":
+                    target = site / path.relative_to(build.SITE)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.touch()
+            domain = site / "CNAME"
+            domain.write_text("www.let-all.com\n")
+            with patch.object(build, "SITE", site):
+                build.build()
+            self.assertEqual(check(site), [])
+            self.assertEqual(domain.read_text(), "www.let-all.com\n")
+            # Preview-only paths and noindex must fail even without --cutover.
+            home = site / "index.html"
+            home.write_text(home.read_text() + '<meta name="robots" content="noindex">'
+                            '<a href="/let-all/events.html">Events</a>')
+            domain.write_text("www.let-all.com\nexample.com\n")
+            errors = check(site)
+            self.assertTrue(any("CNAME" in e for e in errors))
+            self.assertTrue(any("noindex" in e for e in errors))
+            self.assertTrue(any("missing let-all/events.html" in e for e in errors))
+
+    def test_legacy_home_links(self):
+        home = BeautifulSoup((build.SITE / "index.html").read_text(), "html.parser")
+        self.assertEqual(home.find(id="trainers")["href"], "team.html")
+        self.assertIsNotNone(home.find(id="upcomingEventsContainer"))
+
     def test_direct_navigation(self):
         links = [("Events", "events.html"), ("Community", "community.html"), ("About", "about.html")]
         event_pages = {event["url"] for event in build.read_events()}
@@ -587,6 +610,7 @@ class EventTest(unittest.TestCase):
     def test_mentor_links(self):
         profiles = json.loads((build.TEMPLATES / "mentor-links.json").read_text())
         people = json.loads((build.TEMPLATES / "people.json").read_text())
+        self.assertFalse(profiles.keys() & people.keys())
         profiles.update({name: entry["profile"] for name, entry in people.items()})
         for event in build.read_events():
             with self.subTest(event=event["url"]):

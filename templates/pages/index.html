@@ -14,7 +14,7 @@
 </section>
 
 {% if upcoming %}
-<section class="up-next container" aria-labelledby="next-title">
+<section id="upcomingEventsContainer" class="up-next container" aria-labelledby="next-title">
   <h2 id="next-title">Upcoming events</h2>
   {% for event in upcoming[:3] %}
   <a class="home-event" href="{{ base }}{{ event.url }}">
@@ -31,7 +31,7 @@
   <img alt="Researchers combining simple lines into a shared classification boundary around a table" width="1448" height="1086" loading="lazy" decoding="async" src="{{ base }}assets/img/roundtable-balanced.webp">
   <div id="stories">
     <h2 id="ways-heading">Explore LeT-All</h2>
-    <a href="{{ base }}events.html"><h3>Events</h3>
+    <a{% if not upcoming %} id="upcomingEventsContainer"{% endif %} href="{{ base }}events.html"><h3>Events</h3>
       <p>Mentorship workshops, conference panels and socials.</p></a>
     <a href="{{ base }}officehours.html"><h3>Office Hours</h3>
       <p>Talk one-on-one with a mentor about research or graduate school.</p></a>

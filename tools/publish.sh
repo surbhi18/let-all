@@ -20,7 +20,18 @@ if [ "$current" = "$site" ]; then
     git push origin HEAD:refs/heads/main
     exit 0
 fi
-if [ "$current" != "$(git rev-parse origin/main:docs)" ]; then
+# Saving the custom domain in Pages creates a CNAME commit on gh-pages.
+# Never overwrite it. Allow that one difference only after copying it to docs.
+if git cat-file -e origin/gh-pages:CNAME 2>/dev/null; then
+    if ! git diff --quiet "$current" "$site" -- CNAME; then
+        echo "Keep the Pages domain in sync with docs/CNAME before publishing." >&2
+        exit 1
+    fi
+elif git cat-file -e origin/main:docs/CNAME 2>/dev/null; then
+    echo "The Pages domain was removed remotely. Review the settings before publishing." >&2
+    exit 1
+fi
+if ! git diff --quiet origin/main:docs "$current" -- . ':(exclude)CNAME'; then
     echo "Review the difference between origin/main:docs and origin/gh-pages before replacing the live site." >&2
     exit 1
 fi

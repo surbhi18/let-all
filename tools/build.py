@@ -154,6 +154,8 @@ def asset_urls(site):
 
 
 def build(require_complete=False, production=False):
+    # Once Pages has a custom domain, routine rebuilds must stay indexable.
+    production = production or (SITE / "CNAME").is_file()
     posts = list(read_posts())
     missing = [p for p in posts if p["body"] is None and not p["external"]]
     if (require_complete or production) and missing:

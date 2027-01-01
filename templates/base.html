@@ -36,7 +36,7 @@
   <footer id="footer">
     <div class="container">
       <a href="{{ about_url }}#mission">Our mission</a>
-      <a href="{{ base }}team.html">Meet the team</a>
+      <a{% if current == "index.html" %} id="trainers"{% endif %} href="{{ base }}team.html">Meet the team</a>
       <a href="{{ base }}code.html">Code of conduct</a>
       {% if current != "index.html" %}
       <a href="{{ about_url }}#mailing-list">Join the mailing list</a>
