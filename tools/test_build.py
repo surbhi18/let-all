@@ -15,6 +15,23 @@ from test_import_wordpress import item
 
 
 class BlogTest(unittest.TestCase):
+    def test_archive_excerpts(self):
+        posts = list(build.read_posts())
+        self.assertTrue(any(post["excerpt"] for post in posts))
+        for route in ("blog/index.html", "blog/page/2/index.html"):
+            page = build.SITE / route
+            html = BeautifulSoup(page.read_text(), "html.parser")
+            rows = html.select(".archive article")
+            self.assertEqual(len(rows), len(posts))
+            for row, post in zip(rows, posts):
+                with self.subTest(route=route, post=post["title"]):
+                    excerpt = row.select_one(".excerpt")
+                    self.assertEqual(excerpt.get_text() if excerpt else "", post["excerpt"])
+                    if excerpt and post["body"]:
+                        article = (page.parent / row.select_one("h3 a")["href"]).resolve()
+                        body = BeautifulSoup(article.read_text(), "html.parser").select_one(".body")
+                        self.assertIn(excerpt.get_text(), " ".join(body.get_text().split()))
+
     def test_blog(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

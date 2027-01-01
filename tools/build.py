@@ -53,7 +53,9 @@ def read_posts():
             raise ValueError(f"Expected YYYY-MM-DD-slug: {key}")
         day = date.fromisoformat(key[:10])
         url = day.strftime("%Y/%m/%d/") + key[11:] + "/"
-        title, author = archive.get(key, ("", ""))
+        entry = archive.get(key, ("", ""))
+        title, author = entry[:2]
+        excerpt = entry[2] if len(entry) > 2 else ""
         body = None
         if key in sources:
             path = sources[key]
@@ -61,6 +63,7 @@ def read_posts():
             data = json.loads(first)
             title = data["title"]
             author = data.get("author") or author
+            excerpt = data.get("excerpt", excerpt)
             if not title.strip() or not body.strip():
                 raise ValueError(f"Missing title or body in {path}")
             if path.suffix == ".md":
@@ -69,7 +72,7 @@ def read_posts():
                     text=True, input=body, stdout=subprocess.PIPE, check=True).stdout
         if body:
             body = body.replace("<img ", '<img loading="lazy" decoding="async" ')
-        yield dict(title=title, author=author, day=day, path=url, body=body,
+        yield dict(title=title, author=author, excerpt=excerpt, day=day, path=url, body=body,
                    href="blog/" + url + "index.html" if body else BLOG + url)
 
 

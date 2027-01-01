@@ -37,10 +37,12 @@ python3 -m unittest discover -s tools -v
 
 The checks validate local destinations and fragments, flag empty or unnamed links, and check that accessibility attributes reference elements on the same page. External websites, booking availability and email delivery need separate checks.
 
-To add a post, create a file such as `posts/2026-06-01-example.md`. Start with a one-line JSON header, then add Markdown. Use dollar signs for inline TeX and double dollar signs for display math.
+To add a post, create a file such as `posts/2026-06-01-example.md`. Start with a one-line JSON header, then add Markdown. For a preview on the blog page, copy a sentence or two from the post into the optional `excerpt` field as plain text. Use dollar signs for inline TeX and double dollar signs for display math.
 
 ```markdown
-{"title":"An example post","author":"Author name"}
+{"title":"An example post","author":"Author name","excerpt":"How much data do we need?"}
+
+How much data do we need?
 
 Here is a bound on the error $R(h)$.
 ```
@@ -58,7 +60,7 @@ python3 tools/import_wordpress.py ../export.xml --uploads ../public_html/blog/wp
 python3 tools/import_wordpress.py ../database.sql.gz --table wp_posts --uploads ../public_html/blog/wp-content/uploads
 ```
 
-Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. Guest bylines are maintained in `posts/archive.json`. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
+Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. Each entry in `posts/archive.json` contains the title, guest byline and optional excerpt, in that order. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
 
 ## Publishing
 

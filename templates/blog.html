@@ -8,13 +8,20 @@
     <h2>{{ year }}</h2>
     <div>
       {% for post in group %}
-      <a class="row" href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">
-        <span>
-          <span class="entry">{{ post.title }}</span>
-          {% if post.author %}<span class="byline">{{ post.author }}</span>{% endif %}
-        </span>
+      <article class="row">
+        <div>
+          <h3 class="entry">
+            <a href="{% if post.body %}{{ base }}{% endif %}{{ post.href }}">{{ post.title }}<span aria-hidden="true">&nbsp;→</span></a>
+          </h3>
+          {% if post.author %}
+          <p class="byline">{{ post.author }}</p>
+          {% endif %}
+          {% if post.excerpt %}
+          <p class="excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+        </div>
         <time class="date" datetime="{{ post.day }}">{{ post.day.strftime('%b') }} {{ post.day.day }}</time>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </section>

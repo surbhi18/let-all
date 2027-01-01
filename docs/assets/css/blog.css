@@ -8,13 +8,15 @@
 .archive h1 { margin-bottom: clamp(1.4rem, 3vw, 2.2rem) }
 .year { display: grid; grid-template-columns: 16% 1fr; border-top: 1px solid #c1b1b4; margin: 0 0 2.2rem; padding: 0; overflow: visible }
 .year h2 { padding-top: 1.7rem; font-size: 1.7rem }
-.year .row { padding: 1.65rem 0; margin: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 1.4rem; align-items: baseline }
+.year .row { position: relative; padding: 1.65rem 0; margin: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 1.4rem; align-items: baseline }
 .year .row+.row { border-top: 1px solid var(--color-border) }
 .row .date { white-space: nowrap; min-width: 4.5rem; text-align: right }
-.year .row:hover { text-decoration: none }
-.row:hover .entry { color: var(--color-primary); text-decoration: underline; text-decoration-thickness: 1px }
-.entry { display: block; color: var(--color-heading); font: 700 1.32rem/1.4 var(--font-heading) }
-.byline { display: block; margin-top: .45rem; color: #554d57; font-size: .97rem }
+.entry { margin: 0; font: 700 1.32rem/1.35 var(--font-heading); text-wrap: pretty }
+.entry a::after { content: ""; position: absolute; inset: 0 }
+.entry a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px }
+.entry span { color: var(--color-secondary); font-weight: 500 }
+.byline { margin: .3rem 0 0; color: #635664; font-size: .95rem; line-height: 1.5 }
+.excerpt { margin: .7rem 0 0; color: var(--color-heading); font: 1.1rem/1.55 Georgia, serif; text-wrap: pretty }
 .story { max-width: 790px; overflow-wrap: anywhere }
 .story h1 { font-size: clamp(2rem,4.1vw,3.1rem); margin: 1.6rem 0 1rem }
 .author { font-size: 1.14rem; margin-bottom: .6rem }
@@ -33,6 +35,7 @@
   .year .row { padding-block: 1.3rem; flex-direction: column-reverse; gap: .4rem }
   .row .date { text-align: left; font-size: .78rem }
   .entry { font-size: 1.18rem }
+  .excerpt { font-size: 1.04rem }
   .body { font-size: 1.1rem }
 }
 .body .has-text-align-center { text-align: center; padding: .4rem 0; overflow-x: auto }
