@@ -23,6 +23,8 @@ class BlogTest(unittest.TestCase):
             html = BeautifulSoup(page.read_text(), "html.parser")
             rows = html.select(".archive article")
             self.assertEqual(len(rows), len(posts))
+            for preview in html.select(".excerpt"):
+                self.assertNotRegex(preview.text, r"(?i)^(today\b|we['’]re back|we have another)")
             for row, post in zip(rows, posts):
                 with self.subTest(route=route, post=post["title"]):
                     excerpts = row.select(".excerpt")
@@ -33,15 +35,19 @@ class BlogTest(unittest.TestCase):
                     article = (page.parent / row.select_one("h3 a")["href"]).resolve()
                     body = BeautifulSoup(article.read_text(), "html.parser").select_one(".body")
                     paragraphs = body.find_all("p", recursive=False)
-                    self.assertEqual(len(excerpts), len(post["intro"]))
-                    for preview, number in zip(excerpts, post["intro"]):
-                        original = paragraphs[number - 1]
-                        self.assertEqual(preview.text, original.text.strip())
-                        self.assertEqual([urljoin(page.as_uri(), a["href"]) for a in preview.select("a")],
-                                         [urljoin(article.as_uri(), a["href"]) for a in original.select("a")])
+                    originals = [paragraphs[n - 1] for n in post["intro"]]
+                    if post["preview"]:
+                        self.assertEqual(len(excerpts), 1)
+                        self.assertNotRegex(excerpts[0].text, r"[\[\]]")
+                    else:
+                        self.assertEqual([p.text for p in excerpts], [p.text.strip() for p in originals])
+                    self.assertCountEqual([urljoin(page.as_uri(), a["href"]) for a in row.select(".excerpt a")],
+                                          [urljoin(article.as_uri(), a["href"]) for p in originals for a in p.select("a")])
             rohith = html.find("a", string="Rohith Kuditipudi")
             self.assertEqual(rohith["href"], "https://web.stanford.edu/~rohithk/")
             self.assertTrue(rohith.parent.text.startswith("Watermarking of language models"))
+            part_one = html.find("a", string="Part 1")
+            self.assertIn("pac-learning-part-1/index.html", part_one["href"])
 
     def test_alt_highlights_links(self):
         index = build.SITE / "blog/2021/04/20/alt-highlights-2021/index.html"

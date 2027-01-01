@@ -6,6 +6,7 @@ import re
 import subprocess
 import unicodedata
 from datetime import date, timedelta
+from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -45,6 +46,7 @@ def intro_paragraphs(post, base):
     """Reuse the original introduction and resolve its links from either archive URL."""
     article = BeautifulSoup(post["body"], "html.parser")
     paragraphs = article.find_all("p", recursive=False)
+    links = {}
     for number in post["intro"]:
         if not 1 <= number <= len(paragraphs):
             raise ValueError(f"Missing paragraph {number} in {post['path']}")
@@ -53,7 +55,20 @@ def intro_paragraphs(post, base):
             target = urljoin("/" + post["href"], link["href"])
             if target.startswith("/"):
                 link["href"] = base + target.lstrip("/")
-        yield paragraph.decode_contents().strip()
+            links[escape(link.get_text(strip=True))] = link["href"]
+        if not post["preview"]:
+            yield paragraph.decode_contents().strip()
+
+    if post["preview"]:
+        # Editorial trims can reuse [name] or relabel a link with [Part 1][here].
+        def reference(match):
+            label, source = match.groups()
+            href = links.get(source or label)
+            if not href:
+                raise ValueError(f"Missing introduction link {match[0]} in {post['path']}")
+            return f'<a href="{escape(href)}">{label}</a>'
+
+        yield re.sub(r"\[([^\[\]]+)\](?:\[([^\[\]]+)\])?", reference, escape(post["preview"]))
 
 
 env.filters["intro_paragraphs"] = intro_paragraphs
@@ -99,6 +114,7 @@ def read_posts():
         if body:
             body = body.replace("<img ", '<img loading="lazy" decoding="async" ')
         yield dict(title=title, author=author, excerpt=excerpt, intro=intro if body else [],
+                   preview=entry.get("preview"),
                    day=day, path=url, body=body, external=external,
                    series=entry.get("series"), publication=entry.get("publication"),
                    href="blog/" + url + "index.html" if body else external or BLOG + url)

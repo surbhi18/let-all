@@ -62,7 +62,7 @@ python3 tools/import_wordpress.py ../database.sql.gz --table wp_posts --uploads 
 
 Both routes filter out drafts, password-protected posts and comments. The SQL route also requires an exact date and slug match in `posts/archive.json`. The importer copies only referenced uploads and refuses to overwrite edited files. Review warnings about external images, missing files and older links. The original comment system and private data are excluded. The static contact page links directly to the Alliance email address.
 
-In `posts/archive.json`, each entry has a title and author. Imported posts can select their introduction with `intro`. Guest posts hosted elsewhere use `url` and `publication`. All entries marked `"series": "ALT Highlights"` also appear on the ALT 2021 Highlights page in publication order.
+In `posts/archive.json`, each entry has a title and author. Imported posts can select their introduction with `intro`. For an introduction written as an announcement, set `preview` to a shorter version for the archive. Use `[Author name]` to reuse the corresponding link from the selected paragraphs or `[Part 1][here]` to give an existing link a clearer label. Guest posts hosted elsewhere use `url` and `publication`. All entries marked `"series": "ALT Highlights"` also appear on the ALT 2021 Highlights page in publication order.
 
 ## Publishing
 

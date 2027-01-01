@@ -7,42 +7,50 @@
   "2025-08-11-incentivizing-desirable-effort-in-strategic-classification": {
     "title": "Incentivizing “Desirable” Effort in Strategic Classification",
     "author": "Diptangshu Sen and Juba Ziani",
-    "intro": [1]
+    "intro": [1],
+    "preview": "[Diptangshu Sen] and [Juba Ziani] tell us about strategic classification, where incentives and rational agents enter the learning process."
   },
   "2025-07-21-testing-assumptions-of-learning-algorithms": {
     "title": "Testing Assumptions of Learning Algorithms",
     "author": "Arsen Vasilyan",
-    "intro": [1]
+    "intro": [1],
+    "preview": "[Arsen Vasilyan] writes about “testable learning,” a framework he introduced with Ronitt Rubinfeld in a [2023 paper]."
   },
   "2025-03-05-the-interface-between-reinforcement-learning-theory-and-language-model-post-training": {
     "title": "The Interface Between Reinforcement Learning Theory and Language Model Post-Training",
     "author": "Akshay Krishnamurthy and Audrey Huang",
-    "intro": [1]
+    "intro": [1],
+    "preview": "[Akshay Krishnamurthy] and [Audrey Huang] show how ideas from reinforcement learning theory can inspire new algorithms for language model post-training."
   },
   "2024-12-20-structure-agnostic-causal-estimation": {
     "title": "Structure-Agnostic Causal Estimation",
     "author": "Jikai Jin and Vasilis Syrgkanis",
-    "intro": [1]
+    "intro": [1],
+    "preview": "[Jikai Jin] and [Vasilis Syrgkanis] ask when double machine learning is optimal for causal inference."
   },
   "2024-09-11-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-2": {
     "title": "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 2",
     "author": "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
-    "intro": [1]
+    "intro": [1],
+    "preview": "In this follow-up to [Part 1][here], [Ishaq Aden-Ali], [Yeshwanth Cherapanamjeri], [Abhishek Shetty], and [Nikita Zhivotovskiy] show how to modify the one-inclusion graph algorithm to achieve high-probability bounds."
   },
   "2024-06-06-one-inclusion-graphs-and-the-optimal-sample-complexity-of-pac-learning-part-1": {
     "title": "One-Inclusion Graphs and the Optimal Sample Complexity of PAC Learning: Part 1",
     "author": "Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Abhishek Shetty and Nikita Zhivotovskiy",
-    "intro": [1, 2]
+    "intro": [2],
+    "preview": "In the first of two posts on sample-efficient PAC learning, [Ishaq Aden-Ali], [Yeshwanth Cherapanamjeri], [Abhishek Shetty], and [Nikita Zhivotovskiy] revisit a [refutation] of the strong version of Warmuth’s one-inclusion graph conjecture."
   },
   "2024-04-29-the-curious-landscape-of-multiclass-learning": {
     "title": "The Curious Landscape of Multiclass Learning",
     "author": "Nataly Brukhim and Chirag Pabbaraju",
-    "intro": [1, 2]
+    "intro": [2],
+    "preview": "[Nataly Brukhim] and [Chirag Pabbaraju] tell us about breakthrough results on multiclass PAC learning."
   },
   "2024-03-13-calibration-for-decision-making-a-principled-approach-to-trustworthy-ml": {
     "title": "Calibration for Decision Making: A Principled Approach to Trustworthy ML",
     "author": "Georgy Noarov and Aaron Roth",
-    "intro": [1]
+    "intro": [1],
+    "preview": "Calibration is a popular tool for uncertainty quantification. But what exactly is it good for? [Georgy Noarov] and [Aaron Roth] kick off our technical blog series with this question."
   },
   "2021-07-19-trends-in-machine-learning-theory": {
     "title": "ALT Highlights – Trends in Machine Learning Theory",
@@ -55,13 +63,15 @@
     "title": "ALT Highlights – A Report on the First ALT Mentoring Workshop",
     "author": "Keziah Naggita and Sutanu Gayen",
     "series": "ALT Highlights",
-    "intro": [2]
+    "intro": [2],
+    "preview": "[Keziah Naggita] and [Sutanu Gayen] report on the first [ALT Mentoring Workshop], organized by the Learning Theory Alliance."
   },
   "2021-05-04-alt-highlights-an-interview-with-the-pc-chairs-of-alt-2021": {
     "title": "ALT Highlights – An Interview with the PC Chairs of ALT 2021",
     "author": "Sutanu Gayen and Michal Moshkovitz",
     "series": "ALT Highlights",
-    "intro": [2]
+    "intro": [2],
+    "preview": "[Sutanu Gayen] and [Michal Moshkovitz] interview [Vitaly Feldman] and [Katrina Ligett], the program chairs of ALT 2021."
   },
   "2021-04-30-equilibrium-computation-and-the-foundations-of-deep-learning": {
     "title": "ALT Highlights – Equilibrium Computation and the Foundations of Deep Learning",
@@ -87,6 +97,7 @@
   "2021-04-20-alt-highlights-2021": {
     "title": "Introducing ALT Highlights 2021",
     "author": "Learning Theory Alliance",
-    "intro": [2]
+    "intro": [2],
+    "preview": "The [Learning Theory Alliance] introduces ALT Highlights, a series of posts covering plenary talks, tutorials, and trends in learning theory at ALT 2021."
   }
 }
