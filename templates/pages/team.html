@@ -25,25 +25,8 @@
       {{ members([
         "Ira Globus-Harris",
         "Bingbin Liu",
-        "Jessica Sorrell",
-        "Tijana Zrnic"
+        "Jessica Sorrell"
       ]) }}
-    </div>
-    <div id="past-members">
-      <h3>Past Members</h3>
-      <div class="row">
-        {% call(name) members([
-          "Ciara Pike-Burke",
-          "Vatsal Sharan",
-          "Ramya Korlakai Vinayak",
-          "John Wright",
-          "Lydia Zakynthinou"
-        ]) %}
-          {% if name in ["Ramya Korlakai Vinayak", "John Wright"] %}
-          <a href="{{ base }}colt.html#trainers">COLT 2021 workshop organizer</a>
-          {% endif %}
-        {% endcall %}
-      </div>
     </div>
   </div>
   <div class="committee" id="trainers-4">
@@ -51,7 +34,8 @@
     <div class="row">
       {{ members([
         "Chara Podimata",
-        "Ayush Sekhari"
+        "Ayush Sekhari",
+        "Abhishek Shetty"
       ]) }}
     </div>
   </div>
@@ -75,6 +59,21 @@
         "Po-Ling Loh",
         "Jenn Wortman Vaughan"
       ]) }}
+    </div>
+  </div>
+  <div class="committee" id="past-members">
+    <h2>Past Members</h2>
+    {% set colt_organizer %}<a href="{{ base }}colt.html#trainers">COLT 2021 workshop organizer</a>{% endset %}
+    {% set past_roles = {
+      "Ciara Pike-Burke": "Workshop",
+      "Vatsal Sharan": "Workshop",
+      "Ramya Korlakai Vinayak": colt_organizer,
+      "John Wright": colt_organizer,
+      "Lydia Zakynthinou": "Workshop",
+      "Tijana Zrnic": "Workshop and Communications"
+    } %}
+    <div class="row">
+      {% call(name) members(past_roles) %}{{ past_roles[name] }}{% endcall %}
     </div>
   </div>
 </section>

@@ -154,10 +154,10 @@ class LinkTest(unittest.TestCase):
         for route in ("team.html", "officehours.html"):
             page = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
             for group in page.select(".row"):
-                names = [card.get_text(strip=True) for card in group.select(".member h4")]
+                names = [card.get_text(strip=True) for card in group.select(".member h4 > a")]
                 self.assertEqual(names, sorted(names, key=build.surname_key))
             for card in page.select(".member"):
-                name = card.h4.get_text(strip=True)
+                name = card.h4.a.get_text(strip=True)
                 seen.add(name)
                 entry = people[name]
                 self.assertEqual(card.img["src"], entry["photo"])
@@ -171,19 +171,24 @@ class LinkTest(unittest.TestCase):
 
     def test_team_membership(self):
         team = BeautifulSoup((build.SITE / "team.html").read_text(), "html.parser")
-        workshop = team.find("h2", string="Workshop Committee").parent
-        current = {a.text for a in workshop.select(":scope > .row h4 a")}
-        self.assertIn("Ira Globus-Harris", current)
-        former = workshop.select_one("#past-members")
-        self.assertEqual(former.h3.text, "Past Members")
-        past = {a.text for a in former.select("h4 a")}
-        self.assertTrue({"Ciara Pike-Burke", "Vatsal Sharan", "Lydia Zakynthinou"} <= past)
-        self.assertTrue(past.isdisjoint(current))
-        credits = former.select('.member-content > a[href="colt.html#trainers"]')
-        self.assertEqual({link.parent.h4.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
+        groups = {group.h2.text: group for group in team.select("#team > .committee")}
+        current = groups["Workshop Committee"]
+        self.assertIn("Ira Globus-Harris", [a.text for a in current.select("h4 > a")])
+        communications = groups["Communications Committee"]
+        self.assertIn("Abhishek Shetty", [a.text for a in communications.select("h4 > a")])
+        former = groups["Past Members"]
+        past = {h.a.text: h.small.get_text(strip=True) for h in former.select("h4")}
+        self.assertEqual(len(past), len(former.select("h4")))
+        for name in ("Ciara Pike-Burke", "Vatsal Sharan", "Lydia Zakynthinou"):
+            self.assertEqual(past[name], "(Workshop)")
+        self.assertEqual(past["Tijana Zrnic"], "(Workshop and Communications)")
+        self.assertTrue(set(past).isdisjoint(a.text for a in team.select(".committee:not(#past-members) h4 > a")))
+        credits = former.select('h4 small a[href="colt.html#trainers"]')
+        self.assertEqual({link.find_parent("h4").a.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
         office = BeautifulSoup((build.SITE / "officehours.html").read_text(), "html.parser")
-        self.assertIsNotNone(office.select_one('a[aria-label="Book a time with Lydia Zakynthinou"]'))
-        self.assertIsNone(office.select_one('a[href="colt.html#trainers"]'))
+        for name in ("Lydia Zakynthinou", "Tijana Zrnic"):
+            self.assertIsNotNone(office.select_one(f'a[aria-label="Book a time with {name}"]'))
+        self.assertIsNone(office.select_one('h4 small'))
 
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
