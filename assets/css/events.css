@@ -14,13 +14,13 @@
 .events-page a:hover, .event-filters button:hover { text-decoration: underline }
 .event-filters:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(15rem, 2fr) minmax(8rem, 1fr) minmax(13rem, 1.2fr) auto;
+  grid-template-columns: minmax(8rem, 12rem) minmax(13rem, 18rem) auto 1fr;
   gap: .9rem 1rem;
   align-items: end;
   margin-bottom: .85rem;
 }
 .event-filters label { font-weight: 600; font-size: .9rem }
-.event-filters :is(input, select) {
+.event-filters select {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -33,7 +33,7 @@
   margin-top: .25rem;
 }
 .event-filters button { min-height: 44px; border: 0; background: none; cursor: pointer }
-.event-filters output { grid-column: 1/-1; font-size: .94rem }
+.event-filters output { justify-self: end; line-height: 44px; font-size: .94rem }
 .event-list section:not([hidden]) {
   display: grid;
   grid-template-columns: 16% minmax(0, 1fr);
@@ -59,16 +59,16 @@
 .event-meta { color: #665a60 }
 .event-meta time { display: block; font-weight: 600; color: var(--color-primary) }
 @media (max-width: 991px) {
-  .event-filters:not([hidden]) { grid-template-columns: 1fr 1.6fr }
-  .event-filters label:first-child { grid-column: 1/-1 }
-  .event-filters button { grid-area: 3 / 2; justify-self: end; padding-inline: 0 }
-  .event-filters output { grid-area: 3 / 1; align-self: center }
   .event-list section:not([hidden]) { grid-template-columns: 1fr }
   .event-list h2 { margin-top: 1.2rem; font-size: 1.65rem }
 }
-@media (max-width: 575px) {
-  .event-filters:not([hidden]) { column-gap: .55rem }
+@media (max-width: 767px) {
+  .event-filters:not([hidden]) { grid-template-columns: 1fr 1.6fr; gap: .25rem .55rem }
   .event-filters label { min-width: 0 }
+  .event-filters button { grid-area: 2 / 2; justify-self: end; padding-inline: 0 }
+  .event-filters output { grid-area: 2 / 1; justify-self: start }
+}
+@media (max-width: 575px) {
   .event-list article:not([hidden]) { grid-template-columns: 1fr; gap: .45rem; padding: 1.2rem 0 }
   .event-list h3 { font-size: 1.13rem }
   .event-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .92rem }

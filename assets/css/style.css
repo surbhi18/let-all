@@ -150,14 +150,14 @@ html { scroll-padding-top: 92px }
   color:var(--color-primary);
   margin:0 0 1.25rem;
 }
-.ways a { display:block; padding:1.15rem 2.4rem 1.15rem 0; border-top:1px solid #e9dce1; position:relative }
-.ways a::after { content:"→"; position:absolute; right:.3rem; top:1rem; font-size:1.38rem; font-weight:500; color:var(--color-secondary) }
+.ways a { display:block; padding:.78rem 2.4rem .78rem 0; border-top:1px solid #e9dce1; position:relative }
+.ways a::after { content:"→"; position:absolute; right:.3rem; top:.65rem; font-size:1.38rem; font-weight:500; color:var(--color-secondary) }
 .ways h3, .home-event h3, .home-event time + span {
   font:650 1.18rem/1.4 var(--font-display);
   color:var(--color-heading); letter-spacing:-.016em; margin:0;
 }
 .ways p, .voices p { color:#534a51; font-size:1rem; line-height:1.55; margin:.3rem 0 0; text-wrap:pretty }
-.ways a:last-child { padding-bottom:0 }
+.ways a:last-child { border-bottom:1px solid #e9dce1 }
 :is(.ways a,.home-event):hover h3, .voices a:hover, .latest-heading a:hover, .up-next a:hover time + span {
   text-decoration:underline; text-underline-offset:.2em; color:var(--color-secondary);
 }
@@ -222,43 +222,6 @@ section {
   background-color: var(--color-surface-alt);
 }
 
-.section-title {
-  padding-bottom: 50px;
-  text-align: center;
-}
-
-.section-title h2 {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 0;
-  line-height: 1;
-  margin: 0 0 8px 0;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  font-family: var(--font-display);
-  opacity: 0.8;
-}
-
-.section-title h2::after {
-  content: "";
-  width: 60px;
-  height: 2px;
-  display: inline-block;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
-  margin: 6px 12px;
-  border-radius: 2px;
-}
-
-.section-title p {
-  margin: 0;
-  font-size: 40px;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  color: var(--color-heading);
-  letter-spacing: -1px;
-}
-
 /* Interior titles and actions share the archive's left edge and type scale. */
 .breadcrumbs {
   padding-block: clamp(2.2rem, 5vw, 4rem) clamp(1.4rem, 3vw, 2.2rem);
@@ -303,14 +266,15 @@ section {
 .event-return a { color: var(--color-secondary); font-weight: 600 }
 .breadcrumbs:has(+ .community) .container, .community.container { max-width: 1010px }
 .breadcrumbs:has(+ .conduct) .container, .conduct .container { max-width: 56rem }
-.breadcrumbs:has(+ .course-details) .container, .course-details .container, .workshop-intro .container { max-width: 60rem }
+.breadcrumbs:has(+ .office-hours) .container, .office-hours.container, .workshop-intro .container { max-width: 60rem }
 .workshop-intro { padding-block: clamp(1.5rem, 3vw, 2.3rem) 1.35rem }
 .workshop-intro .event-return { margin: 0 0 1.1rem }
 .workshop-intro p:not(.event-return) { max-width: 76ch; font-size: 1rem; line-height: 1.65 }
 .workshop-intro time, .workshop-intro p a { font-weight: 600 }
+.workshop-intro:last-child { padding-bottom: 4rem }
 .community, .events-page { padding-bottom: 4rem }
 @media (max-width: 575px) {
-  .breadcrumbs .container, .community.container, .events-page.container, .course-details .container,
+  .breadcrumbs .container, .community.container, .events-page.container, .office-hours.container,
   .team.container, .conduct .container, .contact.container, .resources .container, .about .container { padding-inline: 6vw }
   .breadcrumbs p { font-size: 1rem }
   .page-links { gap: 0 1.25rem; font-size: .94rem }
@@ -374,191 +338,14 @@ section {
   .about img { width: min(100%, 540px); margin-block: 0 2rem }
 }
 
-/* Trainers */
-.trainers .member {
-  text-align: center;
-  margin: 0 0 16px;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #fff;
-  border: 1px solid #e3e2df;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.trainers .member img {
-  display: block;
-  width: 150px;
-  height: 150px;
-  margin: 18px auto 12px auto;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 6px solid #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-}
-
-.trainers .member .member-content {
-  padding: 0 16px 20px 16px;
-  flex: 1 1 auto;
-}
-
-.trainers .member h4 {
-  font-weight: 700;
-  margin-bottom: 2px;
-  font-size: 18px;
-}
-
-.trainers .member span {
-  font-style: italic;
-  display: block;
-  font-size: 13px;
-}
-
-.trainers .member p {
-  padding-top: 10px;
-  font-size: 14px;
-  font-style: italic;
-  color: #aaaaaa;
-}
-
-.trainers .member .social {
-  margin-top: 15px;
-}
-
-.trainers .member .social a {
-  color: #9a1750;
-  transition: 0.3s;
-}
-
-.trainers .member .social a:hover {
-  color: #5d001e;
-}
-
-.trainers .member .social i {
-  font-size: 18px;
-  margin: 0 2px;
-}
-
-/* Event and office hours introductions */
-.course-details { padding: 0 0 1.5rem }
-.course-details .col-lg-10 { width: 100% }
-.course-details .col-lg-10 > :last-child { margin-bottom: 0 }
-.course-details p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--color-text);
-  margin-bottom: 20px;
-}
-
-.course-details p b {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.course-details a {
-  color: var(--color-primary);
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: var(--transition-base);
-}
-
-.course-details a:hover {
-  color: var(--color-primary-light);
-  border-bottom-color: var(--color-primary-light);
-}
-
-.course-details h3 {
-  font-size: 28px;
-  margin: 30px 0 20px 0;
-  font-weight: 700;
-  position: relative;
-  padding-bottom: 12px;
-  color: var(--color-heading);
-}
-
-.course-details h3:before {
-  content: '';
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: #e3e2df;
-  bottom: 0;
-  left: 0;
-}
-
-.course-details h3:after {
-  content: '';
-  position: absolute;
-  display: block;
-  width: 60px;
-  height: 1px;
-  background: #5d001e;
-  bottom: 0;
-  left: 0;
-}
-
-.course-details .course-info {
-  background: #e3e2df;
-  padding: 10px 15px;
-  margin-bottom: 15px;
-}
-
-.course-details .course-info h5 {
-  font-weight: 400;
-  font-size: 16px;
-  margin: 0;
-  font-family: var(--font-display);
-}
-
-.course-details .course-info p {
-  margin: 0;
-  font-weight: 600;
-}
-
-.course-details .course-info a {
-  color: #657a6d;
-}
-
-/* Speaker List Styling - Style links that appear after "Speakers:" etc */
-.course-details p {
-  line-height: 1.9;
-}
-
-.course-details p a {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: var(--transition-base);
-  font-weight: 500;
-}
-
-.course-details p a:hover {
-  color: var(--color-primary-light);
-  text-decoration-color: var(--color-primary-light);
-}
-
-/* Speaker links and special links get the pill style */
-.course-details p a[href*="//"]:not([href^="mailto:"]):not([href^="#"]),
-.course-details p b a {
-  display: inline;
-  background: none;
-  padding: 0;
-  margin: 0;
-  border-radius: 0;
-  border: none;
-  font-weight: 600;
-}
-
-.course-details p b a:hover {
-  background: none;
-  transform: none;
-  box-shadow: none;
-}
+/* Office hours use the team directory styles and keep each booking link by its host. */
+.office-hours { font-size: 1rem }
+.office-hours p a { text-decoration: underline; text-underline-offset: .2em }
+.office-hours .committee { padding: 1rem 0 4rem; overflow: visible }
+.office-hours .committee .row { row-gap: 2rem }
+.office-hours .committee .member { align-items: flex-start }
+.office-hours .booking { margin-top: .55rem }
+.booking .btn { font-size: .92rem; font-weight: 600; padding: .55rem 1rem; border-radius: .4rem }
 
 /* Team and code of conduct */
 .team.container, .conduct { padding-block: 0 4rem; overflow: visible }
@@ -570,14 +357,14 @@ section {
 .committee h2, #schedule h2 { font-size: 1.45rem; letter-spacing: -.02em; color: var(--color-primary); margin-bottom: 1.25rem; font-weight: 650 }
 .committee .row { row-gap: 1.35rem }
 #past-members .member { align-items: flex-start }
-#past-members h4 small {
+#past-members h3 small {
   display: inline-block; max-width: 100%; font-size: .9rem; font-weight: 500; color: #534a51;
 }
-#past-members h4 small a { text-decoration: underline; text-underline-offset: .2em }
+#past-members h3 small a { text-decoration: underline; text-underline-offset: .2em }
 .committee .member { display: flex; align-items: center; gap: 1rem }
 .committee img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover }
-.committee h4 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 .22rem; font-weight: 650 }
-.committee h4 a:hover { text-decoration: underline; text-underline-offset: .2em; color: var(--color-secondary) }
+.committee .member h3 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 .22rem; font-weight: 650 }
+.committee .member h3 a:hover { text-decoration: underline; text-underline-offset: .2em; color: var(--color-secondary) }
 .committee .member-content { font-size: .9rem; line-height: 1.45; color: #534a51 }
 .conduct { font-size: 1rem; overflow-wrap: anywhere }
 .conduct p a, .contact a { text-decoration: underline; text-underline-offset: .2em }
@@ -771,31 +558,6 @@ section {
   .contact.container section + section { border-top: 1px solid var(--color-border); padding-top: 2.4rem }
 }
 
-@media (min-width: 1200px) {
-  .trainers .col-lg-4 {
-    flex: 0 0 25%;
-    max-width: 25%;
-  }
-}
-
-@media (min-width: 1600px) {
-  .trainers .col-lg-4 {
-    flex: 0 0 20%;
-    max-width: 20%;
-  }
-}
-
-.trainers .row {
-  margin-left: -12px;
-  margin-right: -12px;
-}
-
-.trainers .row > [class*="col-"] {
-  padding-left: 12px;
-  padding-right: 12px;
-  margin-bottom: var(--space-6);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -823,11 +585,11 @@ section {
 /* Resources Page Styling */
 .resources { padding: 0 0 3.5rem }
 .resources + .resources { padding-top: 3.5rem }
-.resources .section-title { text-align: left; padding-bottom: 1.2rem }
-.resources .section-title p {
-  color: var(--color-primary); font-size: clamp(1.35rem, 2.3vw, 1.8rem);
-  font-weight: 650; letter-spacing: -.025em; line-height: 1.3;
+.resources .container > h2 {
+  margin: 0 0 1.2rem; color: var(--color-primary); font-size: 1.45rem;
+  font-weight: 650; letter-spacing: -.02em; line-height: 1.3;
 }
+.resources h3 a:is(:hover, :focus-visible) { color: var(--color-secondary); text-decoration: underline; text-underline-offset: .2em }
 
 .resource-group {
   background: var(--color-surface);
@@ -838,12 +600,7 @@ section {
   transition: var(--transition-base);
 }
 
-.resource-group:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
-.resource-group h3 {
+.resource-group > h3, .podcast-host-title {
   font-size: 22px;
   font-weight: 600;
   color: var(--color-heading);
@@ -852,6 +609,10 @@ section {
   border-bottom: 2px solid var(--color-border);
   font-family: var(--font-heading);
 }
+
+#resources .resource-group > p { margin: 0; font-size: 1rem }
+#resources .resource-group > p a { text-decoration: underline; text-underline-offset: .2em }
+#resources .resource-group > p + ul { margin-top: .5rem }
 
 .resource-list {
   list-style: none;
@@ -875,11 +636,6 @@ section {
   left: 0;
   color: var(--color-primary);
   font-size: 14px;
-}
-
-.resource-list li:hover {
-  color: var(--color-heading);
-  padding-left: calc(var(--space-6) + 4px);
 }
 
 .resource-list a {
@@ -909,12 +665,14 @@ section {
 .podcast-cover {
   width: 100%;
   max-width: 320px;
+  display: block;
+  margin-inline: auto;
   border-radius: 14px;
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
 }
 
-.resource-group h3.podcast-host-title {
+.resource-group .podcast-host-title {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -926,14 +684,8 @@ section {
   max-width: 100%;
 }
 
-.podcast-host-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.podcast-host-title a:hover {
-  color: var(--color-primary);
-}
+.podcast-host-title a { text-decoration: underline; text-underline-offset: .2em }
+.podcast-host-title a:hover { color: var(--color-secondary) }
 
 .podcast-host-title .speaker {
   width: 70px;
@@ -952,14 +704,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translateX(-50%);
-  margin-left: 50%;
   display: block;
-}
-
-.podcast-hostline {
-  margin-top: var(--space-4) !important;
-  font-size: 15px;
 }
 
 .podcast-links {
@@ -1023,19 +768,19 @@ section {
   border: 0;
 }
 
-.podcast-preview-card h4 {
+.podcast-preview-card h3 {
   margin: 0;
   padding: 12px 14px 2px;
   font-size: 17px;
   line-height: 1.4;
 }
 
-.podcast-preview-card h4 a {
+.podcast-preview-card h3 a {
   color: var(--color-heading);
   text-decoration: none;
 }
 
-.podcast-preview-card h4 a:hover {
+.podcast-preview-card h3 a:hover {
   color: var(--color-primary);
 }
 
@@ -1054,7 +799,7 @@ section {
 .podcast-episode-date {
   display: block;
   margin-top: 4px;
-  color: #777;
+  color: #665a60;
   font-size: 13px;
   font-weight: 600;
 }
@@ -1073,7 +818,7 @@ section#podcast .resource-group:last-child {
     padding: var(--space-4);
   }
 
-  .resource-group h3 {
+  .resource-group > h3, .podcast-host-title {
     font-size: 20px;
   }
 
@@ -1092,7 +837,7 @@ section#podcast .resource-group:last-child {
     justify-content: center;
   }
 
-  .podcast-preview-card h4 {
+  .podcast-preview-card h3 {
     font-size: 16px;
   }
 

@@ -9,7 +9,6 @@
 
   function filter() {
     const query = new URLSearchParams(new FormData(form));
-    const terms = (query.get('q') || '').trim().toLowerCase().split(/\s+/);
     const year = query.get('year');
     const type = query.get('type');
     let count = 0;
@@ -17,9 +16,7 @@
       const y = group.dataset.year;
       const before = count;
       for (const row of group.querySelectorAll('article')) {
-        const text = [y, row.dataset.type, row.dataset.people, row.textContent].join(' ').toLowerCase();
-        row.hidden = Boolean((year && year !== y) || (type && type !== row.dataset.type) ||
-                             !terms.every(term => text.includes(term)));
+        row.hidden = Boolean((year && year !== y) || (type && type !== row.dataset.type));
         if (!row.hidden) count++;
       }
       group.hidden = count === before;

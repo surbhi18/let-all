@@ -42,4 +42,5 @@
 .body .blocks-gallery-grid { display: flex; flex-wrap: wrap; gap: 1.2rem; padding: 0; list-style: none }
 .body .blocks-gallery-item { flex: 1 1 240px }
 .body .has-luminous-vivid-orange-color { color: #a24512 }
-.body li mjx-container { max-width: 100%; overflow-x: auto; padding-block: .25em; vertical-align: middle }
+/* Long formulas must scroll within a list item, not widen the entire page. */
+.body li mjx-container:not([display=true]) { display: inline-block; max-width: 100%; overflow-x: auto; padding-block: .25em; vertical-align: middle }
