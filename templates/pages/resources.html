@@ -1,80 +1,47 @@
 {% extends "base.html" %}
 {% set title = "Resources" %}
 {% set description = "Resources for the learning theory community including mentorship guides, research opportunities, and academic support materials." %}
-{% macro workshop_resources(route, talks, anchor=none) %}
+{% from "page-heading.html" import heading %}
+{% from "workshop-materials.html" import materials, material_links with context %}
+{% block main %}
+{{ heading(title, [
+  ('Workshop resources', '#resources'),
+  ('Community resources', '#community-resources')
+]) }}
+<section class="resources" id="resources">
+  <div class="container">
+    <h2>Workshop resources</h2>
+    {% for workshop in events if workshop.category == "Workshops" %}
+    {% set route = workshop.url %}
+    {% set talks = materials.get(route, {}) %}
     <div class="resource-group">
-      <h3{% if anchor %} id="{{ anchor }}"{% endif %}>{{ events_by_url[route].title }}</h3>
+      <h3{% if route == "colt.html" %} id="graduate-applications"{% endif %}><a href="{{ base }}{{ route }}">{{ workshop.title }}</a></h3>
+      {% if not talks or not (talks.values()|first)[0] %}
+      <p>{{ workshop.description }} · <a href="{{ base }}{{ route }}#schedule">View program</a></p>
+      {% endif %}
+      {% if talks %}
       <ul class="resource-list">
         {% for name in talks|by_surname %}
-        {% set title, links = talks[name] %}
-        <li>{{ title }} by <span class="person-name">{{ name }}</span> <small class="affiliation">({{ event_affiliations[route][name] }})</small>
-          {% for label, url in links.items() %}
-          [<a href="{{ url }}" rel="noopener" target="_blank">{{ label }}</a>]
-          {% endfor %}
+        {% set talk_title = talks[name][0] %}
+        <li>{% if talk_title %}{{ talk_title }} by {% endif %}<span class="person-name">{{ name }}</span> <small class="affiliation">({{ event_affiliations[route][name] }})</small>
+          {{ material_links(route, name) }}
         </li>
         {% endfor %}
       </ul>
+      {% endif %}
     </div>
-{% endmacro %}
-{% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>Resources</h1>
-    <p>Useful resources for the community.</p>
-  </div>
-</div>
-<section class="resources" id="resources">
-  <div class="container">
-    <div class="section-title">
-      <p>Resources from our Workshops</p>
-    </div>
-    {{ workshop_resources("alt.html", {
-      "Pravesh Kothari": ("Interacting with your research community", {"slides": base ~ "assets/slides/How-to-ALT-Pravesh.pdf"}),
-      "Rafael Frongillo": ("Guiding principles for communicating/participating in science", {"slides": base ~ "assets/slides/How-to-ALT-Raf.pdf"}),
-      "Jacob Abernethy": ("Networking in academia", {"slides": base ~ "assets/slides/How-to-ALT-Jake.pdf"}),
-      "Jamie Morgenstern": ("Networking in academia", {"slides": base ~ "assets/slides/How-to-ALT-Jamie.pdf"})
-    }) }}
-    {{ workshop_resources("colt.html", {
-      "Pravesh Kothari": ("Thoughts on PhD applications", {"slides": base ~ "assets/slides/How-to-COLT-Pravesh.pdf"}),
-      "Kevin Jamieson": ("Applying for grad schools and fellowships", {"slides": base ~ "assets/slides/How-to-COLT-Kevin.pdf"}),
-      "Cynthia Rush": ("How to apply for academic jobs", {"slides": base ~ "assets/slides/How-to-COLT-Cynthia.pdf"}),
-      "Boaz Barak": ("How to write statements of purpose", {"slides": base ~ "assets/slides/How-to-COLT-Boaz.pdf"}),
-      "Yisong Yue": ("How to write statements of purpose for PhD & Fellowship Applications", {"slides": base ~ "assets/slides/How-to-COLT-Yisong.pdf"}),
-      "Rocco Servedio": ("Writing a research statement for the academic job market", {"slides": base ~ "assets/slides/How-to-COLT-Rocco.pdf"})
-    }, anchor="graduate-applications") }}
-    {{ workshop_resources("alt22.html", {
-      "Nicole Immorlica": ("Reviewing principles", {"slides": base ~ "assets/slides/How-to-ALT22-Nicole.pdf", "notes": base ~ "assets/slides/How-to-ALT22-Nicole-Notes.pdf"}),
-      "Aaditya Ramdas": ("How I read research papers", {"slides": base ~ "assets/slides/How-to-ALT22-Aaditya.pdf"}),
-      "Sam Hopkins": ("How to read a paper", {"slides": base ~ "assets/slides/How-to-ALT22-Sam.pdf"}),
-      "Csaba Szepesvári": ("How to review", {"slides": base ~ "assets/slides/How-to-ALT22-Csaba.pdf"}),
-      "Rachel Cummings": ("Foundations and applications of differential privacy", {"video": "https://youtu.be/ZYtxjRdOI5Y"}),
-      "Akshay Krishnamurthy": ("Exploration in Markov decision processes", {"video": "https://youtu.be/J4rM88yhPr0"}),
-      "Jamie Morgenstern": ("How to deal with changing data distributions", {"video": "https://youtu.be/5HgEYyvv_tU"}),
-      "Clément Canonne": ("Concentration inequalities", {"video": "https://youtu.be/RVcREuK-6lg", "slides": base ~ "assets/slides/Favorite-concept-ALT22-Clement.pdf"})
-    }) }}
-    {{ workshop_resources("fall22.html", {
-      "Stefanie Jegelka": ("How to start your research journey", {"slides": base ~ "assets/slides/How-to-FALL-Stefanie.pdf"}),
-      "Behnam Neyshabur": ("Starting your research journey", {"slides": base ~ "assets/slides/How-to-FALL-Behnam.pdf"}),
-      "Emma Pierson": ("How to expand your research profile", {"slides": base ~ "assets/slides/How-to-FALL-Emma.pdf", "video": "https://youtu.be/ytDa6-nVGs0"}),
-      "Jacob Steinhardt": ("How to expand your research profile", {"slides": base ~ "assets/slides/How-to-FALL-Jacob.pdf", "video": "https://youtu.be/gSTMIOKgq8A"})
-    }) }}
-    {{ workshop_resources("fall23.html", {
-      "Sanjoy Dasgupta": ("How to give a research talk", {"slides": base ~ "assets/slides/How-to-FALL23-Sanjoy.pdf"})
-    }) }}
+    {% endfor %}
   </div>
 </section>
 <section class="resources section-bg" id="community-resources">
   <div class="container">
-    <div class="section-title">
-      <p>Resources from the Community</p>
-    </div>
+    <h2>Community resources</h2>
     <div class="resource-group podcast-resource">
       <h3><a href="{{ base }}podcast.html">Probably Approximately Correct Learners</a></h3>
       <ul class="resource-list">
         <li>
-          Hosted by Chara Podimata as part of LeT-All, with interviews
+          Hosted by <a href="{{ people['Chara Podimata'].profile }}">Chara Podimata</a> as part of LeT-All, with interviews
           featuring members of the learning theory and AI community.
-          [<a href="https://www.charapodimata.com/index.html" rel="noopener" target="_blank">host page</a>]
         </li>
         <li>
           Listen on

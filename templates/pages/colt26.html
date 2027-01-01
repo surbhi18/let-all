@@ -6,26 +6,21 @@
   "Barna Saha", "Christophe Giraud", "Maryam Aliakbarpour", "Nikita Zhivotovskiy",
   "Vidya Muthukumar", "Emmanuel Esposito", "Jason Lee", "Jessica Sorrell"
 ] %}
+{% set organizers = {
+  "Ira Globus-Harris": (mentor_links["Ira Globus-Harris"], "assets/img/speakers/ira.webp"),
+  "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/speakers/gautam.webp"),
+  "Bingbin Liu": (mentor_links["Bingbin Liu"], "assets/img/speakers/bingbin.webp"),
+  "Jessica Sorrell": (mentor_links["Jessica Sorrell"], "assets/img/speakers/jess.webp")
+} %}
 {% from "event-people.html" import event_people, event_link, mentor_section with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>We organized an in-person mentoring event at COLT 2026 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>We met in person from 14:30 to 17:00 PDT on Monday, June 29, 2026, the first day of <a href="https://learningtheory.org/colt2026/">COLT 2026</a>.</p>
-        <p>The event began with a fireside chat with Sanjoy Dasgupta and Nika Haghtalab about research, mentorship, and how machine learning theory had evolved over their careers. Mentors then shared advice with attendees in small discussion groups.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We organized an in-person mentoring event at COLT 2026 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
+  <p>We met in person from 14:30 to 17:00 PDT on Monday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, the first day of <a href="https://learningtheory.org/colt2026/">COLT 2026</a>.</p>
+  <p>The event began with a fireside chat with Sanjoy Dasgupta and Nika Haghtalab about research, mentorship, and how machine learning theory had evolved over their careers. Mentors then shared advice with attendees in small discussion groups.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -41,9 +36,8 @@
             <div class="speaker">
               <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/nika.jpg"/>
             </div>
-            <br/>
-            <h4>Fireside Chat <span>{{ event_link("Sanjoy Dasgupta", "https://cseweb.ucsd.edu/~dasgupta/") }}, {{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span></h4>
-            <p> Moderator: {{ event_link("Jessica Sorrell", "https://jlsorrell.github.io/") }}</p>
+            <h4>Fireside Chat <span>{{ event_link("Sanjoy Dasgupta", "https://cseweb.ucsd.edu/~dasgupta/") }}, {{ event_link("Nika Haghtalab", mentor_links["Nika Haghtalab"]) }}</span></h4>
+            <p> Moderator: {{ event_link("Jessica Sorrell", mentor_links["Jessica Sorrell"]) }}</p>
             <p> Venue: Mission Bay ABC, Bahia Resort Hotel </p>
           </div>
         </div>
@@ -60,10 +54,5 @@
   </div>
 </section>
 {{ mentor_section(workshop_mentors) }}
-{{ event_people("Organizers", "trainers", {
-  "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
-  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),
-  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

@@ -5,26 +5,22 @@
   "Nicolò Cesa-Bianchi", "Satyen Kale", "Haipeng Luo", "Mehryar Mohri",
   "Ankur Moitra", "Gergely Neu", "Claire Vernade"
 ] %}
+{% set organizers = {
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Jessica Sorrell": (mentor_links["Jessica Sorrell"], "assets/img/speakers/jess.webp"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg"),
+  "Tijana Zrnic": (mentor_links["Tijana Zrnic"], "assets/img/speakers/tijana.jpg")
+} %}
 {% from "event-people.html" import event_people, event_link, mentor_section with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>We organized an in-person mentoring event at COLT 2025 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>We met from 16:00 to 18:30 local time in Lyon on Monday, June 30, 2025, the first day of <a href="http://learningtheory.org/colt2025/">COLT 2025</a>, dedicated to workshops, tutorials, and community events. The event focused on building research agendas in learning theory and communicating theoretical insights within the COLT community and to a broader machine learning audience.</p>
-        <p>Peter Bartlett and Vitaly Feldman opened the event with a fireside chat about communicating research to a broad audience. After a refreshment break, participants were randomly assigned to tables for small-group discussions. A short introduction to elevator pitches was followed by a chance to practice pitching a research project or area of interest and get feedback from mentors. Mentors then led a discussion and answered questions.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We organized an in-person mentoring event at COLT 2025 for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
+  <p>We met from 16:00 to 18:30 local time in Lyon on Monday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, the first day of <a href="http://learningtheory.org/colt2025/">COLT 2025</a>, dedicated to workshops, tutorials, and community events. The event focused on building research agendas in learning theory and communicating theoretical insights within the COLT community and to a broader machine learning audience.</p>
+  <p>Peter Bartlett and Vitaly Feldman opened the event with a fireside chat about communicating research to a broad audience. After a refreshment break, participants were randomly assigned to tables for small-group discussions. A short introduction to elevator pitches was followed by a chance to practice pitching a research project or area of interest and get feedback from mentors. Mentors then led a discussion and answered questions.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -40,9 +36,8 @@
             <div class="speaker">
               <img alt="Vitaly Feldman" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vitaly.webp"/>
             </div>
-            <br/>
-            <h4>Fireside Chat: Crafting and Communicating a Research Agenda <span>{{ event_link("Peter Bartlett", "https://people.eecs.berkeley.edu/~bartlett/") }}, {{ event_link("Vitaly Feldman", "https://vtaly.net/") }}</span></h4>
-            <p> Moderator: {{ event_link("Jessica Sorrell", "https://jlsorrell.github.io/") }}</p>
+            <h4>Fireside Chat: Crafting and Communicating a Research Agenda <span>{{ event_link("Peter Bartlett", mentor_links["Peter Bartlett"]) }}, {{ event_link("Vitaly Feldman", "https://vtaly.net/") }}</span></h4>
+            <p> Moderator: {{ event_link("Jessica Sorrell", mentor_links["Jessica Sorrell"]) }}</p>
             <p> Venue: Amphitheater [T], École Normale Supérieure de Lyon </p>
           </div>
         </div>
@@ -59,11 +54,5 @@
   </div>
 </section>
 {{ mentor_section(workshop_mentors) }}
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg"),
-  "Tijana Zrnic": ("https://tijana-zrnic.github.io/", "assets/img/speakers/tijana.jpg")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

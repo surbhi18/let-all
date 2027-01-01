@@ -6,7 +6,7 @@
   "Kamalika Chaudhuri": ("https://cseweb.ucsd.edu/~kamalika/", "assets/img/speakers/kamalika.jpg"),
   "Nicolas Flammarion": ("https://people.epfl.ch/nicolas.flammarion?lang=en", "assets/img/speakers/nicolas.jpg"),
   "Tor Lattimore": ("https://tor-lattimore.com/", "assets/img/speakers/tor.jpg"),
-  "Gergely Neu": ("https://www.icrea.cat/community/icreas/30132/gergely-neu/", "assets/img/speakers/gergely.webp"),
+  "Gergely Neu": (mentor_links["Gergely Neu"], "assets/img/speakers/gergely.webp"),
   "Ariel Procaccia": ("https://procaccia.info/", "assets/img/speakers/ariel.jpg"),
   "Aaron Roth": ("https://www.cis.upenn.edu/~aaroth/", "assets/img/speakers/aaron_r.webp"),
   "Jonathan Scarlett": ("https://www.comp.nus.edu.sg/~scarlett/", "assets/img/speakers/jonathan.jpg"),
@@ -16,10 +16,10 @@
   "Angela Zhou": ("https://angelamzhou.github.io/", "assets/img/speakers/angela.webp")
 } %}
 {% set organizers = {
-  "Ciara Pike-Burke": ("https://www.ma.imperial.ac.uk/~cpikebur/", "assets/img/trainers/ciara.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Tijana Zrnic": ("https://tijana-zrnic.github.io/", "assets/img/speakers/tijana.jpg"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg")
+  "Ciara Pike-Burke": (mentor_links["Ciara Pike-Burke"], "assets/img/trainers/ciara.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Tijana Zrnic": (mentor_links["Tijana Zrnic"], "assets/img/speakers/tijana.jpg"),
+  "Vidya Muthukumar": (mentor_links["Vidya Muthukumar"], "assets/img/alt22/vidya.jpeg")
 } %}
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
@@ -98,7 +98,7 @@
             <h4>Discussion 3: Individual and collaborative approaches to research.
               <span>{{ speaker_link("Tor Lattimore") }},
               {{ speaker_link("Aaron Roth") }}</span></h4>
-            <p> Venue: Seminar room (gather.town) </p>
+            <p> Venue: Seminar Room (gather.town) </p>
             <p> Example topics: deciding when to collaborate, working individually.</p>
           </div>
         </div>
@@ -154,8 +154,8 @@
             <h4>Discussion 2: "Fast" and "slow" approaches to research.
               <span>{{ speaker_link("Kamalika Chaudhuri") }},
               {{ speaker_link("Angela Zhou") }}</span></h4>
-            <p> Venue: Seminar room (gather.town) </p>
-            <p> Example topics: impact from single vs. multiple papers, differences between conference and journal submission..</p>
+            <p> Venue: Seminar Room (gather.town) </p>
+            <p> Example topics: impact from single vs. multiple papers, differences between conference and journal submission.</p>
           </div>
         </div>
         <div class="row schedule-item">

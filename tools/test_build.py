@@ -74,6 +74,8 @@ class LinkTest(unittest.TestCase):
             route = path.relative_to(build.SITE).as_posix()
             with self.subTest(page=route):
                 html = BeautifulSoup(path.read_text(), "html.parser")
+                self.assertEqual(len(html.select("main h1")), 1)
+                self.assertTrue(html.select_one('meta[name="description"]')["content"].strip())
                 brand = html.header.select_one(".logo a")
                 self.assertEqual(brand.get_text(strip=True), "Learning Theory Alliance")
                 self.assertEqual((path.parent / brand["href"]).resolve(), build.SITE / "index.html")
@@ -107,6 +109,15 @@ class LinkTest(unittest.TestCase):
                               for a in page.select(".community-links a")],
                              [(name, urljoin(build.SITE.as_uri() + "/", url))
                               for name, url in destinations])
+
+    def test_homepage_links(self):
+        home = BeautifulSoup((build.SITE / "index.html").read_text(), "html.parser")
+        self.assertEqual(home.select_one("#ways-heading").text, "Explore LeT-All")
+        self.assertEqual([(link.h3.text, link["href"]) for link in home.select(".ways a")],
+                         [("Events", "events.html"), ("Podcast", "podcast.html"),
+                          ("Office Hours", "officehours.html"), ("Blog", "blog/index.html"),
+                          ("Resources", "resources.html")])
+        self.assertNotIn("volunteer", home.get_text().lower())
 
     def test_section_headings(self):
         for route in ("events.html", "community.html", "about.html",
@@ -154,14 +165,14 @@ class LinkTest(unittest.TestCase):
         for route in ("team.html", "officehours.html"):
             page = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
             for group in page.select(".row"):
-                names = [card.get_text(strip=True) for card in group.select(".member h4 > a")]
+                names = [card.get_text(strip=True) for card in group.select(".member h3 > a")]
                 self.assertEqual(names, sorted(names, key=build.surname_key))
             for card in page.select(".member"):
-                name = card.h4.a.get_text(strip=True)
+                name = card.h3.a.get_text(strip=True)
                 seen.add(name)
                 entry = people[name]
                 self.assertEqual(card.img["src"], entry["photo"])
-                self.assertEqual(card.h4.a["href"], entry["profile"])
+                self.assertEqual(card.h3.a["href"], entry["profile"])
                 self.assertEqual(card.span.get_text(strip=True), entry["role"])
                 if route == "officehours.html":
                     self.assertEqual(card.select_one("a.btn")["href"], entry["booking"])
@@ -174,22 +185,22 @@ class LinkTest(unittest.TestCase):
         groups = {group.h2.text: group for group in team.select("#team > .committee")}
         self.assertEqual(list(groups)[-3:], ["Advisory Committee", "Founding Team", "Past Members"])
         current = groups["Mentoring Committee"]
-        self.assertIn("Ira Globus-Harris", [a.text for a in current.select("h4 > a")])
+        self.assertIn("Ira Globus-Harris", [a.text for a in current.select("h3 > a")])
         communications = groups["Communications Committee"]
-        self.assertIn("Abhishek Shetty", [a.text for a in communications.select("h4 > a")])
+        self.assertIn("Abhishek Shetty", [a.text for a in communications.select("h3 > a")])
         former = groups["Past Members"]
-        past = {h.a.text: h.small.get_text(strip=True) for h in former.select("h4")}
-        self.assertEqual(len(past), len(former.select("h4")))
+        past = {h.a.text: h.small.get_text(strip=True) for h in former.select("h3")}
+        self.assertEqual(len(past), len(former.select("h3")))
         for name in ("Ciara Pike-Burke", "Vatsal Sharan", "Lydia Zakynthinou"):
             self.assertEqual(past[name], "(Mentoring)")
         self.assertEqual(past["Tijana Zrnic"], "(Mentoring and Communications)")
-        self.assertTrue(set(past).isdisjoint(a.text for a in team.select(".committee:not(#past-members) h4 > a")))
-        credits = former.select('h4 small a[href="colt.html#trainers"]')
-        self.assertEqual({link.find_parent("h4").a.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
+        self.assertTrue(set(past).isdisjoint(a.text for a in team.select(".committee:not(#past-members) h3 > a")))
+        credits = former.select('h3 small a[href="colt.html#trainers"]')
+        self.assertEqual({link.find_parent("h3").a.text for link in credits}, {"Ramya Korlakai Vinayak", "John Wright"})
         office = BeautifulSoup((build.SITE / "officehours.html").read_text(), "html.parser")
         for name in ("Lydia Zakynthinou", "Tijana Zrnic"):
             self.assertIsNotNone(office.select_one(f'a[aria-label="Book a time with {name}"]'))
-        self.assertIsNone(office.select_one('h4 small'))
+        self.assertIsNone(office.select_one('h3 small'))
 
     def test_public_signup(self):
         home = BeautifulSoup((build.SITE / 'index.html').read_text(), "html.parser")
@@ -235,14 +246,13 @@ class EventTest(unittest.TestCase):
                 path = "events/index.html" if directory else "events.html"
                 html = BeautifulSoup((build.SITE / path).read_text(), "html.parser")
                 rows = html.select(".event-list article")
+                self.assertIsNone(html.select_one('.event-filters input, article[data-people]'))
                 self.assertEqual([a['href'] for a in html.select("article h3 a")],
                                  [base + url for url in urls])
                 for row, item in zip(rows, events):
                     self.assertEqual(row.time["datetime"], item["start"])
                     self.assertEqual(row["data-type"], item["category"])
                     self.assertEqual(row.p.text, item["description"])
-                    if item["url"] == "alt22.html":
-                        self.assertIn("Nicole Immorlica", row["data-people"])
                     self.assertEqual(row.find_parent("section")["data-year"], str(item["year"]))
                     if item.get("report"):
                         self.assertIsNotNone(row.find("a", href=base + item["report"]))
@@ -291,34 +301,51 @@ class EventTest(unittest.TestCase):
                         names = [link.get_text(strip=True) for link in links]
                         self.assertEqual(names, sorted(names, key=build.surname_key))
 
-    def test_workshop_introductions(self):
+    def test_event_introductions(self):
         for event in build.read_events():
-            if event["category"] != "Workshops":
-                continue
             with self.subTest(event=event["url"]):
                 page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
                 intro = page.select_one("main > .workshop-intro")
                 self.assertEqual(intro.h1.text, event["title"])
+                self.assertIsNotNone(intro.select_one(".event-return + h1"))
                 self.assertIsNone(intro.find("details"))
                 self.assertTrue(intro.select_one("h1 + p").get_text(strip=True))
+                if not event.get("schedule"):
+                    continue
+                for anchor in ("schedule", "mentors", "trainers"):
+                    self.assertEqual(bool(intro.find("a", href="#" + anchor)), bool(page.find(id=anchor)))
                 paragraphs = intro.select("p:not(.event-return)")
                 self.assertNotIn(event["description"], [p.get_text(strip=True) for p in paragraphs])
                 dates = intro.select("time")
                 self.assertEqual(len(dates), 1)
                 self.assertEqual(dates[0]["datetime"], event["start"])
                 self.assertIn(event["date"], dates[0].text)
+                self.assertIn(str(event["year"]), dates[0].text)
 
     def test_workshop_resources(self):
         records = json.loads((build.TEMPLATES / "event-affiliations.json").read_text())
         routes = {e["title"]: e["url"] for e in build.read_events()}
         page = BeautifulSoup((build.SITE / "resources.html").read_text(), "html.parser")
+        workshop_links = [a["href"] for a in page.select("#resources .resource-group h3 a")]
+        self.assertEqual(workshop_links, [event["url"] for event in build.read_events()
+                                          if event["category"] == "Workshops"])
         for group in page.select("#resources .resource-group"):
             route = routes[group.h3.get_text(strip=True)]
+            self.assertEqual(group.h3.a["href"], route)
+            program = BeautifulSoup((build.SITE / route).read_text(), "html.parser")
             names = []
             for item in group.select("li"):
                 name = item.select_one(".person-name").get_text(strip=True)
                 names.append(name)
                 self.assertEqual(item.small.get_text(strip=True), f"({records[route][name]})")
+                for link in item.select("a"):
+                    slot_link = program.select_one('#schedule a[href="' + link["href"] + '"]')
+                    self.assertIsNotNone(slot_link, (route, name, link["href"]))
+                    self.assertIn(name, slot_link.find_parent(class_="schedule-item").get_text())
+            if not names:
+                self.assertIsNotNone(group.find("a", href=route + "#schedule"))
+            if route == "fall26.html":
+                self.assertEqual(len(group.select('li a[href*="youtube.com/watch"]')), 5)
             self.assertEqual(names, sorted(names, key=build.surname_key))
 
     def test_event_rosters(self):
@@ -499,6 +526,10 @@ class EventTest(unittest.TestCase):
         for event in build.read_events():
             with self.subTest(event=event["url"]):
                 page = BeautifulSoup((build.SITE / event["url"]).read_text(), "html.parser")
+                for link in page.select('main a[href^="http"]'):
+                    name = (link.select_one(".person-name") or link).get_text(strip=True)
+                    if name in profiles:
+                        self.assertEqual(link["href"], profiles[name], name)
                 for roster in page.select(".mentor-list"):
                     self.assertEqual(page.select_one("#mentors > h2").text, "Mentors")
                     if event["category"] != "Workshops":

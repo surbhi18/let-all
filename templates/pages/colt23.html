@@ -1,26 +1,24 @@
 {% extends "base.html" %}
 {% set title = event.title %}
 {% set description = "COLT 2023 Mentorship Panel organized by Learning Theory Alliance providing mentorship opportunities for the computational learning theory community." %}
+{% set organizers = {
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/trainers/nika.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": (mentor_links["Vidya Muthukumar"], "assets/img/alt22/vidya.jpeg"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg")
+} %}
 {% from "event-people.html" import event_people, event_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>In partnership with COLT 2023, we organized an in-person panel for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The panel ran from 12:45 to 2 pm IST (India Standard Time) on Wednesday, July 12, 2023, the first day of <a href="http://learningtheory.org/colt2023/">COLT 2023</a>.</p>
-        <p>The panel, “Growing your Research Sphere,” focused on building research connections across disciplines and borders.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>In partnership with COLT 2023, we organized an in-person panel for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
+  <p>The panel ran from 12:45 to 2 pm IST (India Standard Time) on Wednesday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, the first day of <a href="http://learningtheory.org/colt2023/">COLT 2023</a>.</p>
+  <p>The panel, “Growing your Research Sphere,” focused on building research connections across disciplines and borders.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -42,9 +40,8 @@
             <div class="speaker">
               <img alt="Kunal Talwar" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/kunal.webp"/>
             </div>
-            <br/>
-            <h4>Panel: Growing your Research Sphere. <span> {{ event_link("Nicolò Cesa-Bianchi", "https://cesa-bianchi.di.unimi.it/") }}, {{ event_link("Vidya Muthukumar", "https://ece.gatech.edu/directory/vidya-k-muthukumar") }}, {{ event_link("Asu Ozdaglar", "https://www.eecs.mit.edu/people/asu-ozdaglar/") }}, {{ event_link("Kunal Talwar", "https://simons.berkeley.edu/people/kunal-talwar") }}</span></h4>
-            <p> Moderator: {{ event_link("Lydia Zakynthinou", "https://lydiazakynthinou.com/") }}</p>
+            <h4>Panel: Growing your Research Sphere. <span> {{ event_link("Nicolò Cesa-Bianchi", mentor_links["Nicolò Cesa-Bianchi"]) }}, {{ event_link("Vidya Muthukumar", mentor_links["Vidya Muthukumar"]) }}, {{ event_link("Asu Ozdaglar", "https://www.eecs.mit.edu/people/asu-ozdaglar/") }}, {{ event_link("Kunal Talwar", "https://simons.berkeley.edu/people/kunal-talwar") }}</span></h4>
+            <p> Moderator: {{ event_link("Lydia Zakynthinou", mentor_links["Lydia Zakynthinou"]) }}</p>
             <p> Venue: Lalit Bangalore, India </p>
           </div>
         </div>
@@ -52,13 +49,5 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

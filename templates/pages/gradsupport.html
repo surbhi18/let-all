@@ -1,23 +1,12 @@
 {% extends "base.html" %}
-{% set title = "Graduate Applications Support Program 2021" %}
+{% set title = event.title %}
 {% set description = "Graduate Applications Support Program 2021 by Learning Theory Alliance helping students navigate the graduate school application process in learning theory and related fields." %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>Graduate Applications Support Program 2021</h1>
-    {% include "event-link.html" %}
-    <p>We ran this pilot program with Women in Machine Learning Theory (WiML-T).</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The pilot paired students applying to PhD programs in machine learning theory in the US and Canada with senior mentors. We especially encouraged applications from students from marginalized communities.</p>
-        <p>Applications closed on October 18, 2021. Mentors and students met for two 45-minute sessions. During November 8–12, they discussed the application process and reviewed a first draft. During November 22–24, they worked through revisions.</p>
-        <p>Applying to graduate school? See our <a href="{{ base }}resources.html#graduate-applications">workshop slides on applications and statements of purpose</a> or <a href="{{ base }}officehours.html">talk with a mentor</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We ran this pilot program with Women in Machine Learning Theory (WiML-T).</p>
+  <p>The pilot paired students applying to PhD programs in machine learning theory in the US and Canada with senior mentors. We especially encouraged applications from students from marginalized communities.</p>
+  <p>Applications closed on October 18, 2021. Mentors and students met for two 45-minute sessions. During November 8–12, they discussed the application process and reviewed a first draft. During November 22–24, they worked through revisions.</p>
+  <p>Applying to graduate school? See our <a href="{{ base }}resources.html#graduate-applications">workshop slides on applications and statements of purpose</a> or <a href="{{ base }}officehours.html">talk with a mentor</a>.</p>
+{% endcall %}
 {% endblock %}

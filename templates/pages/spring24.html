@@ -6,18 +6,18 @@
   "Adam Groce": ("https://people.reed.edu/~agroce/", "assets/img/speakers/adam.webp"),
   "Zhiyi Huang": ("https://i.cs.hku.hk/~zhiyi/", "assets/img/speakers/zhiyi.jpg"),
   "Varun Kanade": ("https://www.cs.ox.ac.uk/people/varun.kanade/website/", "assets/img/speakers/varun.jpg"),
-  "Po-Ling Loh": ("https://www.dpmms.cam.ac.uk/~pll28/", "assets/img/speakers/po.jpg"),
-  "Audra McMillan": ("https://audramarymcmillan.wixsite.com/mysite", "assets/img/speakers/audra.webp"),
-  "Ankur Moitra": ("https://people.csail.mit.edu/moitra/", "assets/img/speakers/ankur2.jpeg"),
+  "Po-Ling Loh": (mentor_links["Po-Ling Loh"], "assets/img/speakers/po.jpg"),
+  "Audra McMillan": (mentor_links["Audra McMillan"], "assets/img/speakers/audra.webp"),
+  "Ankur Moitra": (mentor_links["Ankur Moitra"], "assets/img/speakers/ankur2.jpeg"),
   "Devi Parikh": ("https://deviparikh.com/", "assets/img/speakers/devi.webp"),
   "Aaditya Ramdas": ("https://web.stanford.edu/~aramdas/", "assets/img/speakers/aaditya2.webp"),
   "Steven Wu": ("https://zstevenwu.com/", "assets/img/speakers/steven.webp")
 } %}
 {% set organizers = {
-  "Ciara Pike-Burke": ("https://www.ma.imperial.ac.uk/~cpikebur/", "assets/img/trainers/ciara.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+  "Ciara Pike-Burke": (mentor_links["Ciara Pike-Burke"], "assets/img/trainers/ciara.webp"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg")
 } %}
 {% set workshop_mentors = [
   "Avrim Blum", "Sitan Chen", "Karolina Dziugaite", "Simon Du",
@@ -27,6 +27,7 @@
 {% from "event-people.html" import event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>Our spring 2024 mentorship workshop focused on the day-to-day life of a machine learning theory researcher. The workshop was open to undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
@@ -76,6 +77,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Ankur Moitra") }}
             <h4>How-to Talk 2: Solving Theoretical Research Problems. <span>{{ speaker_link("Ankur Moitra") }}</span></h4>
+            <p>{{ material_links(event.url, "Ankur Moitra") }}</p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>Topics included formulating research questions and theory problems,
               breaking a larger problem into smaller toy problems, and day-to-day best practices (e.g., documenting progress).</p>
@@ -97,7 +99,7 @@
             <h4> Panel: Time Management. <span>{{ speaker_link("Shuchi Chawla") }},
               {{ speaker_link("Varun Kanade") }},
               {{ speaker_link("Devi Parikh") }}</span></h4>
-            <p> Venue: Seminar room (gather.town) </p>
+            <p> Venue: Seminar Room (gather.town) </p>
             <p>Topics included time management as a PhD student
               and time management when transitioning out of the PhD.</p>
           </div>
@@ -106,6 +108,7 @@
           {{ slot("13:00") }}
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↑</span></a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
@@ -154,7 +157,7 @@
               <span>{{ speaker_link("Zhiyi Huang") }},
               {{ speaker_link("Audra McMillan") }},
               {{ speaker_link("Aaditya Ramdas") }}</span></h4>
-            <p> Venue: Seminar room (gather.town) </p>
+            <p> Venue: Seminar Room (gather.town) </p>
             <p>Topics included time management as a PhD student
               and time management when transitioning out of the PhD.</p>
           </div>
@@ -181,6 +184,7 @@
           {{ slot("23:00") }}
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↑</span></a></p>
             <p> Venue: Lounge (gather.town) </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>

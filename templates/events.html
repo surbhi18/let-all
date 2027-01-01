@@ -7,10 +7,7 @@
     ('Slides and recordings', base ~ 'resources.html#resources')
 ], "Meet other learning theorists at mentorship workshops, conference panels and socials.") }}
 <div class="container events-page">
-  <form class="event-filters" role="search" aria-label="Filter events" hidden>
-    <label>Search events
-      <input type="search" name="q" placeholder="Topic, conference or city">
-    </label>
+  <form class="event-filters" aria-label="Filter events" hidden>
     <label>Year
       <select name="year">
         <option value="">All years</option>
@@ -36,7 +33,7 @@
       <h2 id="heading-{{ year }}">{{ year }}</h2>
       <div>
         {% for event in group %}
-        <article data-type="{{ event.category }}" data-people="{{ event_affiliations.get(event.url, {}) | by_surname | join(' ') }}">
+        <article data-type="{{ event.category }}">
           <div class="event-meta">
             <time datetime="{{ event.start }}">{{ event.date }}</time>
             {% if event.get('location') %}<span>{{ event.location }}</span>{% endif %}

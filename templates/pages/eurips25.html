@@ -13,26 +13,20 @@
   "Tim van Erven": "assets/img/mentors/tim.webp",
   "Claire Vernade": "assets/img/mentors/claire.jpg"
 } %}
+{% set organizers = {
+  "Carolin Heinzler": ("https://caroheinz.github.io/", "assets/img/speakers/carolin.webp"),
+  "Gergely Neu": (mentor_links["Gergely Neu"], "assets/img/speakers/gergely.jpeg"),
+  "Amartya Sanyal": ("https://amartya18x.github.io/", "assets/img/speakers/amartya.jpg")
+} %}
 {% from "event-people.html" import event_people, event_link, mentor_section with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>We held an in-person social at EurIPS 2025 in Copenhagen.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The social ran from 10 am to about 1:15 pm CET on Thursday, December 4, 2025, during <a href="https://eurips.cc/conference/">EurIPS 2025</a>. A panel compared working in the US and Europe and discussed research opportunities in Europe. Mentoring tables and a sit-down lunch followed.</p>
-        <p><strong>Venue:</strong> Treehouse, Bella Center Copenhagen</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We held an in-person social at EurIPS 2025 in Copenhagen.</p>
+  <p>The social ran from 10 am to about 1:15 pm CET on Thursday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, during <a href="https://eurips.cc/conference/">EurIPS 2025</a>. A panel compared working in the US and Europe and discussed research opportunities in Europe. Mentoring tables and a sit-down lunch followed.</p>
+  <p><strong>Venue:</strong> Treehouse, Bella Center Copenhagen</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -55,7 +49,7 @@
             <div class="speaker">
               <img alt="Fanny Yang" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/fanny.jpg"/>
             </div>
-            <p><strong>Panelists:</strong> {{ event_link("Quentin Berthet", "https://q-berthet.github.io/") }}, {{ event_link("Lorenzo Rosasco", "https://web.mit.edu/lrosasco/www/") }}, {{ event_link("Claire Vernade", "https://www.cvernade.com/") }}, {{ event_link("Fanny Yang", "https://sml.inf.ethz.ch/group/fannyy/") }}</p>
+            <p><strong>Panelists:</strong> {{ event_link("Quentin Berthet", "https://q-berthet.github.io/") }}, {{ event_link("Lorenzo Rosasco", mentor_links["Lorenzo Rosasco"]) }}, {{ event_link("Claire Vernade", mentor_links["Claire Vernade"]) }}, {{ event_link("Fanny Yang", mentor_links["Fanny Yang"]) }}</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -78,9 +72,5 @@
   </div>
 </section>
 {{ mentor_section(workshop_mentors) }}
-{{ event_people("Organizers", "trainers", {
-  "Carolin Heinzler": ("https://caroheinz.github.io/", "assets/img/speakers/carolin.webp"),
-  "Gergely Neu": ("https://www.icrea.cat/community/icreas/30132/gergely-neu/", "assets/img/speakers/gergely.jpeg"),
-  "Amartya Sanyal": ("https://amartya18x.github.io/", "assets/img/speakers/amartya.jpg")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

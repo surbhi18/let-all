@@ -2,30 +2,17 @@
 {% from "person.html" import members with context %}
 {% set title = "Office Hours" %}
 {% set description = "Office Hours program by Learning Theory Alliance providing mentorship opportunities and guidance for learning theory researchers." %}
+{% from "page-heading.html" import heading %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>Office Hours</h1>
-    <p>Chat with others in the learning theory community.</p>
+{{ heading(title, intro="Chat with others in the learning theory community.") }}
+<div class="office-hours container">
+  <div id="course-details">
+    <p>Meet a learning theorist to talk about research, graduate school, the job market or life in the community. Bring a question or two and book one time slot at a time.</p>
+    <p>Each mentor sets their own schedule. If you don’t see an opening, try another mentor or check back later. If a booking link doesn’t work, please <a href="{{ base }}about.html#contact">let us know</a>.</p>
+    <p>This program was inspired by <a href="https://mlcollective.org/services/">ML Collective’s office hours</a>.</p>
   </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>Meet a learning theorist to talk about research, graduate school, the job market or life in the community. Bring a question or two and book one time slot at a time.</p>
-        <p>Each mentor sets their own schedule. If you don’t see an opening, try another mentor or check back later. If a booking link doesn’t work, please <a href="{{ base }}about.html#contact">let us know</a>.</p>
-        <p>This program was inspired by <a href="https://mlcollective.org/services/">ML Collective’s office hours</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="trainers" id="trainers">
-  <div class="container">
-    <div class="section-title">
-      <h2>Office Hour Hosts</h2>
-      <p>Book a time slot with one of our mentors</p>
-    </div>
+  <section class="committee" id="trainers">
+    <h2>Office Hour Hosts</h2>
     <div class="row">
       {{ members([
         "Surbhi Goel",
@@ -38,6 +25,6 @@
         "Tijana Zrnic"
       ], book=true) }}
     </div>
-  </div>
-</section>
+  </section>
+</div>
 {% endblock %}

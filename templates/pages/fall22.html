@@ -2,23 +2,23 @@
 {% set title = event.title %}
 {% set description = "Fall 2022 Mentorship Workshop organized by Learning Theory Alliance providing mentorship, community building, and career guidance for learning theory researchers." %}
 {% set speakers = {
-  "Hamsa Bastani": ("https://hamsabastani.github.io/", "assets/img/speakers/hamsa.webp"),
+  "Hamsa Bastani": (mentor_links["Hamsa Bastani"], "assets/img/speakers/hamsa.webp"),
   "Sébastien Bubeck": ("https://computerhistory.org/profile/sebastien-bubeck/", "assets/img/speakers/seb.jpg"),
-  "Clément Canonne": ("https://ccanonne.github.io/", "assets/img/speakers/clement.jpg"),
-  "Stefanie Jegelka": ("https://people.csail.mit.edu/stefje/", "assets/img/speakers/stefanie.jpg"),
+  "Clément Canonne": (mentor_links["Clément Canonne"], "assets/img/speakers/clement.jpg"),
+  "Stefanie Jegelka": (mentor_links["Stefanie Jegelka"], "assets/img/speakers/stefanie.jpg"),
   "Jelani Nelson": ("https://people.eecs.berkeley.edu/~minilek/", "assets/img/speakers/jelani.jpg"),
   "Behnam Neyshabur": ("https://www.neyshabur.net/", "assets/img/speakers/behnam.webp"),
   "Emma Pierson": ("https://www.cs.cornell.edu/~emmapierson/", "assets/img/speakers/emmap.webp"),
-  "Chara Podimata": ("https://www.charapodimata.com/", "assets/img/speakers/chara.webp"),
+  "Chara Podimata": (mentor_links["Chara Podimata"], "assets/img/speakers/chara.webp"),
   "Jacob Steinhardt": ("https://jsteinhardt.stat.berkeley.edu/", "assets/img/speakers/jacob.jpg"),
   "Vasilis Syrgkanis": ("http://vsyrgkanis.com/", "assets/img/speakers/vasilis.jpg")
 } %}
 {% set organizers = {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/trainers/nika.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": (mentor_links["Vidya Muthukumar"], "assets/img/alt22/vidya.jpeg"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp")
 } %}
 {% set session_1_mentors = [
   "Boaz Barak", "Hamsa Bastani", "Sarah Cen", "Lee Cohen",
@@ -42,6 +42,7 @@
 {% from "event-people.html" import session_mentors, linked_names, session_chair, event_people, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>In fall 2022, we organized a mentorship workshop with FODSI for undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
@@ -69,7 +70,7 @@
               <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/surbhi.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span>
+              <span>{{ event_link("Surbhi Goel", mentor_links["Surbhi Goel"]) }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
@@ -79,7 +80,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Stefanie Jegelka") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Stefanie Jegelka") }}</span></h4>
-            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Stefanie.pdf">Slides</a>]</p>
+            <p>{{ material_links(event.url, "Stefanie Jegelka") }}</p>
             {{ session_chair("Sloan Nietert") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
@@ -97,7 +98,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Emma Pierson") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Emma Pierson") }}</span></h4>
-            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Emma.pdf">Slides</a>] [<a href="https://youtu.be/ytDa6-nVGs0">Video</a>]</p>
+            <p>{{ material_links(event.url, "Emma Pierson") }}</p>
             {{ session_chair("Siddharth Prasad") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
@@ -119,8 +120,8 @@
             {{ speaker_photo("Sébastien Bubeck") }}
             {{ speaker_photo("Vasilis Syrgkanis") }}
             <h4> Panel: Evolution of a project / thesis / career. <span>{{ speaker_link("Hamsa Bastani") }}, {{ speaker_link("Sébastien Bubeck") }}, {{ speaker_link("Vasilis Syrgkanis") }}</span></h4>
-            <p> Moderator: {{ event_link("Thodoris Lykouris", "https://mitmgmtfaculty.mit.edu/tlykouris/") }}</p>
-            <p> Venue: Seminar room (gather.town) </p>
+            <p> Moderator: {{ event_link("Thodoris Lykouris", mentor_links["Thodoris Lykouris"]) }}</p>
+            <p> Venue: Seminar Room (gather.town) </p>
             <p>The panel explored how research evolves over the course of a project, a PhD thesis, and a career.</p>
           </div>
         </div>
@@ -151,7 +152,7 @@
               <img alt="Nika Haghtalab" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/nika.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span>{{ event_link("Nika Haghtalab", "https://people.eecs.berkeley.edu/~nika/") }}</span>
+              <span>{{ event_link("Nika Haghtalab", mentor_links["Nika Haghtalab"]) }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
@@ -161,7 +162,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Behnam Neyshabur") }}
             <h4>How-to Talk 1: Starting your Research Journey. <span>{{ speaker_link("Behnam Neyshabur") }}</span></h4>
-            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Behnam.pdf">Slides</a>]</p>
+            <p>{{ material_links(event.url, "Behnam Neyshabur") }}</p>
             {{ session_chair("Meena Jagadeesan") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session for senior undergraduates and early-stage graduate students covered how to find a first research opportunity and advisor, prepare for meetings, build a good relationship with an advisor, and navigate the first few research projects.</p>
@@ -179,7 +180,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Jacob Steinhardt") }}
             <h4>How-to Talk 2: Expanding your Research Profile. <span>{{ speaker_link("Jacob Steinhardt") }}</span></h4>
-            <p> [<a href="{{ base }}assets/slides/How-to-FALL-Jacob.pdf">Slides</a>] [<a href="https://youtu.be/gSTMIOKgq8A">Video</a>]</p>
+            <p>{{ material_links(event.url, "Jacob Steinhardt") }}</p>
             {{ session_chair("Abhishek Shetty") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>
@@ -201,8 +202,8 @@
             {{ speaker_photo("Jelani Nelson") }}
             {{ speaker_photo("Chara Podimata") }}
             <h4> Panel: Evolution of a project / thesis / career. <span>{{ speaker_link("Clément Canonne") }}, {{ speaker_link("Jelani Nelson") }},  {{ speaker_link("Chara Podimata") }}</span></h4>
-            <p> Moderator: {{ event_link("Ellen Vitercik", "https://vitercik.github.io/") }}</p>
-            <p> Venue: Seminar room (gather.town) </p>
+            <p> Moderator: {{ event_link("Ellen Vitercik", mentor_links["Ellen Vitercik"]) }}</p>
+            <p> Venue: Seminar Room (gather.town) </p>
             <p>The panel explored how research evolves over the course of a project, a PhD thesis, and a career.</p>
           </div>
         </div>

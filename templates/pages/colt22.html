@@ -1,26 +1,22 @@
 {% extends "base.html" %}
 {% set title = event.title %}
 {% set description = "COLT 2022 Mentorship Panel organized by Learning Theory Alliance offering mentorship and guidance for researchers in computational learning theory." %}
+{% set organizers = {
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/trainers/nika.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": (mentor_links["Vidya Muthukumar"], "assets/img/alt22/vidya.jpeg"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp")
+} %}
 {% from "event-people.html" import event_people, event_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>In partnership with COLT 2022, we organized an in-person panel for senior PhD students, postdocs, and junior faculty.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The panel ran from 2 to 3 pm BST (London local time) on July 2, 2022, the first day of <a href="http://learningtheory.org/colt2022/">COLT 2022</a>.</p>
-        <p>The panel, “Starting your Academic Journey,” covered preparing for a research job in academia or industry, navigating the job market, and starting a research position.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>In partnership with COLT 2022, we organized an in-person panel for senior PhD students, postdocs, and junior faculty.</p>
+  <p>The panel ran from 2 to 3 pm BST (London local time) on <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, the first day of <a href="http://learningtheory.org/colt2022/">COLT 2022</a>.</p>
+  <p>The panel, “Starting your Academic Journey,” covered preparing for a research job in academia or industry, navigating the job market, and starting a research position.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -45,9 +41,8 @@
             <div class="speaker">
               <img alt="Ohad Shamir" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/ohad.webp"/>
             </div>
-            <br/>
-            <h4>Panel: Starting your Academic Journey. <span>{{ event_link("Maryam Fazel", "https://faculty.washington.edu/mfazel/index_backup.html") }}, {{ event_link("Akshay Krishnamurthy", "https://people.cs.umass.edu/~akshay/") }}, {{ event_link("Po-Ling Loh", "https://www.dpmms.cam.ac.uk/~pll28/") }}, {{ event_link("Gergely Neu", "https://www.icrea.cat/community/icreas/30132/gergely-neu/") }}, {{ event_link("Ohad Shamir", "https://www.cs.toronto.edu/~oshamir/") }}</span></h4>
-            <p> Moderator: {{ event_link("Thodoris Lykouris", "https://mitsloan.mit.edu/faculty/directory/thodoris-lykouris") }}</p>
+            <h4>Panel: Starting your Academic Journey. <span>{{ event_link("Maryam Fazel", "https://people.ece.uw.edu/fazel_maryam/") }}, {{ event_link("Akshay Krishnamurthy", mentor_links["Akshay Krishnamurthy"]) }}, {{ event_link("Po-Ling Loh", mentor_links["Po-Ling Loh"]) }}, {{ event_link("Gergely Neu", mentor_links["Gergely Neu"]) }}, {{ event_link("Ohad Shamir", "https://www.cs.toronto.edu/~oshamir/") }}</span></h4>
+            <p> Moderator: {{ event_link("Thodoris Lykouris", mentor_links["Thodoris Lykouris"]) }}</p>
             <p> Venue: The Royal Institute of Great Britain, London, UK </p>
           </div>
         </div>
@@ -55,11 +50,5 @@
     </div>
   </div>
 </section>
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

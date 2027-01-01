@@ -1,0 +1,53 @@
+{# Shared by Resources and the original program. Titles may differ between the recording and the program. #}
+{% set materials = {
+  "fall26.html": {
+    "Scott Aaronson": (none, {"Video": "https://www.youtube.com/watch?v=rJfBo_hfK8g"}),
+    "Misha Belkin": (none, {"Video": "https://www.youtube.com/watch?v=pywT4dBto_I"}),
+    "Clément Canonne": (none, {"Video": "https://www.youtube.com/watch?v=Ph-Si_BwMsY"}),
+    "Po-Ling Loh": (none, {"Video": "https://www.youtube.com/watch?v=f0VnRi-jNAk"}),
+    "Omer Reingold": (none, {"Video": "https://www.youtube.com/watch?v=q5Zw8WYKZMo"})
+  },
+  "spring24.html": {
+    "Ankur Moitra": ("How to do Theoretical Research", {"Slides (October 2024 version)": "https://people.csail.mit.edu/moitra/docs/Let3.pdf"})
+  },
+  "fall23.html": {
+    "Yijun Bian": ("Increasing Fairness via Combination with Learning Guarantees", {"Slides": "https://eustomadew.github.io/slides/pre23_letall.pdf"}),
+    "Sanjoy Dasgupta": ("How to give a research talk", {"Slides": base ~ "assets/slides/How-to-FALL23-Sanjoy.pdf"})
+  },
+  "fall22.html": {
+    "Stefanie Jegelka": ("How to start your research journey", {"Slides": base ~ "assets/slides/How-to-FALL-Stefanie.pdf"}),
+    "Behnam Neyshabur": ("Starting your research journey", {"Slides": base ~ "assets/slides/How-to-FALL-Behnam.pdf"}),
+    "Emma Pierson": ("How to expand your research profile", {"Slides": base ~ "assets/slides/How-to-FALL-Emma.pdf", "Video": "https://youtu.be/ytDa6-nVGs0"}),
+    "Jacob Steinhardt": ("How to expand your research profile", {"Slides": base ~ "assets/slides/How-to-FALL-Jacob.pdf", "Video": "https://youtu.be/gSTMIOKgq8A"})
+  },
+  "alt22.html": {
+    "Nicole Immorlica": ("Reviewing principles", {"Slides": base ~ "assets/slides/How-to-ALT22-Nicole.pdf", "Notes": base ~ "assets/slides/How-to-ALT22-Nicole-Notes.pdf"}),
+    "Aaditya Ramdas": ("How I read research papers", {"Slides": base ~ "assets/slides/How-to-ALT22-Aaditya.pdf"}),
+    "Sam Hopkins": ("How to read a paper", {"Slides": base ~ "assets/slides/How-to-ALT22-Sam.pdf"}),
+    "Csaba Szepesvári": ("How to review", {"Slides": base ~ "assets/slides/How-to-ALT22-Csaba.pdf"}),
+    "Rachel Cummings": ("Foundations and Applications of Differential Privacy", {"Video": "https://youtu.be/ZYtxjRdOI5Y"}),
+    "Akshay Krishnamurthy": ("Exploration in Markov Decision Processes", {"Video": "https://youtu.be/J4rM88yhPr0"}),
+    "Jamie Morgenstern": ("How to Deal with Changing Data Distributions", {"Video": "https://youtu.be/5HgEYyvv_tU"}),
+    "Clément Canonne": ("Concentration Inequalities", {"Slides": base ~ "assets/slides/Favorite-concept-ALT22-Clement.pdf", "Video": "https://youtu.be/RVcREuK-6lg"})
+  },
+  "colt.html": {
+    "Pravesh Kothari": ("Thoughts on PhD applications", {"Slides": base ~ "assets/slides/How-to-COLT-Pravesh.pdf"}),
+    "Kevin Jamieson": ("Applying for grad schools and fellowships", {"Slides": base ~ "assets/slides/How-to-COLT-Kevin.pdf"}),
+    "Cynthia Rush": ("How to apply for academic jobs", {"Slides": base ~ "assets/slides/How-to-COLT-Cynthia.pdf"}),
+    "Boaz Barak": ("How to write statements of purpose", {"Slides": base ~ "assets/slides/How-to-COLT-Boaz.pdf"}),
+    "Yisong Yue": ("How to write statements of purpose for PhD & Fellowship Applications", {"Slides": base ~ "assets/slides/How-to-COLT-Yisong.pdf"}),
+    "Rocco Servedio": ("Writing a research statement for the academic job market", {"Slides": base ~ "assets/slides/How-to-COLT-Rocco.pdf"})
+  },
+  "alt.html": {
+    "Pravesh Kothari": ("Interacting with your research community", {"Slides": base ~ "assets/slides/How-to-ALT-Pravesh.pdf"}),
+    "Rafael Frongillo": ("Guiding principles for communicating/participating in science", {"Slides": base ~ "assets/slides/How-to-ALT-Raf.pdf"}),
+    "Jacob Abernethy": ("Networking in academia", {"Slides": base ~ "assets/slides/How-to-ALT-Jake.pdf"}),
+    "Jamie Morgenstern": ("Networking in academia", {"Slides": base ~ "assets/slides/How-to-ALT-Jamie.pdf"})
+  }
+} %}
+
+{% macro material_links(route, name, part=none) -%}
+{% for label, url in materials[route][name][1].items() -%}
+[<a href="{{ url }}" aria-label="{{ label }} for {{ name }}">{{ part or label }}</a>]{{ " " if not loop.last }}
+{%- endfor %}
+{%- endmacro %}

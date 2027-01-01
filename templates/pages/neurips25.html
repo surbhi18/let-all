@@ -17,26 +17,19 @@
   "Yusu Wang": "assets/img/mentors/yusu-wang.webp",
   "Andrew Gordon Wilson": "assets/img/mentors/andrew-wilson.jpg"
 } %}
+{% set organizers = {
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/highlights/gautam.webp")
+} %}
 {% from "event-people.html" import event_people, event_link, mentor_section with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>We held an in-person social at NeurIPS 2025 in San Diego.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The social ran from 7 to 9 pm PT on Wednesday, December 3, 2025, during <a href="https://neurips.cc/virtual/2025/loc/san-diego/social/129328">NeurIPS 2025</a>. A fireside chat with <a href="https://www.cs.cornell.edu/home/kleinber/">Jon Kleinberg</a> was followed by mentoring tables.</p>
-        <p><strong>Venue:</strong> Upper Level Ballroom 6AB, San Diego Convention Center.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We held an in-person social at NeurIPS 2025 in San Diego.</p>
+  <p>The social ran from 7 to 9 pm PT on Wednesday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, during <a href="https://neurips.cc/virtual/2025/loc/san-diego/social/129328">NeurIPS 2025</a>. A fireside chat with <a href="https://www.cs.cornell.edu/home/kleinber/">Jon Kleinberg</a> was followed by mentoring tables.</p>
+  <p><strong>Venue:</strong> Upper Level Ballroom 6AB, San Diego Convention Center.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -50,8 +43,8 @@
               <img alt="Jon Kleinberg" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/jon.jpg"/>
             </div>
             <h4>Fireside Chat <span>{{ event_link("Jon Kleinberg", "https://www.cs.cornell.edu/home/kleinber/") }}</span></h4>
-            <p> <b>Moderator:</b> <span>{{ event_link("Gautam Kamath", "https://www.gautamkamath.com/") }}</span></p>
-            <p> <b>Venue:</b> Upper Level Ballroom 6AB, San Diego Convention Center </p>
+            <p> Moderator: <span>{{ event_link("Gautam Kamath", mentor_links["Gautam Kamath"]) }}</span></p>
+            <p> Venue: Upper Level Ballroom 6AB, San Diego Convention Center </p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -59,7 +52,7 @@
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
             <p><a href="#mentors">View mentors <span aria-hidden="true">↓</span></a></p>
-            <p> <b>Venue:</b> Upper Level Ballroom 6AB, San Diego Convention Center </p>
+            <p> Venue: Upper Level Ballroom 6AB, San Diego Convention Center </p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
@@ -68,8 +61,5 @@
   </div>
 </section>
 {{ mentor_section(workshop_mentors) }}
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/highlights/gautam.webp")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

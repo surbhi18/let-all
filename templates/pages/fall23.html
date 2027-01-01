@@ -5,10 +5,10 @@
 {% set speakers = {
   "Sanjoy Dasgupta": ("https://cseweb.ucsd.edu/~dasgupta/", "assets/img/speakers/sanjoy.jpg"),
   "Maryam Fazel": ("https://people.ece.uw.edu/fazel_maryam/", "assets/img/speakers/maryam.jpg"),
-  "Daniel Hsu": ("https://www.cs.columbia.edu/~djhsu/", "assets/img/speakers/daniel.jpg"),
+  "Daniel Hsu": (mentor_links["Daniel Hsu"], "assets/img/speakers/daniel.jpg"),
   "Ashwin Pananjady": ("https://www.isye.gatech.edu/users/ashwin-pananjady", "assets/img/speakers/ashwin.webp"),
   "Madeleine Udell": ("https://web.stanford.edu/~udell/", "assets/img/speakers/madeleine.webp"),
-  "Claire Vernade": ("https://www.cvernade.com/", "assets/img/speakers/claire.webp")
+  "Claire Vernade": (mentor_links["Claire Vernade"], "assets/img/speakers/claire.webp")
 } %}
 {% set student_talks = {
   "Yijun Bian": "22",
@@ -38,11 +38,11 @@
 {% set activity_leads = dict(pitch_leads, **practice_leads) %}
 {% set activity_leads = dict(activity_leads, **mentoring_leads) %}
 {% set organizers = {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vidya Muthukumar": ("https://ece.gatech.edu/directory/vidya-k-muthukumar", "assets/img/alt22/vidya.jpeg"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Vidya Muthukumar": (mentor_links["Vidya Muthukumar"], "assets/img/alt22/vidya.jpeg"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg")
 } %}
 {% set session_1_mentors = [
   "Chara Podimata", "Chen-Yu Wei", "Ciara Pike-Burke", "Dylan Foster",
@@ -60,6 +60,7 @@
 {% from "event-people.html" import session_mentors, linked_names, affiliation, event_people, mentor_section, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>Our fall 2023 mentorship workshop focused on presenting research. It was open to undergraduates, master’s and PhD students, and postdocs interested in learning theory and related fields.</p>
@@ -96,7 +97,7 @@
               <img alt="Surbhi Goel" decoding="async" loading="lazy" src="{{ base }}assets/img/trainers/surbhi.webp"/>
             </div>
             <h4>Welcome Remarks.
-              <span>{{ event_link("Surbhi Goel", "https://www.surbhigoel.com/") }}</span>
+              <span>{{ event_link("Surbhi Goel", mentor_links["Surbhi Goel"]) }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
@@ -212,7 +213,7 @@
               <img alt="Vatsal Sharan" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/vatsal.jpg"/>
             </div>
             <h4>Welcome Remarks.
-              <span>{{ event_link("Vatsal Sharan", "https://vatsalsharan.github.io/") }}</span>
+              <span>{{ event_link("Vatsal Sharan", mentor_links["Vatsal Sharan"]) }}</span>
             </h4>
             <p> Venue: Seminar Room (gather.town) </p>
           </div>
@@ -249,7 +250,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Sanjoy Dasgupta") }}
             <h4>How-to Talk 2: Communicating your research effectively through talks. <span>{{ speaker_link("Sanjoy Dasgupta") }}</span></h4>
-            <p> [<a href="{{ base }}assets/slides/How-to-FALL23-Sanjoy.pdf">Slides</a>]</p>
+            <p>{{ material_links(event.url, "Sanjoy Dasgupta") }}</p>
             <p> Venue: Seminar Room (gather.town) </p>
             <p>This session for senior undergraduates, graduate students, and postdocs covered how to prepare a research talk for a broad or specialized audience and how to deliver both short and long talks.</p>
           </div>
@@ -269,6 +270,7 @@
                 {% call talk_abstract("Yijun Bian", student_talks["Yijun Bian"]) %}
                   <p>The concern about underlying discrimination hidden in ML models is increasing, as ML systems have been widely applied in more and more real-world scenarios and any discrimination hidden in them will directly affect human life. Many techniques have been developed to enhance fairness including commonly-used group fairness measures and several fairness-aware methods combining ensemble learning. However, existing fairness measures can only focus on one aspect—either group or individual fairness, and the hard compatibility among them indicates a possibility of remaining biases even if one of them is satisfied. Moreover, existing mechanisms to boost fairness usually present empirical results to show validity, yet few of them discuss whether fairness can be boosted with certain theoretical guarantees. To address these issues, we propose a fairness quality measure named discriminative risk in this paper to reflect both individual and group fairness aspects. Furthermore, we investigate the properties of the proposed measure and propose first- and second-order oracle bounds to show that fairness can be boosted via ensemble combination with theoretical learning guarantees. Note that the analysis is suitable for both binary and multi-class classification. A pruning method is also proposed to utilise our proposed measure and comprehensive experiments are conducted to evaluate the effectiveness of the proposed methods in this paper.</p>
                 {% endcall %}
+                <p>{{ material_links(event.url, "Yijun Bian") }}</p>
               </li>
               <li>
                 <p class="talk-title"><span class="person-name">Chengshuai Shi</span> {{ affiliation("Chengshuai Shi") }} — Harnessing the Power of Federated Learning in Federated Contextual Bandits</p>

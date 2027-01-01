@@ -2,26 +2,26 @@
 {% set title = event.title %}
 {% set description = "COLT 2021 Mentorship Workshop organized by Learning Theory Alliance providing mentorship opportunities and community building for researchers in computational learning theory." %}
 {% set speakers = {
-  "Boaz Barak": ("https://www.boazbarak.org/", "assets/img/speakers/boaz.webp"),
-  "Dylan Foster": ("https://dylanfoster.net/", "assets/img/speakers/dylan.jpg"),
+  "Boaz Barak": (mentor_links["Boaz Barak"], "assets/img/speakers/boaz.webp"),
+  "Dylan Foster": (mentor_links["Dylan Foster"], "assets/img/speakers/dylan.jpg"),
   "Rafael Frongillo": ("https://raf.prof/", "assets/img/speakers/raf.jpg"),
   "Suriya Gunasekar": ("https://sgunasekar.github.io/", "assets/img/speakers/suriya.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/speakers/nika.jpg"),
-  "Daniel Hsu": ("https://www.cs.columbia.edu/~djhsu/", "assets/img/speakers/daniel.jpg"),
-  "Kevin Jamieson": ("https://homes.cs.washington.edu/~jamieson/about.html", "assets/img/speakers/kevin.webp"),
-  "Satyen Kale": ("https://www.satyenkale.com/", "assets/img/speakers/satyen.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/speakers/nika.jpg"),
+  "Daniel Hsu": (mentor_links["Daniel Hsu"], "assets/img/speakers/daniel.jpg"),
+  "Kevin Jamieson": (mentor_links["Kevin Jamieson"], "assets/img/speakers/kevin.webp"),
+  "Satyen Kale": (mentor_links["Satyen Kale"], "assets/img/speakers/satyen.webp"),
   "Anna Karlin": ("https://homes.cs.washington.edu/~karlin/", "assets/img/speakers/anna.jpg"),
   "Emilie Kaufmann": ("https://emiliekaufmann.github.io/", "assets/img/speakers/emilie.jpg"),
   "Pravesh Kothari": ("https://www.pacm.princeton.edu/people/pravesh-kothari", "assets/img/speakers/pravesh.jpg"),
   "Katrina Ligett": ("https://www.cs.huji.ac.il/~katrina/", "assets/img/speakers/katrina.jpg"),
-  "Tengyu Ma": ("https://ai.stanford.edu/~tengyuma/", "assets/img/speakers/tengyu.jpg"),
-  "Ankur Moitra": ("https://people.csail.mit.edu/moitra/", "assets/img/speakers/ankur.jpg"),
+  "Tengyu Ma": (mentor_links["Tengyu Ma"], "assets/img/speakers/tengyu.jpg"),
+  "Ankur Moitra": (mentor_links["Ankur Moitra"], "assets/img/speakers/ankur.jpg"),
   "Shay Moran": (mentor_links["Shay Moran"], "assets/img/speakers/shay.jpg"),
   "Praneeth Netrapalli": (mentor_links["Praneeth Netrapalli"], "assets/img/speakers/praneeth.jpg"),
   "Ariel Procaccia": ("https://procaccia.info/", "assets/img/speakers/ariel.jpg"),
   "Cynthia Rush": ("http://www.columbia.edu/~cgr2130/", "assets/img/speakers/cynthia.webp"),
   "Rocco Servedio": ("http://www.cs.columbia.edu/~rocco/", "assets/img/speakers/rocco.webp"),
-  "Ellen Vitercik": ("https://vitercik.github.io/", "assets/img/trainers/ellen.webp"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp"),
   "Yisong Yue": ("http://www.yisongyue.com/", "assets/img/speakers/yisong.jpg")
 } %}
 {% set organizers = {
@@ -41,6 +41,7 @@
 {% from "event-people.html" import linked_names, session_chair, event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>In partnership with COLT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
@@ -118,7 +119,8 @@
           {{ slot("10:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Pravesh Kothari") }}
-            <h4>How-To Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Pravesh Kothari") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Pravesh.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Pravesh Kothari") }}</span></h4>
+            <p>{{ material_links(event.url, "Pravesh Kothari") }}</p>
             {{ session_chair("Chara Podimata") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to apply to graduate school and look for fellowships.</p>
@@ -128,7 +130,8 @@
           {{ slot("10:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Cynthia Rush") }}
-            <h4>How-To Talk 1: Senior-grad/Postdoc. <span>{{ speaker_link("Cynthia Rush") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Cynthia.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 1: Senior-grad/Postdoc. <span>{{ speaker_link("Cynthia Rush") }}</span></h4>
+            <p>{{ material_links(event.url, "Cynthia Rush") }}</p>
             {{ session_chair("Cyril Zhang") }}
             <p> Venue: Gold Auditorium (gather.town) </p>
             <p>This talk offered advice on applying for academic jobs.</p>
@@ -144,7 +147,8 @@
           {{ slot("11:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Boaz Barak") }}
-            <h4>How-To Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Boaz Barak") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Boaz.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Boaz Barak") }}</span></h4>
+            <p>{{ material_links(event.url, "Boaz Barak") }}</p>
             {{ session_chair("Naama Ben-David") }}
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to write research statements and statements of purpose for graduate school and fellowship applications. The speaker analyzed examples written by members of the community.</p>
@@ -154,7 +158,8 @@
           {{ slot("11:30", parallel=true) }}
           <div class="schedule-body">
             {{ speaker_photo("Rocco Servedio") }}
-            <h4>How-To Talk 2: Senior-grad/Postdoc. <span>{{ speaker_link("Rocco Servedio") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Rocco.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 2: Senior-grad/Postdoc. <span>{{ speaker_link("Rocco Servedio") }}</span></h4>
+            <p>{{ material_links(event.url, "Rocco Servedio") }}</p>
             {{ session_chair("David Wajc") }}
             <p> Venue: Gold Auditorium (gather.town) </p>
             <p>This talk covered how to write research statements for academic jobs. The speaker analyzed examples written by members of the community.</p>
@@ -242,7 +247,8 @@
           {{ slot("18:30", zone="PT", day=2) }}
           <div class="schedule-body">
             {{ speaker_photo("Kevin Jamieson") }}
-            <h4>How-To Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Kevin Jamieson") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Kevin.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 1: Undergrad/Junior-grad. <span>{{ speaker_link("Kevin Jamieson") }}</span></h4>
+            <p>{{ material_links(event.url, "Kevin Jamieson") }}</p>
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to apply to graduate school and look for fellowships.</p>
           </div>
@@ -257,7 +263,8 @@
           {{ slot("19:30", zone="PT", day=2) }}
           <div class="schedule-body">
             {{ speaker_photo("Yisong Yue") }}
-            <h4>How-To Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Yisong Yue") }}</span> [<a href="{{ base }}assets/slides/How-to-COLT-Yisong.pdf">Slides</a>]</h4>
+            <h4>How-to Talk 2: Undergrad/Junior-grad. <span>{{ speaker_link("Yisong Yue") }}</span></h4>
+            <p>{{ material_links(event.url, "Yisong Yue") }}</p>
             <p> Venue: Muenzinger Auditorium (gather.town) </p>
             <p>This talk covered how to write research statements and statements of purpose for graduate school and fellowship applications. The speaker analyzed examples written by members of the community.</p>
           </div>

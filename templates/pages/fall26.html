@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% set title = event.title %}
-{% set description = "Fall 2026 Mentorship Workshop: AI and the Future of Learning Theory. Virtual workshop on November 16, 2026 for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
+{% set description = "Fall 2026 Mentorship Workshop: AI and the Future of Learning Theory. Virtual workshop on " ~ event.date ~ ", " ~ event.year ~ " for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
 {% set speakers = {
   "Scott Aaronson": ("https://www.scottaaronson.com/", "assets/img/speakers/scott_aaronson.webp"),
-  "Misha Belkin": ("https://misha.belkin-wang.org/", "assets/img/speakers/misha.jpg"),
-  "Clément Canonne": ("https://ccanonne.github.io/", "assets/img/speakers/clement.jpg"),
-  "Po-Ling Loh": ("https://www.dpmms.cam.ac.uk/~pll28/", "assets/img/speakers/po-ling.jpeg"),
+  "Misha Belkin": (mentor_links["Misha Belkin"], "assets/img/speakers/misha.jpg"),
+  "Clément Canonne": (mentor_links["Clément Canonne"], "assets/img/speakers/clement.jpg"),
+  "Po-Ling Loh": (mentor_links["Po-Ling Loh"], "assets/img/speakers/po-ling.jpeg"),
   "Kaifeng Lyu": ("https://kaifeng.ac/", "assets/img/speakers/kaifeng.webp"),
-  "Omer Reingold": ("https://omereingold.wordpress.com/", "assets/img/speakers/omer.webp")
+  "Omer Reingold": (mentor_links["Omer Reingold"], "assets/img/speakers/omer.webp")
 } %}
 {% set organizers = {
-  "Ira Globus-Harris": ("https://globusharris.github.io/", "assets/img/speakers/ira.webp"),
-  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/speakers/gautam.webp"),
-  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp")
+  "Ira Globus-Harris": (mentor_links["Ira Globus-Harris"], "assets/img/speakers/ira.webp"),
+  "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/speakers/gautam.webp"),
+  "Bingbin Liu": (mentor_links["Bingbin Liu"], "assets/img/speakers/bingbin.webp"),
+  "Jessica Sorrell": (mentor_links["Jessica Sorrell"], "assets/img/speakers/jess.webp")
 } %}
 {% set session_1_mentors = [
   "Surbhi Goel", "Daniel Hsu", "Gautam Kamath", "Michael Kearns",
@@ -27,10 +27,11 @@
 {% from "event-people.html" import session_mentors, event_people, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>The workshop theme was <em>AI and the Future of Learning Theory</em>. Researchers, students, postdocs and faculty from theoretical computer science, machine learning and related fields were invited.</p>
-  <p>The two online sessions ran on Monday, <time datetime="{{ event.start }}">{{ event.date }}</time>, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
+  <p>The two online sessions ran on Monday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, from 10 am to 1 pm and from 9 pm to midnight Eastern time. Each session featured invited talks and a mentoring roundtable.</p>
 {% endcall %}
 {{ event_people("Speakers", "speakers", speakers, mentors=workshop_mentors) }}
 <section id="schedule">
@@ -65,6 +66,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Scott Aaronson") }}
             <h4>Invited Talk <span>{{ speaker_link("Scott Aaronson") }}</span></h4>
+            <p>{{ material_links(event.url, "Scott Aaronson") }}</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -72,6 +74,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Po-Ling Loh") }}
             <h4>Invited Talk <span>{{ speaker_link("Po-Ling Loh") }}</span></h4>
+            <p>{{ material_links(event.url, "Po-Ling Loh") }}</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -95,6 +98,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Misha Belkin") }}
             <h4>Invited Talk <span>{{ speaker_link("Misha Belkin") }}</span></h4>
+            <p>{{ material_links(event.url, "Misha Belkin") }}</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -102,6 +106,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Omer Reingold") }}
             <h4>Invited Talk <span>{{ speaker_link("Omer Reingold") }}</span></h4>
+            <p>{{ material_links(event.url, "Omer Reingold") }}</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -109,6 +114,7 @@
           <div class="schedule-body">
             {{ speaker_photo("Clément Canonne") }}
             <h4>Invited Talk <span>{{ speaker_link("Clément Canonne") }}</span></h4>
+            <p>{{ material_links(event.url, "Clément Canonne") }}</p>
           </div>
         </div>
         <div class="row schedule-item">

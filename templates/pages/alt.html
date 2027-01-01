@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set title = event.title %}
-{% set description = "ALT 2021 Mentorship Workshop organized in partnership with ALT 2021. One-day virtual mentorship workshop with events for undergraduate, masters, PhD students and postdocs." %}
+{% set description = "ALT 2021 Mentorship Workshop organized in partnership with ALT 2021. Virtual mentorship workshop with events for undergraduate, masters, PhD students and postdocs." %}
 {% set invited_speakers = {
   "Jacob Abernethy": ("https://www.cc.gatech.edu/~jabernethy9/", "assets/img/speakers/jake.webp"),
   "Kamalika Chaudhuri": ("https://cseweb.ucsd.edu/~kamalika/", "assets/img/speakers/kamalika.jpg"),
@@ -8,13 +8,13 @@
   "Rafael Frongillo": ("https://raf.prof/", "assets/img/speakers/raf.jpg"),
   "Shafi Goldwasser": ("https://www.csail.mit.edu/person/shafi-goldwasser", "assets/img/speakers/shafi.jpeg"),
   "Zhiyi Huang": ("https://i.cs.hku.hk/~zhiyi/", "assets/img/speakers/zhiyi.jpg"),
-  "Robert Kleinberg": ("https://www.cs.cornell.edu/~rdk/", "assets/img/speakers/bobby.jpg"),
+  "Robert Kleinberg": (mentor_links["Robert Kleinberg"], "assets/img/speakers/bobby.jpg"),
   "Pravesh Kothari": ("https://www.pacm.princeton.edu/people/pravesh-kothari", "assets/img/speakers/pravesh.jpg"),
-  "Po-Ling Loh": ("https://www.dpmms.cam.ac.uk/~pll28/", "assets/img/speakers/po.jpg"),
+  "Po-Ling Loh": (mentor_links["Po-Ling Loh"], "assets/img/speakers/po.jpg"),
   "Lester Mackey": ("https://web.stanford.edu/~lmackey/", "assets/img/speakers/lester.jpg"),
   "Jamie Morgenstern": ("https://jamiemorgenstern.com/", "assets/img/speakers/jamie.jpeg"),
   "Praneeth Netrapalli": (mentor_links["Praneeth Netrapalli"], "assets/img/speakers/praneeth.jpg"),
-  "Vatsal Sharan": ("https://web.stanford.edu/~vsharan/", "assets/img/speakers/vatsal.jpg"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
   "Mary Wootters": ("https://sites.google.com/site/marywootters/", "assets/img/speakers/mary.jpg")
 } %}
 {% set participant_speakers = {
@@ -25,9 +25,9 @@
 } %}
 {% set speakers = dict(invited_speakers, **participant_speakers) %}
 {% set organizers = {
-  "Surbhi Goel": ("https://www.surbhigoel.com/", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://nika-haghtalab.com/", "assets/img/trainers/nika.webp"),
-  "Ellen Vitercik": ("https://vitercik.github.io/", "assets/img/trainers/ellen.webp")
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/trainers/nika.webp"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp")
 } %}
 {% set social_committee = {
   "Sumegha Garg": ("https://sites.google.com/view/sumegha-garg/home", "assets/img/speakers/sumegha-garg.png"),
@@ -47,6 +47,7 @@
 {% from "event-people.html" import event_people, portrait_list, linked_names, session_chair, event_link, speaker_photo, speaker_link with context %}
 {% from "schedule.html" import session_date, slot, talk_abstract with context %}
 {% from "workshop-intro.html" import workshop_intro with context %}
+{% from "workshop-materials.html" import material_links with context %}
 {% block main %}
 {% call workshop_intro() %}
   <p>In partnership with ALT 2021, we organized a mentorship workshop for undergraduates, master’s and PhD students, and postdocs.</p>
@@ -84,7 +85,7 @@
             {{ speaker_photo("Jacob Abernethy") }}
             {{ speaker_photo("Pravesh Kothari") }}
             <h4>How-to Talks. <span>{{ speaker_link("Jacob Abernethy") }}, {{ speaker_link("Pravesh Kothari") }}</span></h4>
-            <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Pravesh.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jake.pdf">Part2</a>]</p>
+            <p> Slides: {{ material_links(event.url, "Pravesh Kothari", "Part 1 (Kothari)") }} {{ material_links(event.url, "Jacob Abernethy", "Part 2 (Abernethy)") }}</p>
             {{ session_chair("Cyril Zhang") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>
@@ -108,7 +109,7 @@
             {{ session_chair("Qi Lei") }}
             <p> Venue: Room A (gather.town) </p>
             <p> Title: Efficient, Noise-Tolerant, and Private Learning via Boosting</p>
-            <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
+            <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -120,7 +121,7 @@
             {{ session_chair("Eric Balkanski") }}
             <p> Venue: Room B (gather.town) </p>
             <p> Title: Minimax and Lexicographically Fair Learning: Algorithms, Experiments, and Generalization</p>
-            <br/><p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
+            <p>The session began with a 15–20 minute talk. The presenter then explained how they prepared it, and the discussant identified what worked well and what could improve. The audience could see how those choices shaped the talk.</p>
           </div>
         </div>
         <div class="row schedule-item">
@@ -204,7 +205,7 @@
             {{ speaker_photo("Rafael Frongillo") }}
             {{ speaker_photo("Jamie Morgenstern") }}
             <h4>How-to Talks. <span>{{ speaker_link("Rafael Frongillo") }}, {{ speaker_link("Jamie Morgenstern") }}</span></h4>
-            <p> Slides: [<a href="{{ base }}assets/slides/How-to-ALT-Raf.pdf">Part1</a>] [<a href="{{ base }}assets/slides/How-to-ALT-Jamie.pdf">Part2</a>]</p>
+            <p> Slides: {{ material_links(event.url, "Rafael Frongillo", "Part 1 (Frongillo)") }} {{ material_links(event.url, "Jamie Morgenstern", "Part 2 (Morgenstern)") }}</p>
             {{ session_chair("Bo Waggoner") }}
             <p> Venue: Seminar Room (gather.town) </p>
             <p>The first part of the talk covered giving talks, structuring papers, and writing reviews. The second part explored how to make the most of a conference, especially ALT, through networking and poster sessions.</p>

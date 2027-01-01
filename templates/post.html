@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set description = title ~ (" by " ~ post.author if post.author else "") ~ " · Learning Theory Alliance blog" %}
 {% block main %}
 <article class="wrap story">
   <a class="more" href="{{ base }}blog/index.html">← All posts</a>

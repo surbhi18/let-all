@@ -6,26 +6,24 @@
   "Ankit Pensia", "Ramya Korlakai Vinayak", "Maryam Aliakbarpour", "Erin Grant",
   "Surbhi Goel", "Vatsal Sharan", "Lydia Zakynthinou"
 ] %}
+{% set organizers = {
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Nika Haghtalab": (mentor_links["Nika Haghtalab"], "assets/img/trainers/nika.webp"),
+  "Gautam Kamath": (mentor_links["Gautam Kamath"], "assets/img/highlights/gautam.webp"),
+  "Thodoris Lykouris": (mentor_links["Thodoris Lykouris"], "assets/img/alt22/thodoris.webp"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Ellen Vitercik": (mentor_links["Ellen Vitercik"], "assets/img/trainers/ellen.webp"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg")
+} %}
 {% from "event-people.html" import event_people, event_link, mentor_section with context %}
 {% from "schedule.html" import session_date, slot with context %}
+{% from "workshop-intro.html" import workshop_intro with context %}
 {% block main %}
-<div class="breadcrumbs">
-  <div class="container">
-    <h1>{{ title }}</h1>
-    {% include "event-link.html" %}
-    <p>We held an in-person social for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
-  </div>
-</div>
-<section class="course-details" id="course-details">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <p>The social ran from 7:30 to 9:30 pm PST on Thursday, December 12, 2024, during <a href="https://neurips.cc/virtual/2024/social/108168">NeurIPS 2024</a>.</p>
-        <p>The social opened with a fireside chat with <a href="https://misha.belkin-wang.org/">Misha Belkin</a> on “Learning Theory Research in the Era of LLMs,” followed by mentoring tables.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{% call workshop_intro() %}
+  <p>We held an in-person social for senior undergraduates, PhD students, postdocs, and junior faculty.</p>
+  <p>The social ran from 7:30 to 9:30 pm PST on Thursday, <time datetime="{{ event.start }}">{{ event.date }}, {{ event.year }}</time>, during <a href="https://neurips.cc/virtual/2024/social/108168">NeurIPS 2024</a>.</p>
+  <p>The social opened with a fireside chat with <a href="https://misha.belkin-wang.org/">Misha Belkin</a> on “Learning Theory Research in the Era of LLMs,” followed by mentoring tables.</p>
+{% endcall %}
 <section id="schedule">
   <div class="container">
     <h2>Event Schedule</h2>
@@ -38,9 +36,8 @@
             <div class="speaker">
               <img alt="Misha Belkin" decoding="async" loading="lazy" src="{{ base }}assets/img/speakers/misha.jpg"/>
             </div>
-            <br/>
-            <h4>Fireside Chat: Learning Theory Research in the Era of LLMs. <span> {{ event_link("Misha Belkin", "https://misha.belkin-wang.org/") }}</span></h4>
-            <p> Moderator: {{ event_link("Lydia Zakynthinou", "https://lydiazakynthinou.com/") }}</p>
+            <h4>Fireside Chat: Learning Theory Research in the Era of LLMs. <span> {{ event_link("Misha Belkin", mentor_links["Misha Belkin"]) }}</span></h4>
+            <p> Moderator: {{ event_link("Lydia Zakynthinou", mentor_links["Lydia Zakynthinou"]) }}</p>
             <p> Venue: East Meeting Room 8, 15, Vancouver Convention Center </p>
           </div>
         </div>
@@ -58,13 +55,5 @@
   </div>
 </section>
 {{ mentor_section(workshop_mentors) }}
-{{ event_people("Organizers", "trainers", {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Nika Haghtalab": ("https://people.eecs.berkeley.edu/~nika/", "assets/img/trainers/nika.webp"),
-  "Gautam Kamath": ("https://www.gautamkamath.com/", "assets/img/highlights/gautam.webp"),
-  "Thodoris Lykouris": ("https://mitmgmtfaculty.mit.edu/tlykouris/", "assets/img/alt22/thodoris.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
-}) }}
+{{ event_people("Organizers", "trainers", organizers) }}
 {% endblock %}

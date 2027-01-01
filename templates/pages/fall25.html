@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% set title = event.title %}
-{% set description = "Fall 2025 Mentorship Workshop: Harnessing AI for Research, Learning, and Communicating. Virtual workshop on November 20, 2025 for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
+{% set description = "Fall 2025 Mentorship Workshop: Harnessing AI for Research, Learning, and Communicating. Virtual workshop on " ~ event.date ~ ", " ~ event.year ~ " for researchers, students, postdocs, and faculty in theoretical computer science, machine learning, and adjacent fields." %}
 {% set speakers = {
   "Andrea Lincoln": ("https://andrealincoln.github.io/", "assets/img/speakers/andrea_lincoln.webp"),
   "Eric Wong": ("https://riceric22.github.io/", "assets/img/speakers/eric_wong.webp"),
-  "Andrej Risteski": ("https://www.andrejristeski.org/", "assets/img/speakers/andrej_risteski.webp"),
+  "Andrej Risteski": (mentor_links["Andrej Risteski"], "assets/img/speakers/andrej_risteski.webp"),
   "Aaron Roth": ("https://www.cis.upenn.edu/~aaroth/", "assets/img/speakers/aaron_r.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
   "Kunal Talwar": ("https://simons.berkeley.edu/people/kunal-talwar", "assets/img/speakers/kunal.webp"),
   "Abhradeep Guha Thakurta": ("https://athakurta.squarespace.com/", "assets/img/speakers/abhradeep.jpg"),
-  "Nikita Zhivotovskiy": ("https://sites.google.com/view/nikitazhivotovskiy/", "assets/img/speakers/nikita_zhivotovskiy.webp")
+  "Nikita Zhivotovskiy": (mentor_links["Nikita Zhivotovskiy"], "assets/img/speakers/nikita_zhivotovskiy.webp")
 } %}
 {% set organizers = {
-  "Surbhi Goel": ("https://www.surbhigoel.com", "assets/img/trainers/surbhi.webp"),
-  "Bingbin Liu": ("https://clarabing.github.io/", "assets/img/speakers/bingbin.webp"),
-  "Vatsal Sharan": ("https://vatsalsharan.github.io/", "assets/img/speakers/vatsal.jpg"),
-  "Jessica Sorrell": ("https://jlsorrell.github.io/", "assets/img/speakers/jess.webp"),
-  "Lydia Zakynthinou": ("https://lydiazakynthinou.com/", "assets/img/speakers/lydia.jpg")
+  "Surbhi Goel": (mentor_links["Surbhi Goel"], "assets/img/trainers/surbhi.webp"),
+  "Bingbin Liu": (mentor_links["Bingbin Liu"], "assets/img/speakers/bingbin.webp"),
+  "Vatsal Sharan": (mentor_links["Vatsal Sharan"], "assets/img/speakers/vatsal.jpg"),
+  "Jessica Sorrell": (mentor_links["Jessica Sorrell"], "assets/img/speakers/jess.webp"),
+  "Lydia Zakynthinou": (mentor_links["Lydia Zakynthinou"], "assets/img/speakers/lydia.jpg")
 } %}
 {% set workshop_mentors = [
   "Maryam Aliakbarpour", "Misha Belkin", "Kianté Brantley", "Gavin Brown",
@@ -105,6 +105,7 @@
           {{ slot("12:45", "13:45") }}
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↑</span></a></p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
@@ -164,6 +165,7 @@
           {{ slot("00:00", "01:00", day=2) }}
           <div class="schedule-body">
             <h4>Mentoring Tables</h4>
+            <p><a href="#mentors">View mentors <span aria-hidden="true">↑</span></a></p>
             <p>Participants met other members of the community and could ask mentors questions at the tables.</p>
           </div>
         </div>
