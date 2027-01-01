@@ -114,8 +114,8 @@ class LinkTest(unittest.TestCase):
         home = BeautifulSoup((build.SITE / "index.html").read_text(), "html.parser")
         self.assertEqual(home.select_one("#ways-heading").text, "Explore LeT-All")
         self.assertEqual([(link.h3.text, link["href"]) for link in home.select(".ways a")],
-                         [("Events", "events.html"), ("Podcast", "podcast.html"),
-                          ("Office Hours", "officehours.html"), ("Blog", "blog/index.html"),
+                         [("Events", "events.html"), ("Office Hours", "officehours.html"),
+                          ("Blog", "blog/index.html"), ("Podcast", "podcast.html"),
                           ("Resources", "resources.html")])
         for url in ("blog/index.html", "podcast.html"):
             self.assertEqual(len(home.main.find_all("a", href=url)), 1)
