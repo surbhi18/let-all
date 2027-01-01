@@ -141,10 +141,10 @@ html { scroll-padding-top: 92px }
 .home-events:hover { color:var(--color-primary); background:white }
 .home-events:focus-visible { outline-color:white; outline-offset:5px }
 .home-events span { font-size:1.12em }
-.ways, .up-next, .voices, .latest-events { padding-block:clamp(3rem,5vw,5.5rem) }
+.ways, .up-next, .latest-events { padding-block:clamp(3rem,5vw,5.5rem) }
 .ways { display:grid; grid-template-columns:44% 1fr; gap:6%; align-items:center }
 .ways img { width:100%; height:auto; border-radius:12px }
-:is(.ways,.up-next,.voices,.latest-events) h2 {
+:is(.ways,.up-next,.latest-events) h2 {
   font:700 clamp(1.8rem,2.65vw,2.5rem)/1.17 var(--font-display);
   letter-spacing:-.038em;
   color:var(--color-primary);
@@ -156,9 +156,9 @@ html { scroll-padding-top: 92px }
   font:650 1.18rem/1.4 var(--font-display);
   color:var(--color-heading); letter-spacing:-.016em; margin:0;
 }
-.ways p, .voices p { color:#534a51; font-size:1rem; line-height:1.55; margin:.3rem 0 0; text-wrap:pretty }
+.ways p { color:#534a51; font-size:1rem; line-height:1.55; margin:.3rem 0 0; text-wrap:pretty }
 .ways a:last-child { border-bottom:1px solid #e9dce1 }
-:is(.ways a,.home-event):hover h3, .voices a:hover, .latest-heading a:hover, .up-next a:hover time + span {
+:is(.ways a,.home-event):hover h3, .latest-heading a:hover, .up-next a:hover time + span {
   text-decoration:underline; text-underline-offset:.2em; color:var(--color-secondary);
 }
 .latest-events { background:#fcf6f8 }
@@ -173,12 +173,6 @@ html { scroll-padding-top: 92px }
 .home-event time, .home-event h3 + span, .up-next a span:nth-child(3) { color:#5a4c54; font-size:1rem }
 .home-event span:last-child { color:var(--color-secondary); font-size:1.25rem }
 .up-next { padding-bottom:0 }
-.voice-list { display:grid; grid-template-columns:1fr 1fr; gap:6% }
-.voices article { border-top:1px solid #e9dce1; padding-top:1.2rem }
-.voices h3 { font:600 1rem/1.45 var(--font-sans); margin-bottom:.6rem }
-.voices article > a:has(h3) { display: block }
-.voices h3 a, .voices a h3 { color:var(--color-secondary) }
-.feature-title { font:650 clamp(1.25rem,1.6vw,1.55rem)/1.35 var(--font-display); color:var(--color-heading); letter-spacing:-.025em }
 .mission-quote { text-align:center; padding-block:1rem 4rem; color:var(--color-primary) }
 .mission-quote blockquote { font:600 clamp(1.3rem,2.2vw,1.7rem)/1.4 var(--font-heading); margin-bottom:.5rem }
 @media (max-width:991px) {
@@ -201,14 +195,14 @@ html { scroll-padding-top: 92px }
   #hero p { max-width:35rem; font-size:clamp(1rem,2.7vw,1.16rem); margin-bottom:1.25rem }
   #hero img { margin-top:.6rem; margin-bottom:-6.5vw }
   .home-events { font-size:clamp(.875rem,3.7vw,1rem); padding-inline:1em }
-  .ways, .voice-list { grid-template-columns:1fr; gap:1.8rem }
+  .ways { grid-template-columns:1fr; gap:1.8rem }
   .ways img { max-width:420px; justify-self:center }
   .home-event { grid-template-columns:1fr auto; gap:.4rem .55rem }
   .home-event h3, .home-event time + span { grid-area:2 / 1 }
   .home-event span:nth-child(3) { grid-area:1 / 2; text-align:right }
   .home-event span:last-child { grid-area:2 / 2; justify-self:end }
   .home-event time, .home-event span:nth-child(3) { font-size:.93rem }
-  :is(.ways,.voices,.up-next,.latest-events .container) { padding-inline:6vw }
+  :is(.ways,.up-next,.latest-events .container) { padding-inline:6vw }
   .ways { padding-block:2.3rem 3rem }
 }
 
