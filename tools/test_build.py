@@ -332,6 +332,15 @@ class EventTest(unittest.TestCase):
                 for session in schedule.select(".tab-pane"):
                     starts = [t["datetime"] for t in session.select("time")]
                     self.assertEqual(starts, sorted(starts))
+                    self.assertTrue(starts)
+                    self.assertEqual(len(session.select(".schedule-date")), 1)
+                    heading = session.select_one("h3.schedule-date:first-child")
+                    self.assertIsNotNone(heading)
+                    self.assertFalse(session.select(".schedule-item .schedule-date"))
+                    first, last = (datetime.fromisoformat(starts[i]) for i in (0, -1))
+                    self.assertIn(f"{first:%B} {first.day}", heading.text)
+                    self.assertTrue(heading.text.endswith(f"{last.day}, {last.year}"))
+                    self.assertEqual("–" in heading.text, first.date() != last.date())
 
     def test_student_speakers(self):
         page = BeautifulSoup((build.SITE / "fall23.html").read_text(), "html.parser")
@@ -361,10 +370,21 @@ class EventTest(unittest.TestCase):
                 if workshop == "fall26":
                     self.assertIn("Surbhi Goel", names)
                     self.assertIn("Omer Reingold", names)
-                if workshop in ("fall23", "fall25"):
-                    self.assertEqual(page.select_one("#trainers h3").text, "Volunteers")
-                    volunteers = page.select_one("#trainers h3 + p").get_text(strip=True).split(", ")
-                    self.assertEqual(volunteers, sorted(volunteers, key=build.surname_key))
+
+    def test_volunteer_links(self):
+        for workshop, count in (("fall23", 9), ("fall25", 2)):
+            with self.subTest(workshop=workshop):
+                page = BeautifulSoup((build.SITE / (workshop + ".html")).read_text(), "html.parser")
+                self.assertEqual(page.select_one("#trainers #volunteers").text, "Volunteers")
+                credits = page.select_one("#volunteers + .volunteer-list")
+                links = credits.select("a")
+                names = [link.get_text(strip=True) for link in links]
+                self.assertEqual(len(links), count)
+                self.assertEqual(len({link["href"] for link in links}), count)
+                self.assertEqual(names, sorted(set(names), key=build.surname_key))
+                self.assertEqual(credits.get_text(strip=False).strip(), ", ".join(names))
+                for link in links:
+                    self.assertRegex(link["href"], r"^https://[^/\s]+")
 
     def test_mentor_links(self):
         profiles = json.loads((build.TEMPLATES / "mentor-links.json").read_text())

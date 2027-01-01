@@ -20,7 +20,7 @@
   "Ellen Vitercik": ("https://vitercik.github.io", "assets/img/trainers/ellen.webp")
 } %}
 {% from "event-people.html" import event_people, event_link, speaker_photo, speaker_link with context %}
-{% from "schedule.html" import slot with context %}
+{% from "schedule.html" import session_date, slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -54,6 +54,7 @@
     </ul>
     <div class="tab-content row justify-content-center">
       <div aria-labelledby="link-day-1" class="col-lg-9 tab-pane fade show active" id="day-1" role="tabpanel">
+        {{ session_date() }}
         <div class="row schedule-item">
           {{ slot("09:00") }}
           <div class="schedule-body">
@@ -159,6 +160,7 @@
         </div>
       </div>
       <div aria-labelledby="link-day-2" class="col-lg-9 tab-pane fade" id="day-2" role="tabpanel">
+        {{ session_date(end_day=2) }}
         <div class="row schedule-item">
           {{ slot("20:00") }}
           <div class="schedule-body">

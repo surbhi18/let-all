@@ -2,7 +2,7 @@
 {% set title = event.title %}
 {% set description = "COLT 2022 Mentorship Panel organized by Learning Theory Alliance offering mentorship and guidance for researchers in computational learning theory." %}
 {% from "event-people.html" import event_people, event_link with context %}
-{% from "schedule.html" import slot with context %}
+{% from "schedule.html" import session_date, slot with context %}
 {% block main %}
 <div class="breadcrumbs">
   <div class="container">
@@ -26,6 +26,7 @@
     <h2>Event Schedule</h2>
     <div class="tab-content row justify-content-center">
       <div class="col-lg-12 tab-pane fade show active" id="day-1">
+        {{ session_date() }}
         <div class="row schedule-item">
           {{ slot("14:00", zone="BST") }}
           <div class="schedule-body">

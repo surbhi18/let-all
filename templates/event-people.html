@@ -40,8 +40,12 @@
     {% endfor %}
   </ul>
   {% if volunteers %}
-  <h3>Volunteers</h3>
-  <p>{{ volunteers|by_surname|join(", ") }}</p>
+  <h3 id="volunteers">Volunteers</h3>
+  <p class="volunteer-list">
+    {%- for name in volunteers|by_surname -%}
+    <a href="{{ volunteers[name] }}">{{ name }}</a>{{ ", " if not loop.last }}
+    {%- endfor -%}
+  </p>
   {% endif %}
 </section>
 {% if mentors %}

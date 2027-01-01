@@ -1,8 +1,18 @@
+{% macro session_date(day=1, end_day=none) -%}
+{% set first = event.start|schedule_date(day) %}
+{% set last = event.start|schedule_date(end_day or day) %}
+<h3 class="schedule-date">{{ first.strftime("%B") }} {{ first.day }}
+  {%- if first != last -%}
+    {%- if first.year != last.year %}, {{ first.year }}{% endif -%}
+    –{% if first.month != last.month %}{{ last.strftime("%B") }} {% endif %}{{ last.day }}
+  {%- endif -%}
+  , {{ last.year }}</h3>
+{%- endmacro %}
+
 {# Day 1 is the event start date. Preserve start-only times in older programs. #}
 {% macro slot(start, end=none, zone="ET", day=1, parallel=false) -%}
 {% set date = event.start|schedule_date(day) %}
 <div class="schedule-time">
-  <span class="schedule-date">{{ date.strftime("%b") }} {{ date.day }}, {{ date.year }}</span>
   <time datetime="{{ date.isoformat() }}T{{ start }}">{{ start }}{% if end %}–{{ end }}{% endif %} {{ zone }}</time>
   {% if parallel %}<span>Parallel session</span>{% endif %}
 </div>

@@ -612,7 +612,8 @@ section {
   gap: .55rem 1.5rem; padding: 0; margin: 0; list-style: none;
   font-size: .96rem; line-height: 1.4; text-wrap: pretty;
 }
-.name-list a { font-weight: 550 }
+.name-list a, .volunteer-list a { font-weight: 550 }
+.volunteer-list a { display: inline-block; text-decoration: underline; text-underline-offset: .2em }
 .name-list .affiliation { display: inline-block; max-width: 100% }
 #speakers .member { gap: .8rem; font-size: 1rem }
 #speakers img { width: 56px; height: 56px }
@@ -654,9 +655,13 @@ section {
 }
 #schedule .tab-content > .tab-pane { width: 100% }
 
-#schedule .tab-pane {
-  transition: ease-in-out .2s;
+#schedule .tab-pane { transition: ease-in-out .2s }
+#schedule .schedule-date {
+  margin: 0; padding: 0 0 .8rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading); font-size: 1.05rem; line-height: 1.4; font-weight: 600;
 }
+#schedule .nav-tabs + .tab-content .schedule-date { padding-top: .7rem }
 
 #schedule .schedule-item {
   border-bottom: 1px solid var(--color-border);
