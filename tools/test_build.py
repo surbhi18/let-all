@@ -172,6 +172,7 @@ class LinkTest(unittest.TestCase):
     def test_team_membership(self):
         team = BeautifulSoup((build.SITE / "team.html").read_text(), "html.parser")
         groups = {group.h2.text: group for group in team.select("#team > .committee")}
+        self.assertEqual(list(groups)[-3:], ["Advisory Committee", "Founding Team", "Past Members"])
         current = groups["Mentoring Committee"]
         self.assertIn("Ira Globus-Harris", [a.text for a in current.select("h4 > a")])
         communications = groups["Communications Committee"]
